@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت کافه لوچه</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  
+  <header class="admin-header">
+    <h1>مدیریت کافه</h1>
+    <div class="header-actions">
+      <a href="admin_settings.html" class="btn-text">تنظیمات</a>
+      <a href="menu.html" target="_blank" class="btn-text">مشاهده سایت</a>
+      <a href="logout.php" class="btn-text btn-danger-text">خروج</a>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    
+    <!-- دکمه‌ها وسط چین شدند -->
+    <div class="action-bar">
+      <button id="btn-add-category" class="btn btn-primary">+ دسته‌بندی جدید</button>
+      <button id="btn-save-json" class="btn btn-success">ذخیره تغییرات روی سرور</button>
+      <button id="btn-reload" class="btn btn-secondary">بازخوانی اطلاعات</button>
+    </div>
+
+    <div id="admin-categories" class="categories-list"></div>
+  </main>
+
+  <div id="toast" class="toast">تغییرات با موفقیت ذخیره شد!</div>
+  <script src="admin.js"></script>
+</body>
+</html>

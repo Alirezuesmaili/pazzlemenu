@@ -1,0 +1,68 @@
+/* ============================================================
+   RESPONSIVE — Media Queries + Motion Preferences
+   ============================================================ */
+
+   @media (max-width: 768px) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  
+    .product-card,
+    .pricing-card {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    :root {
+      --header-height: 68px;
+    }
+  
+    .nav__toggle {
+      display: flex;
+    }
+  
+    .nav__list {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(75vw, 320px);
+      height: 100vh;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xl);
+      background: rgba(8, 8, 10, 0.98);
+      backdrop-filter: blur(20px);
+      border-inline-start: 1px solid var(--color-border);
+      transform: translateX(100%);
+      transition: transform var(--transition-base);
+      z-index: 110;
+    }
+  
+    .nav__list.is-open {
+      transform: translateX(0);
+    }
+  
+    .nav__link {
+      font-size: 1.1rem;
+    }
+  
+    .hero__actions {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .btn {
+      width: 100%;
+      max-width: 280px;
+    }
+  
+    .pricing-card--featured {
+      transform: none;
+    }
+  }
