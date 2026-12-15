@@ -1,68 +1,43 @@
-/* ============================================================
-   RESPONSIVE — Media Queries + Motion Preferences
-   ============================================================ */
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .product-card { flex: 0 0 calc((100% - 16px) / 2); }
+  .demo-product { flex: 0 0 calc((100% - 28px) / 3); }
+  .portfolio-card { flex: 0 0 calc((100% - 20px) / 2); }
+  .pricing-card { flex: 0 0 calc((100% - 20px) / 2); }
+}
 
-   @media (max-width: 768px) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  
-    .product-card,
-    .pricing-card {
-      opacity: 1;
-      transform: none;
-    }
+@media (max-width: 900px) {
+  .site-header__inner { grid-template-columns: auto 1fr auto; gap: 8px; }
+  .nav__toggle { display: flex; }
+  .nav { justify-self: end; }
+  .nav__list {
+    position: fixed; inset: 0 0 0 auto; width: min(75vw, 280px); height: 100vh;
+    flex-direction: column; justify-content: center; gap: 24px;
+    background: #fff; border-inline-start: 1px solid var(--border-light);
+    transform: translateX(100%); transition: var(--transition); z-index: 110; padding-inline: 20px;
   }
-  
-  @media (max-width: 768px) {
-    :root {
-      --header-height: 68px;
-    }
-  
-    .nav__toggle {
-      display: flex;
-    }
-  
-    .nav__list {
-      position: fixed;
-      inset: 0 0 0 auto;
-      width: min(75vw, 320px);
-      height: 100vh;
-      flex-direction: column;
-      justify-content: center;
-      gap: var(--space-xl);
-      background: rgba(8, 8, 10, 0.98);
-      backdrop-filter: blur(20px);
-      border-inline-start: 1px solid var(--color-border);
-      transform: translateX(100%);
-      transition: transform var(--transition-base);
-      z-index: 110;
-    }
-  
-    .nav__list.is-open {
-      transform: translateX(0);
-    }
-  
-    .nav__link {
-      font-size: 1.1rem;
-    }
-  
-    .hero__actions {
-      flex-direction: column;
-      align-items: center;
-    }
-  
-    .btn {
-      width: 100%;
-      max-width: 280px;
-    }
-  
-    .pricing-card--featured {
-      transform: none;
-    }
-  }
+  .nav__list.is-open { transform: translateX(0); }
+  .nav__link { font-size: .95rem; }
+}
+
+@media (max-width: 640px) {
+  :root { --header-height: 56px; }
+  .container { padding-inline: 16px; }
+
+  /* اسلایدرها: ۱.۵ کارت در موبایل تا حس اسلاید بودن بده ولی کامل دیده بشه */
+  .product-card { flex: 0 0 85%; } 
+  .demo-product { flex: 0 0 45%; }
+  .portfolio-card { flex: 0 0 85%; }
+  .pricing-card { flex: 0 0 85%; }
+
+  .hero__logo { width: 64px; height: 64px; }
+  .hero__eyebrow { font-size: .72rem; padding: 5px 12px; }
+  .hero__actions { flex-direction: column; align-items: center; }
+  .btn { width: 100%; max-width: 260px; }
+  .brand img { height: 26px; }
+  .brand__name { font-size: .9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+}

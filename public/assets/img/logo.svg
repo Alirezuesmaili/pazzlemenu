@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- قاب گوشی موبایل -->
+  <rect x="24" y="14" width="60" height="92" rx="12" stroke="currentColor" stroke-width="5" fill="var(--color-surface, #fff)"/>
+  <!-- ناچ بالای گوشی -->
+  <rect x="44" y="18" width="20" height="5" rx="2.5" fill="currentColor"/>
+  
+  <!-- آیکون بشقاب و بخار داخل گوشی -->
+  <path d="M46 38 C46 32 54 28 64 28 C72 28 78 32 78 38 Z" fill="var(--palette-primary, #C8A96B)"/>
+  <path d="M50 38 H82" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <path d="M56 22 C56 19 58 18 56 15" stroke="var(--palette-primary, #C8A96B)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M64 22 C64 19 66 18 64 15" stroke="var(--palette-primary, #C8A96B)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M72 22 C72 19 74 18 72 15" stroke="var(--palette-primary, #C8A96B)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- خطوط منوی داخل گوشی -->
+  <line x1="36" y1="48" x2="58" y2="48" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="36" y1="56" x2="52" y2="56" stroke="var(--color-text-muted, #5a6a5a)" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="36" y1="68" x2="58" y2="68" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="36" y1="76" x2="48" y2="76" stroke="var(--color-text-muted, #5a6a5a)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- قطعه پازل شاخص گوشه پایین راست -->
+  <path d="M68 64 H82 C82 60 85 57 89 57 C93 57 96 60 96 64 C96 68 93 71 89 71 C85 71 82 68 82 68 H84 V84 C84 84 84 88 88 88 C92 88 95 91 95 95 C95 99 92 102 88 102 C84 102 81 99 81 95 C81 91 84 88 84 88 H72 V96 C72 100 68 104 64 104 C60 104 56 100 56 96 C56 92 60 88 64 88 V76" 
+        fill="var(--gradient-gold, #C8A96B)" stroke="var(--color-bg, #F7F4ED)" stroke-width="3" stroke-linejoin="round"/>
+  
+  <!-- جرقه/ستاره بالای پازل -->
+  <path d="M94 32 L96 38 L102 40 L96 42 L94 48 L92 42 L86 40 L92 38 Z" fill="var(--palette-primary, #C8A96B)"/>
+</svg>

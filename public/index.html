@@ -1,704 +1,357 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="پازل منو — منوی دیجیتال لوکس برای رستوران، کافه و فست‌فود. آماده در ۴۸ ساعت، با QR اختصاصی و پنل مدیریت ساده." />
-  <meta name="theme-color" content="#0a0a0a" />
-
-  <meta property="og:title" content="پازل منو | منوی دیجیتال در ۴۸ ساعت" />
-  <meta property="og:description" content="منوی کاغذی رو بذار کنار، مشتری‌ت رو شگفت‌زده کن." />
-  <meta property="og:type" content="website" />
-
-  <title>پازل منو | منوی دیجیتال در ۴۸ ساعت</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet"
-  />
-
-  <link rel="stylesheet" href="assets/css/base.css" />
-  <link rel="stylesheet" href="assets/css/layout.css" />
-  <link rel="stylesheet" href="assets/css/components.css" />
-  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="پازل منو — منوی دیجیتال لوکس برای رستوران، کافه و فست‌فود. تجربه‌ای متفاوت برای مشتری‌هات بساز.">
+  <meta name="theme-color" content="#ffffff">
+  <title>پازل منو | منوی دیجیتال</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
-
 <body>
-  <!-- ===== HEADER ===== -->
   <header class="site-header" id="siteHeader">
     <div class="container site-header__inner">
-      <a href="#hero" class="brand" aria-label="صفحه اصلی پازل منو">
-        <span class="brand__mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2 L15 9 L22 10 L17 15 L18.5 22 L12 18.5 L5.5 22 L7 15 L2 10 L9 9 Z" />
-          </svg>
-        </span>
+      <a href="#hero" class="brand">
+        <img src="assets/img/logo.png" alt="پازل منو">
         <span class="brand__name">پازل منو</span>
       </a>
-
-      <nav aria-label="ناوبری اصلی">
+      <nav class="nav">
         <ul class="nav__list" id="navList">
           <li><a href="#products" class="nav__link">محصولات</a></li>
           <li><a href="#demo" class="nav__link">دمو</a></li>
-          <li><a href="#portfolio" class="nav__link">نمونه</a></li>
+          <li><a href="#portfolio" class="nav__link">نمونه کارها</a></li>
           <li><a href="#pricing" class="nav__link">قیمت</a></li>
           <li><a href="#features" class="nav__link">مزایا</a></li>
-          <li><a href="#about" class="nav__link">درباره ما</a></li>
-          <li><a href="#contact" class="nav__link">تماس با ما</a></li>
+          <li><a href="#contact" class="nav__link">تماس</a></li>
         </ul>
       </nav>
-
-      <button class="nav__toggle" id="navToggle" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="navList">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="4" y1="7" x2="20" y2="7" />
-          <line x1="4" y1="12" x2="20" y2="12" />
-          <line x1="4" y1="17" x2="20" y2="17" />
-        </svg>
+      <button class="nav__toggle" id="navToggle" aria-label="منو" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
     </div>
   </header>
 
   <main>
-    <!-- ===== HERO ===== -->
+    <!-- HERO -->
+        <!-- HERO IMAGE -->
     <section class="hero" id="hero">
-      <div class="container hero__content">
-        <span class="hero__eyebrow">منوی دیجیتال برای رستوران، کافه و فست‌فود</span>
-        <h1 class="hero__title">
-          منوی کاغذی رو بذار کنار،<br />
-          مشتری‌ت رو <span class="text-gradient">شگفت‌زده</span> کن
-        </h1>
-        <p class="hero__subtitle">
-          منوی دیجیتال پازل‌منو در ۴۸ ساعت آماده‌ست؛
-          با QR کد اختصاصی، طراحی لوکس و پنل مدیریت ساده —
-          بدون نیاز به دانش فنی.
-        </p>
-        <div class="hero__actions">
-          <a href="#pricing" class="btn btn--primary">ساخت منوی من</a>
-          <a href="#demo" class="btn btn--ghost">دیدن دمو زنده</a>
+      <div class="hero__bg" id="heroBg"></div>
+    </section>
+
+    <!-- HERO CONTENT -->
+    <section class="hero-content">
+      <div class="hero-content__inner">
+        <img src="assets/img/logo.png" alt="پازل منو" class="hero-content__logo">
+        <span class="hero-content__eyebrow">منوی دیجیتال برای رستوران، کافه و فست‌فود</span>
+        <h1 class="hero-content__title">منوی <span class="accent">دیجیتال</span>، تجربه‌ای متفاوت برای مشتری‌هات بساز!</h1>
+        <p class="hero-content__subtitle">بدون کاغذ، بدون محدودیت. منوی دیجیتال پازل منو در ۴۸ ساعت آماده می‌شود.</p>
+        <div class="hero-content__actions">
+          <a href="#pricing" class="btn btn--primary">مشاهده پلن‌ها</a>
+          <a href="#demo" class="btn btn--ghost">دمو زنده</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== TRUST BAR ===== -->
-    <div class="trust-bar" aria-label="اعتماد و تضمین‌ها">
-      <div class="container trust-bar__inner">
-        <span class="trust-bar__item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          تحویل ۴۸ ساعته
-        </span>
-        <span class="trust-bar__item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          ضمانت بازگشت وجه
-        </span>
-        <span class="trust-bar__item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          پشتیبانی ۲۴/۷
-        </span>
-        <span class="trust-bar__item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          بدون نیاز به اپلیکیشن
-        </span>
-      </div>
-    </div>
-
-    <!-- ===== PRODUCTS ===== -->
-    <section class="section" id="products">
+    <!-- PRODUCTS -->
+    <section class="section section--alt" id="products">
       <div class="container">
         <header class="section__header">
-          <h2 class="section__title">محصولات دیجیتال</h2>
-          <p class="section__subtitle">منتخبی از بهترین قالب‌ها و ابزارهای منوی دیجیتال</p>
+          <h2 class="section__title">محصولات ما</h2>
+          <p class="section__subtitle">برای هر کسب‌وکار، یه راه‌حل</p>
         </header>
-
-        <div class="products-grid">
+        <div class="products-slider">
           <article class="product-card">
-            <span class="product-card__badge">پرطرفدار</span>
-            <div class="product-card__icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 12v9"/><path d="M17 3c-1.7 0-3 1.3-3 3v4h3"/><path d="M17 10v11"/></svg>
-            </div>
-            <h3 class="product-card__title">منوی رستوران</h3>
-            <p class="product-card__desc">منوی کامل با دسته‌بندی غذاها، پیش‌غذا، دسر و نوشیدنی. مناسب رستوران‌های سنتی و مدرن.</p>
-            <div class="product-card__price">۴۹۰٬۰۰۰ <small>تومان</small></div>
-            <a href="#contact" class="product-card__cta">سفارش منوی رستوران</a>
+            <div class="product-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 2 1 3.5"/><path d="M12 3c0 1.5 1 2 1 3.5"/></svg></div>
+            <h3 class="product-card__title">کافه</h3>
+            <p class="product-card__desc">منوی قهوه و دسر</p>
+            <a href="#pricing" class="product-card__cta">مشاهده قیمت</a>
           </article>
-
           <article class="product-card">
-            <span class="product-card__badge">جدید</span>
-            <div class="product-card__icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 2 1 3.5"/><path d="M12 3c0 1.5 1 2 1 3.5"/></svg>
-            </div>
-            <h3 class="product-card__title">منوی کافه</h3>
-            <p class="product-card__desc">طراحی مینیمال مخصوص کافه‌ها؛ با بخش ویژه برای قهوه‌های تخصصی و دمنوش‌ها.</p>
-            <div class="product-card__price">۳۹۰٬۰۰۰ <small>تومان</small></div>
-            <a href="#contact" class="product-card__cta">سفارش منوی کافه</a>
+            <div class="product-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 12v9"/><path d="M17 3c-1.7 0-3 1.3-3 3v4h3"/><path d="M17 10v11"/></svg></div>
+            <h3 class="product-card__title">رستوران</h3>
+            <p class="product-card__desc">منوی کامل غذا</p>
+            <a href="#pricing" class="product-card__cta">مشاهده قیمت</a>
           </article>
-
           <article class="product-card">
-            <span class="product-card__badge">اقتصادی</span>
-            <div class="product-card__icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3"/><path d="M14 20h3"/><path d="M20 20h.01"/></svg>
-            </div>
-            <h3 class="product-card__title">منوی QR تک‌صفحه‌ای</h3>
-            <p class="product-card__desc">یه صفحه، یه QR، تموم منوت. مناسب فست‌فود و غرفه‌های کوچک. آماده در ۲۴ ساعت.</p>
-            <div class="product-card__price">۲۹۰٬۰۰۰ <small>تومان</small></div>
-            <a href="#contact" class="product-card__cta">همین حالا بساز</a>
+            <div class="product-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M4 15h16"/><path d="M6 19h12"/></svg></div>
+            <h3 class="product-card__title">فست‌فود</h3>
+            <p class="product-card__desc">منوی سریع و جذاب</p>
+            <a href="#pricing" class="product-card__cta">مشاهده قیمت</a>
           </article>
-
           <article class="product-card">
-            <span class="product-card__badge">VIP</span>
-            <div class="product-card__icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.09 6.26L20.5 9.5l-5 4.26L17 21l-5-3.5L7 21l1.5-7.24-5-4.26 6.41-.24L12 3Z"/></svg>
-            </div>
-            <h3 class="product-card__title">پکیج اختصاصی</h3>
-            <p class="product-card__desc">طراحی از صفر مطابق هویت برندت + عکاسی حرفه‌ای از غذاها + دامنه و هاست یک‌ساله.</p>
-            <div class="product-card__price">۹۹۰٬۰۰۰ <small>تومان</small></div>
-            <a href="#contact" class="product-card__cta">مشاوره رایگان</a>
+            <div class="product-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9v6"/><path d="M10 9v6"/><path d="M14 9v6"/><path d="M18 9v6"/><rect x="2" y="11" width="20" height="2" rx="1"/></svg></div>
+            <h3 class="product-card__title">باشگاه ورزشی</h3>
+            <p class="product-card__desc">منوی خدمات و کلاس‌ها</p>
+            <a href="#pricing" class="product-card__cta">مشاهده قیمت</a>
+          </article>
+          <article class="product-card">
+            <div class="product-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13c0-3 2.5-5 6-5s6 2 6 5"/><path d="M4 13h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4Z"/><path d="M8 13v6"/><path d="M12 13v6"/><path d="M16 13v6"/></svg></div>
+            <h3 class="product-card__title">قنادی</h3>
+            <p class="product-card__desc">منوی شیرینی و کیک</p>
+            <a href="#pricing" class="product-card__cta">مشاهده قیمت</a>
+          </article>
+          <article class="product-card">
+            <div class="product-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
+            <h3 class="product-card__title">هتل و اقامتگاه</h3>
+            <p class="product-card__desc">منوی خدمات هتل</p>
+            <a href="#pricing" class="product-card__cta">مشاهده قیمت</a>
+          </article>
+          <article class="product-card">
+            <div class="product-card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M2 12h20"/><circle cx="12" cy="12" r="10"/></svg></div>
+            <h3 class="product-card__title">کسب‌وکار شما</h3>
+            <p class="product-card__desc">راه‌حل سفارشی</p>
+            <a href="#pricing" class="product-card__cta">مشاهده قیمت</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== DEMO ===== -->
-    <section class="section section--alt" id="demo">
+        <!-- ===== DEMO (داخل گوشی، آیکون‌های اپ) ===== -->
+    <section class="section" id="demo">
       <div class="container">
         <header class="section__header">
-          <h2 class="section__title">دموی زنده — همین الان امتحان کن</h2>
-          <p class="section__subtitle">یه نمونه واقعی از منوی دیجیتال. روی دسته‌بندی‌ها کلیک کن و تجربه‌اش کن.</p>
+          <h2 class="section__title">دموی زنده</h2>
+          <p class="section__subtitle">یکی از کسب‌وکارها رو انتخاب کن و منوی نمونه‌ش رو ببین</p>
         </header>
-
         <div class="demo-wrapper">
           <div class="phone">
             <div class="phone__notch"></div>
             <div class="phone__screen">
+              <!-- Status Bar -->
+              <div class="phone__statusbar">
+                <span class="phone__statusbar-time">۹:۴۱</span>
+                <div class="phone__statusbar-icons">
+                  <!-- Signal -->
+                  <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="14" width="3" height="6" rx="1"/><rect x="7" y="10" width="3" height="10" rx="1"/><rect x="12" y="6" width="3" height="14" rx="1"/><rect x="17" y="2" width="3" height="18" rx="1"/></svg>
+                  <!-- Wifi -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                  <!-- Battery -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg>
+                </div>
+              </div>
+
+              <!-- Header -->
               <header class="phone__header">
-                <div class="phone__brand">
-                  <span class="phone__logo" aria-hidden="true"></span>
-                  <div>
-                    <h3 class="phone__title">کافه نارنج</h3>
-                    <p class="phone__subtitle">منوی دیجیتال — نسخه نمایشی</p>
-                  </div>
+                <div>
+                  <div class="phone__title">پازل منو</div>
+                  <div class="phone__subtitle">دموهای زنده</div>
                 </div>
               </header>
 
-              <ul class="demo__cats" id="demoCats">
-                <li class="demo__cat demo__cat--active" data-cat="0">نوشیدنی گرم</li>
-                <li class="demo__cat" data-cat="1">نوشیدنی سرد</li>
-                <li class="demo__cat" data-cat="2">کیک و دسر</li>
-              </ul>
-
-              <ul class="demo__items" id="demoItems">
-                <li class="demo__item" data-category="0">
-                  <div class="demo__item-info">
-                    <h4 class="demo__item-name">اسپرسو <span class="demo__tag">پرطرفدار</span></h4>
-                    <p class="demo__item-desc">تک شات، دانکن</p>
-                  </div>
-                  <span class="demo__item-price">۸۵٬۰۰۰</span>
-                </li>
-                <li class="demo__item" data-category="0">
-                  <div class="demo__item-info">
-                    <h4 class="demo__item-name">کاپوچینو</h4>
-                    <p class="demo__item-desc">شیر بخارپز، فوم مخملی</p>
-                  </div>
-                  <span class="demo__item-price">۱۱۰٬۰۰۰</span>
-                </li>
-                <li class="demo__item" data-category="0">
-                  <div class="demo__item-info">
-                    <h4 class="demo__item-name">لاته</h4>
-                    <p class="demo__item-desc">اسپرسو + شیر + کارامل</p>
-                  </div>
-                  <span class="demo__item-price">۱۲۵٬۰۰۰</span>
-                </li>
-                <li class="demo__item" data-category="0">
-                  <div class="demo__item-info">
-                    <h4 class="demo__item-name">موکا</h4>
-                    <p class="demo__item-desc">اسپرسو + شکلات + شیر</p>
-                  </div>
-                  <span class="demo__item-price">۱۲۵٬۰۰۰</span>
-                </li>
-                <li class="demo__item" data-category="1">
-                  <div class="demo__item-info">
-                    <h4 class="demo__item-name">آیس آمریکانو <span class="demo__tag">جدید</span></h4>
-                    <p class="demo__item-desc">یخ، اسپرسو، آب</p>
-                  </div>
-                  <span class="demo__item-price">۹۵٬۰۰۰</span>
-                </li>
-                <li class="demo__item" data-category="1">
-                  <div class="demo__item-info">
-                    <h4 class="demo__item-name">آیس لاته</h4>
-                    <p class="demo__item-desc">اسپرسو سرد + شیر</p>
-                  </div>
-                  <span class="demo__item-price">۱۲۰٬۰۰۰</span>
-                </li>
-                <li class="demo__item" data-category="2">
-                  <div class="demo__item-info">
-                    <h4 class="demo__item-name">چیزکیک</h4>
-                    <p class="demo__item-desc">چیزکیک نیویورکی</p>
-                  </div>
-                  <span class="demo__item-price">۱۴۰٬۰۰۰</span>
-                </li>
-                <li class="demo__item" data-category="2">
-                  <div class="demo__item-info">
-                    <h4 class="demo__item-name">براونی</h4>
-                    <p class="demo__item-desc">براونی شکلاتی خانگی</p>
-                  </div>
-                  <span class="demo__item-price">۹۵٬۰۰۰</span>
-                </li>
-                <li class="demo__item" data-category="2">
-                  <div class="demo__item-info">
-                    <h4 class="demo__item-name">آفوگاتو <span class="demo__tag">ویژه</span></h4>
-                    <p class="demo__item-desc">بستنی وانیلی + اسپرسو داغ</p>
-                  </div>
-                  <span class="demo__item-price">۱۳۵٬۰۰۰</span>
-                </li>
-              </ul>
-
-              <a href="#contact" class="phone__cta">همین منو رو برای کافه‌م می‌خوام</a>
+              <!-- Home Screen -->
+              <div class="phone__home">
+                <a href="#" class="phone__app">
+                  <div class="phone__app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 2 1 3.5"/><path d="M12 3c0 1.5 1 2 1 3.5"/></svg></div>
+                  <div class="phone__app-name">کافه</div>
+                </a>
+                <a href="#" class="phone__app">
+                  <div class="phone__app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 12v9"/><path d="M17 3c-1.7 0-3 1.3-3 3v4h3"/><path d="M17 10v11"/></svg></div>
+                  <div class="phone__app-name">رستوران</div>
+                </a>
+                <a href="#" class="phone__app">
+                  <div class="phone__app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M4 15h16"/><path d="M6 19h12"/></svg></div>
+                  <div class="phone__app-name">فست‌فود</div>
+                </a>
+                <a href="#" class="phone__app">
+                  <div class="phone__app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9v6"/><path d="M10 9v6"/><path d="M14 9v6"/><path d="M18 9v6"/><rect x="2" y="11" width="20" height="2" rx="1"/></svg></div>
+                  <div class="phone__app-name">باشگاه</div>
+                </a>
+                <a href="#" class="phone__app">
+                  <div class="phone__app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13c0-3 2.5-5 6-5s6 2 6 5"/><path d="M4 13h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4Z"/><path d="M8 13v6"/><path d="M12 13v6"/><path d="M16 13v6"/></svg></div>
+                  <div class="phone__app-name">قنادی</div>
+                </a>
+                <a href="#" class="phone__app">
+                  <div class="phone__app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
+                  <div class="phone__app-name">هتل</div>
+                </a>
+              </div>
             </div>
           </div>
-
-          <p class="demo__caption">این یه نمونه‌ست — منوی تو با اسم و لوگوی خودت ساخته می‌شه</p>
         </div>
       </div>
     </section>
-    
-        <!-- ===== PORTFOLIO ===== -->
+
+        <!-- PORTFOLIO -->
     <section class="section section--alt" id="portfolio">
       <div class="container">
         <header class="section__header">
           <h2 class="section__title">نمونه کارها</h2>
-          <p class="section__subtitle">پروژه‌های واقعی که برای مشتری‌ها ساختیم — دسته‌بندی رو انتخاب کن</p>
+          <p class="section__subtitle">پروژه‌هایی که ساختیم</p>
         </header>
-
-        <ul class="portfolio-filters" id="portfolioFilters" role="tablist" aria-label="فیلتر نمونه کارها">
-          <li>
-            <button class="portfolio-filter portfolio-filter--active" data-filter="all" role="tab" aria-selected="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-              همه
-            </button>
-          </li>
-          <li>
-            <button class="portfolio-filter" data-filter="cafe" role="tab" aria-selected="false">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 2 1 3.5"/><path d="M12 3c0 1.5 1 2 1 3.5"/></svg>
-              کافه
-            </button>
-          </li>
-          <li>
-            <button class="portfolio-filter" data-filter="restaurant" role="tab" aria-selected="false">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 12v9"/><path d="M17 3c-1.7 0-3 1.3-3 3v4h3"/><path d="M17 10v11"/></svg>
-              رستوران
-            </button>
-          </li>
-          <li>
-            <button class="portfolio-filter" data-filter="fastfood" role="tab" aria-selected="false">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M4 15h16"/><path d="M6 19h12"/></svg>
-              فست‌فود
-            </button>
-          </li>
-          <li>
-            <button class="portfolio-filter" data-filter="bakery" role="tab" aria-selected="false">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13c0-3 2.5-5 6-5s6 2 6 5"/><path d="M4 13h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4Z"/><path d="M8 13v6"/><path d="M12 13v6"/><path d="M16 13v6"/></svg>
-              قنادی
-            </button>
-          </li>
-          <li>
-            <button class="portfolio-filter" data-filter="bar" role="tab" aria-selected="false">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14l-7 8v6"/><path d="M9 21h6"/><path d="M8 8h8"/></svg>
-              بار
-            </button>
-          </li>
-          <article class="portfolio-card" data-category="bakery">
-            <div class="portfolio-card__visual portfolio-card__visual--bakery">
-              <span class="portfolio-card__icon" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13c0-3 2.5-5 6-5s6 2 6 5"/><path d="M4 13h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4Z"/><path d="M8 13v6"/><path d="M12 13v6"/><path d="M16 13v6"/></svg>
-              </span>
-              <span class="portfolio-card__cat">قنادی</span>
-            </div>
-            <div class="portfolio-card__body">
-              <h3 class="portfolio-card__title">قنادی شیرین</h3>
-              <p class="portfolio-card__desc">منوی کیک‌های تولد و شیرینی‌ها با گالری تصاویر و امکان سفارش سریع</p>
-              <div class="portfolio-card__meta">
-                <span>تحویل: ۴۸ ساعت</span>
-                <span>گالری تصاویر</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="portfolio-card" data-category="bar">
-            <div class="portfolio-card__visual portfolio-card__visual--bar">
-              <span class="portfolio-card__icon" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l-7 8v6"/><path d="M9 21h6"/><path d="M8 8h8"/></svg>
-              </span>
-              <span class="portfolio-card__cat">بار</span>
-            </div>
-            <div class="portfolio-card__body">
-              <h3 class="portfolio-card__title">بار شبانه</h3>
-              <p class="portfolio-card__desc">منوی نوشیدنی‌های سرد و گرم با طراحی تاریک و لاکچری، مناسب بار و لانج</p>
-              <div class="portfolio-card__meta">
-                <span>تحویل: ۴۸ ساعت</span>
-                <span>طراحی اختصاصی</span>
-              </div>
-            </div>
-          </article>
-        </ul>
-
-
-        <div class="portfolio-grid" id="portfolioGrid">
-          <article class="portfolio-card" data-category="cafe">
+        <div class="portfolio-slider">
+          <article class="portfolio-card">
             <div class="portfolio-card__visual portfolio-card__visual--cafe">
-              <span class="portfolio-card__icon" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 2 1 3.5"/><path d="M12 3c0 1.5 1 2 1 3.5"/></svg>
-              </span>
-              <span class="portfolio-card__cat">کافه</span>
+              <div class="portfolio-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 2 1 3.5"/><path d="M12 3c0 1.5 1 2 1 3.5"/></svg>
+              </div>
             </div>
             <div class="portfolio-card__body">
               <h3 class="portfolio-card__title">کافه نارنج</h3>
-              <p class="portfolio-card__desc">منوی دیجیتال با ۲۴ آیتم، دسته‌بندی نوشیدنی گرم و سرد، طراحی مینیمال</p>
-              <div class="portfolio-card__meta">
-                <span>تحویل: ۴۸ ساعت</span>
-                <span>QR اختصاصی</span>
-              </div>
+              <p class="portfolio-card__desc">منوی دیجیتال با ۲۴ آیتم</p>
             </div>
           </article>
 
-          <article class="portfolio-card" data-category="restaurant">
+          <article class="portfolio-card">
             <div class="portfolio-card__visual portfolio-card__visual--restaurant">
-              <span class="portfolio-card__icon" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 12v9"/><path d="M17 3c-1.7 0-3 1.3-3 3v4h3"/><path d="M17 10v11"/></svg>
-              </span>
-              <span class="portfolio-card__cat">رستوران</span>
+              <div class="portfolio-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 12v9"/><path d="M17 3c-1.7 0-3 1.3-3 3v4h3"/><path d="M17 10v11"/></svg>
+              </div>
             </div>
             <div class="portfolio-card__body">
-              <h3 class="portfolio-card__title">رستوران سنتی گلستان</h3>
-              <p class="portfolio-card__desc">منوی کامل با ۶۰ آیتم، پیش‌غذا، غذای اصلی، دسر و نوشیدنی + گالری تصاویر</p>
-              <div class="portfolio-card__meta">
-                <span>تحویل: ۷۲ ساعت</span>
-                <span>پکیج اختصاصی</span>
-              </div>
+              <h3 class="portfolio-card__title">رستوران گلستان</h3>
+              <p class="portfolio-card__desc">منوی کامل ۶۰ آیتم</p>
             </div>
           </article>
 
-          <article class="portfolio-card" data-category="fastfood">
+          <article class="portfolio-card">
             <div class="portfolio-card__visual portfolio-card__visual--fastfood">
-              <span class="portfolio-card__icon" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M4 15h16"/><path d="M6 19h12"/></svg>
-              </span>
-              <span class="portfolio-card__cat">فست‌فود</span>
+              <div class="portfolio-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M4 15h16"/><path d="M6 19h12"/></svg>
+              </div>
             </div>
             <div class="portfolio-card__body">
               <h3 class="portfolio-card__title">برگرلند</h3>
-              <p class="portfolio-card__desc">منوی QR تک‌صفحه‌ای با ۱۸ آیتم، طراحی جسورانه، آماده در ۲۴ ساعت</p>
-              <div class="portfolio-card__meta">
-                <span>تحویل: ۲۴ ساعت</span>
-                <span>QR تک‌صفحه‌ای</span>
-              </div>
+              <p class="portfolio-card__desc">منوی QR سریع</p>
             </div>
           </article>
 
-          <article class="portfolio-card" data-category="cafe">
-            <div class="portfolio-card__visual portfolio-card__visual--cafe">
-              <span class="portfolio-card__icon" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 2 1 3.5"/><path d="M12 3c0 1.5 1 2 1 3.5"/></svg>
-              </span>
-              <span class="portfolio-card__cat">کافه</span>
+          <article class="portfolio-card">
+            <div class="portfolio-card__visual portfolio-card__visual--bakery">
+              <div class="portfolio-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13c0-3 2.5-5 6-5s6 2 6 5"/><path d="M4 13h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4Z"/><path d="M8 13v6"/><path d="M12 13v6"/><path d="M16 13v6"/></svg>
+              </div>
             </div>
             <div class="portfolio-card__body">
-              <h3 class="portfolio-card__title">کافه رست</h3>
-              <p class="portfolio-card__desc">منوی دیجیتال با بخش ویژه قهوه‌های تخصصی، دسته‌بندی دمنوش‌ها و کیک‌ها</p>
-              <div class="portfolio-card__meta">
-                <span>تحویل: ۴۸ ساعت</span>
-                <span>پنل مدیریت</span>
-              </div>
+              <h3 class="portfolio-card__title">قنادی شیرین</h3>
+              <p class="portfolio-card__desc">گالری کیک و شیرینی</p>
             </div>
           </article>
 
-          <article class="portfolio-card" data-category="restaurant">
-            <div class="portfolio-card__visual portfolio-card__visual--restaurant">
-              <span class="portfolio-card__icon" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M6 12v9"/><path d="M17 3c-1.7 0-3 1.3-3 3v4h3"/><path d="M17 10v11"/></svg>
-              </span>
-              <span class="portfolio-card__cat">رستوران</span>
-            </div>
-            <div class="portfolio-card__body">
-              <h3 class="portfolio-card__title">رستوران دریایی ماهی</h3>
-              <p class="portfolio-card__desc">منوی seafood با دسته‌بندی ویژه، عکاسی حرفه‌ای، طراحی اختصاصی</p>
-              <div class="portfolio-card__meta">
-                <span>تحویل: ۷۲ ساعت</span>
-                <span>VIP</span>
-              </div>
-            </div>
-          </article>
 
-          <article class="portfolio-card" data-category="fastfood">
-            <div class="portfolio-card__visual portfolio-card__visual--fastfood">
-              <span class="portfolio-card__icon" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M4 15h16"/><path d="M6 19h12"/></svg>
-              </span>
-              <span class="portfolio-card__cat">فست‌فود</span>
-            </div>
-            <div class="portfolio-card__body">
-              <h3 class="portfolio-card__title">پیتزا ۳۶۵</h3>
-              <p class="portfolio-card__desc">منوی QR با دسته‌بندی پیتزا، پاستا، نوشیدنی + قیمت‌گذاری پویا</p>
-              <div class="portfolio-card__meta">
-                <span>تحویل: ۲۴ ساعت</span>
-                <span>QR تک‌صفحه‌ای</span>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== FREE DEMO BANNER ===== -->
-    <section class="free-demo-banner" aria-label="درخواست دموی رایگان">
-      <div class="container free-demo-banner__inner">
-        <div class="free-demo-banner__text">
-          <h3>هنوز مطمئن نیستی؟</h3>
-          <p>یه دموی رایگان از منوی خودت بسازیم — بدون هزینه، بدون تعهد.</p>
-        </div>
-        <a href="#contact" class="btn btn--primary">درخواست دموی رایگان</a>
-      </div>
-    </section>
-
-    <!-- ===== PRICING ===== -->
+    <!-- PRICING -->
     <section class="section" id="pricing">
       <div class="container">
         <header class="section__header">
-          <h2 class="section__title">پلن‌ها — یه‌بار پرداخت، همیشه استفاده</h2>
-          <p class="section__subtitle">همه پلن‌ها شامل QR اختصاصی، هاست رایگان و پشتیبانی هستن</p>
+          <h2 class="section__title">پلن‌های قیمت‌گذاری</h2>
+          <p class="section__subtitle">پلنی متناسب با کسب‌وکار خود انتخاب کنید</p>
         </header>
-
-        <div class="pricing-grid">
+        <div class="pricing-slider">
           <article class="pricing-card">
-            <header class="pricing-card__header">
-              <h3 class="pricing-card__name">پایه</h3>
-              <p class="pricing-card__tagline">مناسب کسب‌وکارهای کوچک</p>
-              <div class="pricing-card__price">
-                <span class="pricing-card__amount">۲۹۰٬۰۰۰</span>
-                <small>تومان</small>
-              </div>
-              <p class="pricing-card__period">یک‌بار پرداخت</p>
-            </header>
+            <h3 class="pricing-card__name">ECONOMY</h3>
+            <p class="pricing-card__tagline">غرفه‌های کوچک، فست‌فود محلی</p>
+            <div class="pricing-card__price"><span class="pricing-card__amount">۹۹۰٬۰۰۰</span><small>تومان</small></div>
+            <p class="pricing-card__period">ماهانه</p>
             <ul class="pricing-card__features">
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>منوی تک‌صفحه‌ای با ۱۰ آیتم</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>QR کد اختصاصی</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>طراحی ریسپانسیو</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>هاست رایگان ۶ ماهه</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>پشتیبانی ۳ ماهه</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>۲۵ آیتم</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>۴ دسته‌بندی</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>QR اختصاصی</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>پشتیبانی ۵ روزه</span></li>
             </ul>
             <a href="#contact" class="pricing-card__cta">شروع کن</a>
           </article>
 
           <article class="pricing-card pricing-card--featured">
             <span class="pricing-card__badge">پرفروش‌ترین</span>
-            <header class="pricing-card__header">
-              <h3 class="pricing-card__name">حرفه‌ای</h3>
-              <p class="pricing-card__tagline">انتخاب ۸۰٪ مشتری‌ها</p>
-              <div class="pricing-card__price">
-                <span class="pricing-card__amount">۵۹۰٬۰۰۰</span>
-                <small>تومان</small>
-              </div>
-              <p class="pricing-card__period">یک‌بار پرداخت</p>
-            </header>
+            <h3 class="pricing-card__name">STANDARD</h3>
+            <p class="pricing-card__tagline">کافه‌ها و رستوران‌های متوسط</p>
+            <div class="pricing-card__price"><span class="pricing-card__amount">۱٬۷۹۰٬۰۰۰</span><small>تومان</small></div>
+            <p class="pricing-card__period">ماهانه</p>
             <ul class="pricing-card__features">
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>همه امکانات پلن پایه</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>آیتم‌های نامحدود</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>دسته‌بندی نامحدود</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>گالری تصویر غذاها</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>پنل مدیریت ساده (بدون کدنویسی)</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>هاست رایگان ۱۲ ماهه</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>پشتیبانی ۶ ماهه</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>۶۰ آیتم</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>۱۰ دسته‌بندی</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>QR اختصاصی</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>پنل ادمین</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>۲ نقش کاربری</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>پشتیبانی ۳۰ روزه</span></li>
             </ul>
             <a href="#contact" class="pricing-card__cta">همین رو می‌خوام</a>
           </article>
 
           <article class="pricing-card">
-            <span class="pricing-card__badge pricing-card__badge--vip">VIP</span>
-            <header class="pricing-card__header">
-              <h3 class="pricing-card__name">اختصاصی</h3>
-              <p class="pricing-card__tagline">برای برندهای جدی</p>
-              <div class="pricing-card__price">
-                <span class="pricing-card__amount">۹۹۰٬۰۰۰</span>
-                <small>تومان</small>
-              </div>
-              <p class="pricing-card__period">یک‌بار پرداخت</p>
-            </header>
+            <h3 class="pricing-card__name">PRO</h3>
+            <p class="pricing-card__tagline">رستوران‌ها با سفارش بالا</p>
+            <div class="pricing-card__price"><span class="pricing-card__amount">۳٬۷۹۰٬۰۰۰</span><small>تومان</small></div>
+            <p class="pricing-card__period">ماهانه</p>
             <ul class="pricing-card__features">
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>همه امکانات پلن حرفه‌ای</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>طراحی اختصاصی از صفر</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>عکاسی حرفه‌ای از غذاها</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>دامنه اختصاصی (.ir) هدیه</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>هاست رایگان ۲۴ ماهه</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>پشتیبانی ۱۲ ماهه</span></li>
-              <li class="pricing-card__feature"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>تغییرات نامحدود</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>آیتم نامحدود</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>۱ عکس هر آیتم</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>سفارش سر میز</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>۳ نقش کاربری</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>دامنه اختصاصی</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>طراحی اختصاصی</span></li>
             </ul>
-            <a href="#contact" class="pricing-card__cta">مشاوره رایگان بگیر</a>
+            <a href="#contact" class="pricing-card__cta">همین رو می‌خوام</a>
+          </article>
+
+          <article class="pricing-card">
+            <span class="pricing-card__badge" style="background:#1d1d1f">VIP</span>
+            <h3 class="pricing-card__name">VIP</h3>
+            <p class="pricing-card__tagline">رستوران‌های بزرگ، زنجیره‌ای</p>
+            <div class="pricing-card__price"><span class="pricing-card__amount">۸٬۷۹۰٬۰۰۰</span><small>تومان</small></div>
+            <p class="pricing-card__period">ماهانه</p>
+            <ul class="pricing-card__features">
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>همه امکانات PRO</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>سفارش بیرون‌بر</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>نقش نامحدود</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>گزارش و آمار</span></li>
+              <li class="pricing-card__feature"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>API اختصاصی</span></li>
+            </ul>
+            <a href="#contact" class="pricing-card__cta">مشاوره رایگان</a>
           </article>
         </div>
-
-        <p class="pricing-note">
-          همه قیمت‌ها شامل مالیات هستن. <strong>۷ روز ضمانت بازگشت وجه بدون سوال.</strong>
-        </p>
       </div>
     </section>
 
-    <!-- ===== FEATURES ===== -->
+    <!-- FEATURES -->
     <section class="section section--alt" id="features">
       <div class="container">
         <header class="section__header">
-          <h2 class="section__title">چرا کسب‌وکارها پازل‌منو رو انتخاب می‌کنن؟</h2>
-          <p class="section__subtitle">ما فقط منو نمی‌سازیم — تجربه‌ای می‌سازیم که مشتری‌ت به یاد می‌آره</p>
+          <h2 class="section__title">چرا پازل منو؟</h2>
         </header>
-
         <div class="features-grid">
-          <article class="feature">
-            <div class="feature__icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
-            </div>
-            <h3 class="feature__title">آماده در ۴۸ ساعت</h3>
-            <p class="feature__desc">از ثبت سفارش تا تحویل، کمتر از دو روز کاری</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature__icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
-            </div>
-            <h3 class="feature__title">بدون نیاز به اپلیکیشن</h3>
-            <p class="feature__desc">مشتری فقط QR رو اسکن می‌کنه — نه نصب، نه ثبت‌نام</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature__icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-            </div>
-            <h3 class="feature__title">خودت ویرایش کن</h3>
-            <p class="feature__desc">پنل مدیریت ساده — قیمت و آیتم رو خودت عوض کن</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature__icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.5 2.6"/><path d="M21 3v6h-6"/></svg>
-            </div>
-            <h3 class="feature__title">به‌روزرسانی رایگان</h3>
-            <p class="feature__desc">هر بار منوت رو عوض کنی، ما رایگان آپدیت می‌کنیم</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature__icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <h3 class="feature__title">ضمانت بازگشت وجه</h3>
-            <p class="feature__desc">اگه راضی نبودی، ۷ روز فرصت داری پولت رو پس بگیری</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature__icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-            </div>
-            <h3 class="feature__title">پشتیبانی واقعی</h3>
-            <p class="feature__desc">تلفن و واتساپ مستقیم — نه ربات، نه تیکت</p>
-          </article>
+          <div class="feature"><div class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div><h3 class="feature__title">آماده در ۴۸ ساعت</h3><p class="feature__desc">تحویل سریع منوی شما</p></div>
+          <div class="feature"><div class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="10" y1="18" x2="14" y2="18"/></svg></div><h3 class="feature__title">بدون نیاز به اپ</h3><p class="feature__desc">فقط QR رو اسکن کن</p></div>
+          <div class="feature"><div class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3 class="feature__title">امنیت بالا</h3><p class="feature__desc">داده‌های شما محفوظ است</p></div>
+          <div class="feature"><div class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></div><h3 class="feature__title">پشتیبانی ۲۴/۷</h3><p class="feature__desc">همیشه در دسترس</p></div>
         </div>
       </div>
     </section>
 
-    <!-- ===== ABOUT ===== -->
-    <section class="section" id="about">
+    <!-- CONTACT -->
+    <section class="section" id="contact">
       <div class="container">
         <header class="section__header">
-          <h2 class="section__title">داستان پازل‌منو</h2>
+          <h2 class="section__title">تماس با ما</h2>
         </header>
-
-        <div class="about">
-          <p class="about__text">
-            پازل‌منو از یه مشکل ساده شروع شد: یه کافه‌دار بودم که
-            هر بار منو رو عوض می‌کردم، باید ۲۰۰ تا کاغذ چاپ می‌کردم.
-          </p>
-          <p class="about__text">
-            یه شب تصمیم گرفتم خودم یه منوی دیجیتال بسازم. نتیجه‌اش
-            این شد که دوستام هم خواستن، بعد رستوران‌های دیگه،
-            و الان بیش از ۱۲۰ کسب‌وکار توی ایران از پازل‌منو استفاده می‌کنن.
-          </p>
-          <p class="about__text">
-            ما هنوز هم همون تیم کوچیکیم — ولی به هر مشتری
-            مثل کسب‌وکار خودمون نگاه می‌کنیم.
-          </p>
-
-          <div class="stats">
-            <div class="stat">
-              <div class="stat__value">+۱۲۰</div>
-              <div class="stat__label">کسب‌وکار فعال</div>
-            </div>
-            <div class="stat">
-              <div class="stat__value">+۵۰</div>
-              <div class="stat__label">پروژه اختصاصی</div>
-            </div>
-            <div class="stat">
-              <div class="stat__value">۴۸ ساعت</div>
-              <div class="stat__label">میانگین تحویل</div>
-            </div>
-            <div class="stat">
-              <div class="stat__value">۹۸٪</div>
-              <div class="stat__label">رضایت مشتری</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CONTACT ===== -->
-    <section class="section section--alt" id="contact">
-      <div class="container">
-        <header class="section__header">
-          <h2 class="section__title">بیا درباره منوت حرف بزنیم</h2>
-          <p class="section__subtitle">یه مشاوره ۱۵ دقیقه‌ای رایگان </p>
-        </header>
-
         <div class="contact-card">
-          <p class="contact-card__text">
-            هر سوالی داری، یا می‌خوای مطمئن بشی پازل‌منو
-            مناسب کسب‌وکارته؟ همین حالا پیام بده.
-          </p>
-          <p class="contact-card__text contact-card__text--muted">
-            معمولاً کمتر از ۱ ساعت جواب می‌دیم.
-          </p>
-
+          <p class="contact-card__text">برای مشاوره رایگان یا سفارش، با ما در ارتباط باشید.</p>
           <div class="socials">
-            <a href="#" class="socials__link" aria-label="اینستاگرام">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
-            </a>
-            <a href="#" class="socials__link" aria-label="تلگرام">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
-            </a>
-            <a href="#" class="socials__link" aria-label="واتساپ">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
-            </a>
-            <a href="mailto:hello@puzzlemenu.ir" class="socials__link" aria-label="ایمیل">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
-            </a>
+            <a href="#" class="socials__link" aria-label="اینستاگرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg></a>
+            <a href="#" class="socials__link" aria-label="تلگرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg></a>
+            <a href="#" class="socials__link" aria-label="واتساپ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></a>
+            <a href="mailto:hello@pazzlemenu.ir" class="socials__link" aria-label="ایمیل"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>
           </div>
-
-          <p class="contact-card__phone">
-            یا مستقیم تماس بگیر: <a href="tel:+989120000000">۰۹۱۲-XXX-XXXX</a>
-          </p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      © ۱۴۰۴ <span class="site-footer__brand">پازل منو</span> — تمامی حقوق محفوظ است.
-      <br />
-      ساخته شده با <span aria-hidden="true">♥</span> در ایران
-    </div>
+    <div class="container">© ۱۴۰۴ پازل منو — تمامی حقوق محفوظ است.</div>
   </footer>
 
-  <!-- ===== FLOATING WHATSAPP ===== -->
-  <a href="https://wa.me/989120000000" class="whatsapp-float" aria-label="تماس با واتساپ" target="_blank" rel="noopener">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/>
-    </svg>
+  <a href="https://t.me/pazzlemenu" class="whatsapp-float" aria-label="تلگرام" target="_blank" rel="noopener">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.05-.2-.06-.06-.15-.04-.22-.02-.09.02-1.56.99-4.4 2.91-.42.29-.79.43-1.13.42-.37-.01-1.08-.21-1.61-.38-.65-.21-1.17-.32-1.13-.68.02-.19.28-.38.77-.58 3.01-1.31 5.02-2.18 6.02-2.6 2.87-1.19 3.47-1.4 3.86-1.4.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
   </a>
 
   <script src="assets/js/main.js"></script>

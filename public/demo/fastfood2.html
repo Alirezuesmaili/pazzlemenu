@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="منوی دیجیتال فست فود پازل">
+<title>منوی فست فود پازل</title>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FONTS & ICONS
+     ═══════════════════════════════════════════════════════════ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   ۱. RESET
+   ═══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+ul { list-style: none; }
+
+/* ═══════════════════════════════════════════════════════════════
+   ۲. VARIABLES — پالت ColorHunt جدید
+   #4379F2 (آبی) #FFEB00 (زرد) #6EC207 (سبز روشن) #117554 (سبز تیره)
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  /* پالت اصلی */
+  --c-blue:   #4379F2;
+  --c-yellow: #FFEB00;
+  --c-green:  #6EC207;
+  --c-deep:   #117554;
+
+  /* نقش‌های معنایی */
+  --primary:        var(--c-blue);
+  --primary-soft:   rgba(67, 121, 242, 0.10);
+  --primary-mid:    rgba(67, 121, 242, 0.22);
+
+  --secondary:      var(--c-green);
+  --secondary-soft: rgba(110, 194, 7, 0.12);
+  --secondary-mid:  rgba(110, 194, 7, 0.28);
+
+  --accent:         var(--c-yellow);
+  --accent-soft:    rgba(255, 235, 0, 0.18);
+  --accent-strong:  #c9b800;   /* زرد تیره‌تر برای کنتراست روی سفید */
+
+  --dark:           var(--c-deep);
+  --dark-soft:      rgba(17, 117, 84, 0.10);
+
+  /* نوترال‌های مشتق‌شده */
+  --bg:          #f8fafd;
+  --surface:     #ffffff;
+  --surface-alt: #f1f5fb;
+  --hairline:    rgba(17, 117, 84, 0.12);
+  --hairline-strong: rgba(17, 117, 84, 0.24);
+  --dotted:      rgba(17, 117, 84, 0.22);
+
+  /* جوهر (متن) */
+  --ink:      #117554;
+  --ink-soft: rgba(17, 117, 84, 0.72);
+  --ink-mute: rgba(17, 117, 84, 0.5);
+
+  /* تایپوگرافی */
+  --font-body: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+
+  /* شعاع */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* سایه */
+  --shadow-xs: 0 1px 2px rgba(17, 117, 84, 0.05);
+  --shadow-sm: 0 2px 8px rgba(17, 117, 84, 0.07);
+  --shadow-md: 0 8px 24px rgba(17, 117, 84, 0.10);
+
+  /* easing */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* layout */
+  --container: 1080px;
+  --gutter: clamp(1rem, 3vw, 1.75rem);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۳. CONTAINER
+   ═══════════════════════════════════════════════════════════════ */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۴. HEADER — هدر فشرده منو
+   ═══════════════════════════════════════════════════════════════ */
+.menu-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(248, 250, 253, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.menu-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+}
+
+.menu-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.menu-header__mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.menu-header__brand:hover .menu-header__mark {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.menu-header__name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-header__name em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.menu-header__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  color: var(--ink-mute);
+  white-space: nowrap;
+}
+
+.menu-header__meta i {
+  color: var(--secondary);
+  font-size: 0.65rem;
+  margin-left: 0.25rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۵. CATEGORY TABS — دسته‌بندی چسبان
+   ═══════════════════════════════════════════════════════════════ */
+.categories {
+  position: sticky;
+  top: 57px;
+  z-index: 40;
+  background: rgba(248, 250, 253, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.categories__scroll {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-block: 0.65rem;
+}
+
+.categories__scroll::-webkit-scrollbar { display: none; }
+
+.cat-tab {
+  flex-shrink: 0;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  transition: all 0.25s var(--ease);
+  white-space: nowrap;
+}
+
+.cat-tab:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.cat-tab.is-active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.cat-tab i {
+  font-size: 0.65rem;
+  margin-left: 0.35rem;
+  opacity: 0.85;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۶. MENU GRID — کارت‌های عمودی با تصویر دایره‌ای بالا
+   ═══════════════════════════════════════════════════════════════ */
+.menu-section {
+  padding-block: 1.5rem 2.5rem;
+}
+
+.menu-section__title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dashed var(--dotted);
+}
+
+.menu-section__title h2 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.menu-section__title .count {
+  font-size: 0.68rem;
+  color: var(--ink-mute);
+  opacity: 0.7;
+}
+
+/* ── گرید کارت‌ها ── */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.1rem;
+}
+
+/* ── کارت محصول ── */
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--hairline-strong);
+}
+
+/* ── قاب دایره‌ای عکس ── */
+.product-card__frame {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  margin-bottom: 0.85rem;
+  flex-shrink: 0;
+}
+
+/* حلقه بیرونی تزئینی */
+.product-card__frame::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  opacity: 0.55;
+  transition: inset 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+
+.product-card:hover .product-card__frame::before {
+  inset: -3px;
+  opacity: 1;
+}
+
+/* دایره اصلی عکس */
+.product-card__media {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--primary);
+  background: var(--surface-alt);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.35s var(--ease), transform 0.5s var(--ease-spring);
+}
+
+.product-card:hover .product-card__media {
+  border-color: var(--secondary);
+  transform: scale(1.03);
+}
+
+.product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.product-card:hover .product-card__media img {
+  transform: scale(1.1);
+}
+
+/* ── بج روی قاب ── */
+.product-card__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  z-index: 2;
+  padding: 0.18rem 0.5rem;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--primary);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 6px rgba(67, 121, 242, 0.35);
+  white-space: nowrap;
+}
+
+.product-card__badge--hot {
+  background: var(--secondary);
+  box-shadow: 0 2px 6px rgba(110, 194, 7, 0.35);
+}
+
+/* ── عنوان و متن ── */
+.product-card__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+  margin-bottom: 0.15rem;
+}
+
+.product-card__en {
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 0.5rem;
+}
+
+.product-card__desc {
+  font-size: 0.73rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  margin-bottom: 0.85rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.5em;
+}
+
+/* ── خط جداکننده ── */
+.product-card__rule {
+  width: 40px;
+  height: 1px;
+  background: var(--dotted);
+  margin-bottom: 0.65rem;
+}
+
+/* ── قیمت ── */
+.product-card__price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 0.25rem 0.7rem;
+  background: var(--accent-soft);
+  border-radius: var(--radius-pill);
+}
+
+.product-card__price small {
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: var(--ink-mute);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۷. FOOTER — نوار باریک تماس
+   ═══════════════════════════════════════════════════════════════ */
+.menu-footer {
+  border-top: 1px solid var(--hairline);
+  margin-top: 1.5rem;
+  padding-block: 1.25rem 1.5rem;
+}
+
+.menu-footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 0.85rem;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  transition: color 0.2s;
+}
+
+.contact-link:hover { color: var(--primary); }
+
+.contact-link i { font-size: 0.75rem; }
+
+.contact-link--ig i  { color: var(--primary); }
+.contact-link--loc i { color: var(--secondary); }
+.contact-link--tel i { color: var(--accent-strong); }
+
+.contact-link__value { direction: ltr; }
+
+.menu-footer__copy {
+  text-align: center;
+  font-size: 0.65rem;
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+}
+
+.menu-footer__copy i {
+  color: var(--primary);
+  font-size: 0.55rem;
+  margin-inline: 0.35rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۸. FOCUS VISIBLE
+   ═══════════════════════════════════════════════════════════════ */
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۹. REDUCED MOTION
+   ═══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .product-card:hover,
+  .product-card:hover .product-card__media,
+  .product-card:hover .product-card__media img {
+    transform: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۱۰. RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── موبایل کوچک: گرید ۲ ستونه، قاب کوچک‌تر ── */
+@media (max-width: 520px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .product-card {
+    padding: 1.1rem 0.65rem 0.85rem;
+  }
+
+  .product-card__frame {
+    width: 82px;
+    height: 82px;
+    margin-bottom: 0.65rem;
+  }
+
+  .product-card__title { font-size: 0.85rem; }
+  .product-card__desc  { font-size: 0.68rem; }
+  .product-card__price { font-size: 0.85rem; padding: 0.2rem 0.55rem; }
+}
+
+/* ── تبلت و بالاتر: گرید ۳ ستونه ── */
+@media (min-width: 768px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .product-card {
+    padding: 1.5rem 1.1rem 1.15rem;
+  }
+
+  .product-card__frame {
+    width: 116px;
+    height: 116px;
+  }
+
+  .product-card__title { font-size: 1rem; }
+  .product-card__desc  { font-size: 0.76rem; }
+}
+
+/* ── دسکتاپ: گرید ۴ ستونه ── */
+@media (min-width: 1024px) {
+  :root { --container: 1200px; }
+
+  .menu-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.35rem;
+  }
+
+  .product-card__frame {
+    width: 124px;
+    height: 124px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HEADER
+     ═══════════════════════════════════════════════════════════════ -->
+<header class="menu-header">
+  <div class="container menu-header__inner">
+    <div class="menu-header__brand">
+      <div class="menu-header__mark" aria-hidden="true">
+        <i class="fa-solid fa-pizza-slice"></i>
+      </div>
+      <div class="menu-header__name">فست فود <em>پازل</em></div>
+    </div>
+    <!-- ⚠️ PLACEHOLDER: ساعت کاری واقعی -->
+    <div class="menu-header__meta">
+      <span><i class="fa-regular fa-clock"></i> ۱۲ — ۲۳</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CATEGORY TABS
+     ═══════════════════════════════════════════════════════════════ -->
+<nav class="categories" aria-label="دسته‌بندی منو">
+  <div class="container">
+    <div class="categories__scroll" role="tablist">
+      <button class="cat-tab is-active" role="tab" aria-selected="true" data-cat="all">
+        <i class="fa-solid fa-list"></i>همه
+      </button>
+      <button class="cat-tab" role="tab" aria-selected="false" data-cat="burger">
+        <i class="fa-solid fa-burger"></i>برگر
+      </button>
+      <button class="cat-tab" role="tab" aria-selected="false" data-cat="pizza">
+        <i class="fa-solid fa-pizza-slice"></i>پیتزا
+      </button>
+      <button class="cat-tab" role="tab" aria-selected="false" data-cat="sandwich">
+        <i class="fa-solid fa-bread-slice"></i>ساندویچ
+      </button>
+      <button class="cat-tab" role="tab" aria-selected="false" data-cat="side">
+        <i class="fa-solid fa-drumstick-bite"></i>پیش‌غذا
+      </button>
+      <button class="cat-tab" role="tab" aria-selected="false" data-cat="drink">
+        <i class="fa-solid fa-cup"></i>نوشیدنی
+      </button>
+      <button class="cat-tab" role="tab" aria-selected="false" data-cat="salad">
+        <i class="fa-solid fa-leaf"></i>سالاد
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MAIN — گرید کارت‌های منو
+     ═══════════════════════════════════════════════════════════════ -->
+<main class="container">
+
+  <section class="menu-section" data-section="all">
+
+    <div class="menu-section__title">
+      <h2>منو</h2>
+      <span class="count" id="itemCount">— ۱۰ آیتم</span>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+
+      <!-- ══ آیتم ۱: برگر کلاسیک ══ -->
+      <!-- ⚠️ PLACEHOLDER: عنوان، قیمت، توضیحات، تصویر -->
+      <article class="product-card" data-cat="burger">
+        <div class="product-card__frame">
+          <div class="product-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&auto=format&fit=crop&q=80"
+              alt="برگر کلاسیک با گوشت گریل‌شده، پنیر چدار، کاهو و گوجه"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <span class="product-card__badge">پرفروش</span>
+        </div>
+        <h3 class="product-card__title">برگر کلاسیک</h3>
+        <div class="product-card__en">Classic Burger</div>
+        <p class="product-card__desc">گوشت گریل‌شده، پنیر چدار، کاهو، گوجه و سس مخصوص</p>
+        <div class="product-card__rule"></div>
+        <div class="product-card__price">۱۹۵<small>هزار</small></div>
+      </article>
+
+      <!-- ══ آیتم ۲: برگر پازل (ویژه) ══ -->
+      <article class="product-card" data-cat="burger">
+        <div class="product-card__frame">
+          <div class="product-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=300&auto=format&fit=crop&q=80"
+              alt="برگر ویژه پازل با گوشت دست‌ساز و پنیر ذوب‌شده"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <span class="product-card__badge product-card__badge--hot">ویژه</span>
+        </div>
+        <h3 class="product-card__title">برگر پازل</h3>
+        <div class="product-card__en">Puzzle Burger</div>
+        <p class="product-card__desc">گوشت دست‌ساز، چدار ذوب‌شده، سس مخصوص پازل، نان بریوش</p>
+        <div class="product-card__rule"></div>
+        <div class="product-card__price">۲۸۵<small>هزار</small></div>
+      </article>
+
+      <!-- ══ آیتم ۳: پیتزا پپرونی ══ -->
+      <article class="product-card" data-cat="pizza">
+        <div class="product-card__frame">
+          <div class="product-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=300&auto=format&fit=crop&q=80"
+              alt="پیتزا پپرونی با خمیر سنگی و پنیر کش‌دار"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <span class="product-card__badge">محبوب</span>
+        </div>
+        <h3 class="product-card__title">پیتزا پپرونی</h3>
+        <div class="product-card__en">Pepperoni Pizza</div>
+        <p class="product-card__desc">خمیر سنگی، سس گوجه تازه، موزارلا و پپرونی تند</p>
+        <div class="product-card__rule"></div>
+        <div class="product-card__price">۲۴۵<small>هزار</small></div>
+      </article>
+
+      <!-- ══ آیتم ۴: پیتزا مارگاریتا ══ -->
+      <article class="product-card" data-cat="pizza">
+        <div class="product-card__frame">
+          <div class="product-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=300&auto=format&fit=crop&q=80"
+              alt="پیتزا مارگاریتا با موزارلای تازه و ریحان"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        </div>
+        <h3 class="product-card__title">مارگاریتا</h3>
+        <div class="product-card__en">Margherita</div>
+        <p class="product-card__desc">سس گوجه، موزارلا تازه، ریحان و روغن زیتون</p>
+        <div class="product-card__rule"></div>
+        <div class="product-card__price">۱۸۵<small>هزار</small></div>
+      </article>
+
+      <!-- ══ آیتم ۵: ساندویچ فیله مرغ ══ -->
+      <article class="product-card" data-cat="sandwich">
+        <div class="product-card__frame">
+          <div class="product-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=300&auto=format&fit=crop&q=80"
+              alt="ساندویچ فیله مرغ سوخاری با کاهو و گوجه"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        </div>
+        <h3 class="product-card__title">ساندویچ فیله مرغ</h3>
+        <div class="product-card__en">Chicken Fillet</div>
+        <p class="product-card__desc">فیله مرغ سوخاری، کاهو، گوجه و سس مایونز تند</p>
+        <div class="product-card__rule"></div>
+        <div class="product-card__price">۱۷۵<small>هزار</small></div>
+      </article>
+
+      <!-- ══ آیتم ۶: هات‌داگ آلمانی ══ -->
+      <article class="product-card" data-cat="sandwich">
+        <div class="product-card__frame">
+          <div class="product-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1612392062798-27d0d9d1f5b5?w=300&auto=format&fit=crop&q=80"
+              alt="هات‌داگ آلمانی با سوسیس گریل‌شده و سس خردل"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        </div>
+        <h3 class="product-card__title">هات‌داگ آلمانی</h3>
+        <div class="product-card__en">German Hot Dog</div>
+        <p class="product-card__desc">سوسیس گریل‌شده، سس خردل، پیاز کاراملی و ترشی</p>
+        <div class="product-card__rule"></div>
+        <div class="product-card__price">۱۴۵<small>هزار</small></div>
+      </article>
+
+      <!-- ══ آیتم ۷: سیب‌زمینی ویژه ══ -->
+      <article class="product-card" data-cat="side">
+        <div class="product-card__frame">
+          <div class="product-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=300&auto=format&fit=crop&q=80"
+              alt="سیب‌زمینی سرخ‌کرده طلایی با پنیر چدار و بیکن"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        </div>
+        <h3 class="product-card__title">سیب‌زمینی ویژه</h3>
+        <div class="product-card__en">Special Fries</div>
+        <p class="product-card__desc">سیب‌زمینی تازه با پنیر چدار، بیکن و سس مخصوص</p>
+        <div class="product-card__rule"></div>
+        <div class="product-card__price">۸۵<small>هزار</small></div>
+      </article>
+
+      <!-- ══ آیتم ۸: ناگت مرغ ══ -->
+      <article class="product-card" data-cat="side">
+        <div class="product-card__frame">
+          <div class="product-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1562967914-608f82629710?w=300&auto=format&fit=crop&q=80"
+              alt="ناگت مرغ ترد سوخاری با سس"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        </div>
+        <h3 class="product-card__title">ناگت مرغ</h3>
+        <div class="product-card__en">Chicken Nuggets</div>
+        <p class="product-card__desc">۸ تکه ناگت مرغ ترد با دو نوع سس انتخابی</p>
+        <div class="product-card__rule"></div>
+        <div class="product-card__price">۱۲۰<small>هزار</small></div>
+      </article>
+
+      <!-- ══ آیتم ۹: میلک‌شیک شکلات ══ -->
+      <article class="product-card" data-cat="drink">
+        <div class="product-card__frame">
+          <div class="product-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=300&auto=format&fit=crop&q=80"
+              alt="میلک‌شیک شکلاتی با خامه فرم‌گرفته"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        </div>
+        <h3 class="product-card__title">میلک‌شیک شکلات</h3>
+        <div class="product-card__en">Chocolate Milkshake</div>
+        <p class="product-card__desc">بستنی شکلاتی، شیر تازه و خامه فرم‌گرفته</p>
+        <div class="product-card__rule"></div>
+        <div class="product-card__price">۹۵<small>هزار</small></div>
+      </article>
+
+      <!-- ══ آیتم ۱۰: سالاد سزار ══ -->
+      <article class="product-card" data-cat="salad">
+        <div class="product-card__frame">
+          <div class="product-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=300&auto=format&fit=crop&q=80"
+              alt="سالاد سزار با مرغ گریل‌شده و پارمزان"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        </div>
+        <h3 class="product-card__title">سالاد سزار</h3>
+        <div class="product-card__en">Caesar Salad</div>
+        <p class="product-card__desc">کاهو رومی، مرغ گریل‌شده، پارمزان و سس سزار</p>
+        <div class="product-card__rule"></div>
+        <div class="product-card__price">۱۵۵<small>هزار</small></div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER — نوار باریک تماس
+     ═══════════════════════════════════════════════════════════════ -->
+<footer class="menu-footer">
+  <div class="container">
+
+    <!-- ⚠️ PLACEHOLDER: اطلاعات تماس واقعی -->
+    <div class="menu-footer__contact">
+      <a href="https://instagram.com/puzzlefastfood" class="contact-link contact-link--ig" target="_blank" rel="noopener">
+        <i class="fa-brands fa-instagram"></i>
+        <span class="contact-link__value">@puzzlefastfood</span>
+      </a>
+
+      <span class="contact-link contact-link--loc">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>تهران، ولیعصر، پلاک ۱۲</span>
+      </span>
+
+      <a href="tel:+982112345678" class="contact-link contact-link--tel">
+        <i class="fa-solid fa-phone"></i>
+        <span class="contact-link__value">۰۲۱ ۱۲۳۴ ۵۶۷۸</span>
+      </a>
+    </div>
+
+    <div class="menu-footer__copy">
+      <i class="fa-solid fa-pizza-slice"></i>
+      © ۲۰۲۴ فست فود پازل
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     JAVASCRIPT — فیلتر دسته‌بندی
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ─────────────────────────────────────────────────────────────
+     ۱. CATEGORY FILTER
+     ───────────────────────────────────────────────────────────── */
+  var tabs = document.querySelectorAll('.cat-tab');
+  var cards = document.querySelectorAll('.product-card');
+  var itemCount = document.getElementById('itemCount');
+
+  function filterByCategory(category) {
+    var visible = 0;
+
+    cards.forEach(function (card) {
+      var cardCat = card.getAttribute('data-cat');
+      var show = (category === 'all' || cardCat === category);
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+
+    if (itemCount) {
+      itemCount.textContent = '— ' + visible + ' آیتم';
+    }
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-selected', 'false');
+      });
+
+      tab.classList.add('is-active');
+      tab.setAttribute('aria-selected', 'true');
+
+      filterByCategory(tab.getAttribute('data-cat'));
+    });
+  });
+
+  /* ─────────────────────────────────────────────────────────────
+     ۲. CONSOLE GREETING
+     ───────────────────────────────────────────────────────────── */
+  console.log(
+    '%c منوی پازل ',
+    'background:#4379F2; color:#FFEB00; font-size:14px; font-weight:bold; padding:4px 10px; border-radius:4px;'
+  );
+
+})();
+</script>
+
+</body>
+</html>

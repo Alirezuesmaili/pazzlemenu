@@ -1,337 +1,237 @@
-/* ============================================================
-   MAIN — Site Interactions
-   ============================================================ */
+'use strict';
 
-   'use strict';
-
-   (function () {
-     /* ===== Header scroll state ===== */
-     const header = document.getElementById('siteHeader');
-     const SCROLL_THRESHOLD = 40;
-   
-     const updateHeaderState = () => {
-       header.classList.toggle('scrolled', window.scrollY > SCROLL_THRESHOLD);
-     };
-   
-     window.addEventListener('scroll', updateHeaderState, { passive: true });
-     updateHeaderState();
-   
-     /* ===== Mobile navigation ===== */
-     const navToggle = document.getElementById('navToggle');
-     const navList = document.getElementById('navList');
-   
-     const setNavState = (isOpen) => {
-       navList.classList.toggle('is-open', isOpen);
-       navToggle.setAttribute('aria-expanded', String(isOpen));
-     };
-   
-     navToggle.addEventListener('click', () => {
-       setNavState(!navList.classList.contains('is-open'));
-     });
-   
-     navList.addEventListener('click', (event) => {
-       if (event.target.closest('.nav__link')) {
-         setNavState(false);
-       }
-     });
-   
-     document.addEventListener('keydown', (event) => {
-       if (event.key === 'Escape' && navList.classList.contains('is-open')) {
-         setNavState(false);
-       }
-     });
-   
-     /* ===== Reveal on scroll ===== */
-     const revealTargets = document.querySelectorAll('.product-card, .pricing-card');
-     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-   
-     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-       revealTargets.forEach((el) => el.classList.add('is-visible'));
-     } else {
-       const observer = new IntersectionObserver(
-         (entries) => {
-           entries.forEach((entry) => {
-             if (!entry.isIntersecting) return;
-             entry.target.classList.add('is-visible');
-             observer.unobserve(entry.target);
-           });
-         },
-         { threshold: 0.15 }
-       );
-   
-       revealTargets.forEach((el, index) => {
-         el.style.transitionDelay = `${index * 80}ms`;
-         observer.observe(el);
-       });
-     }
-   
-     /* ===== Demo category tabs ===== */
-     const demoCats = document.getElementById('demoCats');
-     const demoItems = document.getElementById('demoItems');
-   
-     if (demoCats && demoItems) {
-       const cats = demoCats.querySelectorAll('.demo__cat');
-       const items = demoItems.querySelectorAll('.demo__item');
-   
-       cats.forEach((cat) => {
-         cat.addEventListener('click', () => {
-           const targetCat = Number(cat.dataset.cat);
-   
-           cats.forEach((c) => c.classList.remove('demo__cat--active'));
-           cat.classList.add('demo__cat--active');
-   
-           items.forEach((item) => {
-             const itemCat = Number(item.dataset.category);
-             item.classList.toggle('is-hidden', itemCat !== targetCat);
-           });
-         });
-       });
-    }
-      /* ===== Portfolio filter ===== */
-  /* ===== Portfolio filter (multi-select) + Lightbox ===== */
-  const portfolioFilters = document.getElementById('portfolioFilters');
-  const portfolioGrid = document.getElementById('portfolioGrid');
-
-  if (portfolioFilters && portfolioGrid) {
-    const filterButtons = portfolioFilters.querySelectorAll('.portfolio-filter');
-    const portfolioCards = portfolioGrid.querySelectorAll('.portfolio-card');
-
-    // ذخیره دسته‌های فعال؛ «all» یعنی همه
-    let activeCategories = new Set(['all']);
-
-    const updateCards = () => {
-      portfolioCards.forEach((card) => {
-        const cardCat = card.dataset.category;
-        const show = activeCategories.has('all') || activeCategories.has(cardCat);
-        card.classList.toggle('is-hidden', !show);
-      });
-    };
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-
-        // «همه» → بقیه رو ریست کن
-        if (filter === 'all') {
-          activeCategories.clear();
-          activeCategories.add('all');
-        } else {
-          // اگه «همه» فعال بود، برش دار
-          activeCategories.delete('all');
-
-          // toggle دسته
-          if (activeCategories.has(filter)) {
-            activeCategories.delete(filter);
-          } else {
-            activeCategories.add(filter);
-          }
-
-          // اگه همه دسته‌ها غیرفعال شدن، برگرد به «همه»
-          if (activeCategories.size === 0) {
-            activeCategories.add('all');
-          }
-        }
-
-        // UI را همگام کن
-        filterButtons.forEach((b) => {
-          const f = b.dataset.filter;
-          const isActive = activeCategories.has(f);
-          b.classList.toggle('portfolio-filter--active', isActive);
-          b.setAttribute('aria-selected', String(isActive));
-        });
-
-        updateCards();
-      });
-    });
-
-    // Reveal animation
-    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-      const portfolioObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-visible');
-            portfolioObserver.unobserve(entry.target);
-          });
-        },
-        { threshold: 0.1 }
-      );
-
-      portfolioCards.forEach((card, index) => {
-        card.style.transitionDelay = `${index * 60}ms`;
-        portfolioObserver.observe(card);
-      });
-    } else {
-      portfolioCards.forEach((card) => card.classList.add('is-visible'));
-    }
+(function () {
+  const header = document.getElementById('siteHeader');
+  if (header) {
+    const update = () => header.classList.toggle('scrolled', window.scrollY > 10);
+    window.addEventListener('scroll', update, { passive: true });
+    update();
   }
-    /* ===== Portfolio Lightbox ===== */
-    const portfolioGrid2 = document.getElementById('portfolioGrid');
 
-    if (portfolioGrid2) {
-      // ساخت ساختار لایت‌باکس
-      const lightbox = document.createElement('div');
-      lightbox.className = 'lightbox';
-      lightbox.setAttribute('role', 'dialog');
-      lightbox.setAttribute('aria-modal', 'true');
-      lightbox.setAttribute('aria-label', 'نمایش نمونه کار');
-      lightbox.innerHTML = `
-        <div class="lightbox__backdrop" data-close></div>
-        <div class="lightbox__content">
-          <button class="lightbox__close" aria-label="بستن" data-close>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="6" y1="6" x2="18" y2="18"/>
-              <line x1="18" y1="6" x2="6" y2="18"/>
-            </svg>
-          </button>
-          <div class="lightbox__visual"></div>
-          <div class="lightbox__body">
-            <span class="lightbox__cat"></span>
-            <h3 class="lightbox__title"></h3>
-            <p class="lightbox__desc"></p>
-            <div class="lightbox__meta"></div>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(lightbox);
-  
-      const lbVisual = lightbox.querySelector('.lightbox__visual');
-      const lbCat = lightbox.querySelector('.lightbox__cat');
-      const lbTitle = lightbox.querySelector('.lightbox__title');
-      const lbDesc = lightbox.querySelector('.lightbox__desc');
-      const lbMeta = lightbox.querySelector('.lightbox__meta');
-      const lbClose = lightbox.querySelector('.lightbox__close');
-  
-      const openLightbox = (card) => {
-        const visual = card.querySelector('.portfolio-card__visual');
-        const cat = card.querySelector('.portfolio-card__cat');
-        const title = card.querySelector('.portfolio-card__title');
-        const desc = card.querySelector('.portfolio-card__desc');
-        const meta = card.querySelector('.portfolio-card__meta');
-  
-        // کپی کلاس گرادیان
-        lbVisual.className = 'lightbox__visual ' + visual.className;
-        lbVisual.innerHTML = visual.innerHTML;
-  
-        lbCat.textContent = cat ? cat.textContent : '';
-        lbTitle.textContent = title ? title.textContent : '';
-        lbDesc.textContent = desc ? desc.textContent : '';
-        lbMeta.innerHTML = meta ? meta.innerHTML : '';
-  
-        lightbox.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-        lbClose.focus();
-      };
-  
-      const closeLightbox = () => {
-        lightbox.classList.remove('is-open');
-        document.body.style.overflow = '';
-      };
-  
-      // کلیک روی کارت‌ها
-      portfolioGrid2.addEventListener('click', (event) => {
-        const card = event.target.closest('.portfolio-card');
-        if (card) openLightbox(card);
-      });
-  
-      // بستن
-      lightbox.addEventListener('click', (event) => {
-        if (event.target.closest('[data-close]')) closeLightbox();
-      });
-  
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && lightbox.classList.contains('is-open')) {
-          closeLightbox();
-        }
-      });
-    }
-      /* ===== Scroll Spy — هایلایت لینک بخش فعال ===== */
+  const navToggle = document.getElementById('navToggle');
+  const navList = document.getElementById('navList');
+  if (navToggle && navList) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navList.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navList.addEventListener('click', (e) => {
+      if (e.target.closest('.nav__link')) {
+        navList.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   const navLinks = document.querySelectorAll('.nav__link');
-  const sections = Array.from(document.querySelectorAll('main section[id]'));
-
-  if (navLinks.length && sections.length) {
+  const sections = document.querySelectorAll('main section[id]');
+  if (navLinks.length && sections.length && 'IntersectionObserver' in window) {
     const linkMap = new Map();
     navLinks.forEach((link) => {
       const href = link.getAttribute('href');
-      if (href && href.startsWith('#')) {
-        linkMap.set(href.slice(1), link);
-      }
+      if (href && href.startsWith('#')) linkMap.set(href.slice(1), link);
     });
-
-    const setActive = (id) => {
-      navLinks.forEach((link) => link.classList.remove('is-active'));
-      const activeLink = linkMap.get(id);
-      if (activeLink) activeLink.classList.add('is-active');
-    };
-
-    // روش ۱: IntersectionObserver — دقیق‌تر برای بخش‌های بلند
-    if ('IntersectionObserver' in window) {
-      const visibleSections = new Map();
-
-      const spyObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              visibleSections.set(entry.target.id, entry.intersectionRatio);
-            } else {
-              visibleSections.delete(entry.target.id);
-            }
-          });
-
-          if (visibleSections.size > 0) {
-            // بخشی که بیشترین visibility رو داره انتخاب کن
-            let bestId = null;
-            let bestRatio = -1;
-            visibleSections.forEach((ratio, id) => {
-              if (ratio > bestRatio) {
-                bestRatio = ratio;
-                bestId = id;
-              }
-            });
-            if (bestId) setActive(bestId);
-          }
-        },
-        {
-          rootMargin: '-40% 0px -50% 0px', // نقطه تمرکز وسط صفحه
-          threshold: [0, 0.25, 0.5, 0.75, 1],
-        }
-      );
-
-      sections.forEach((section) => spyObserver.observe(section));
-    } else {
-      // fallback ساده برای مرورگرهای قدیمی
-      const onScroll = () => {
-        const scrollPos = window.scrollY + window.innerHeight * 0.4;
-        let currentId = null;
-        sections.forEach((section) => {
-          if (section.offsetTop <= scrollPos) currentId = section.id;
-        });
-        if (currentId) setActive(currentId);
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    }
-
-    // وقتی روی لینک کلیک می‌کنی، فوراً فعالش کن (تجربه بهتر)
-    navLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        const href = link.getAttribute('href');
-        if (href && href.startsWith('#')) {
-          setActive(href.slice(1));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((l) => l.classList.remove('is-active'));
+          const active = linkMap.get(entry.target.id);
+          if (active) active.classList.add('is-active');
         }
       });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach((s) => observer.observe(s));
+  }
+
+  const demoCats = document.getElementById('demoCats');
+  const demoItems = document.getElementById('demoItems');
+  if (demoCats && demoItems) {
+    const cats = demoCats.querySelectorAll('.demo__cat');
+    const items = demoItems.querySelectorAll('.demo__item');
+    const filter = (cat) => {
+      items.forEach((item) => { item.style.display = item.dataset.category === cat ? '' : 'none'; });
+    };
+    cats.forEach((c) => {
+      c.addEventListener('click', () => {
+        cats.forEach((x) => x.classList.remove('active'));
+        c.classList.add('active');
+        filter(c.dataset.cat);
+      });
+    });
+    if (cats.length) filter(cats[0].dataset.cat);
+  }
+
+  /* ===== SLIDER ===== */
+  function initSlider(trackSelector) {
+    const track = document.querySelector(trackSelector);
+    if (!track || track.dataset.sliderInit) return;
+    track.dataset.sliderInit = '1';
+    track.classList.add('slider-track');
+
+    const cards = Array.from(track.children);
+    if (!cards.length) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'slider-wrap';
+    track.parentNode.insertBefore(wrap, track);
+    wrap.appendChild(track);
+
+    // دکمه قبلی (سمت راست) — نوک پیکان به سمت راست
+    const prevBtn = document.createElement('button');
+    prevBtn.className = 'slider-nav slider-nav--prev';
+    prevBtn.setAttribute('aria-label', 'قبلی');
+    prevBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+
+    // دکمه بعدی (سمت چپ) — نوک پیکان به سمت چپ
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'slider-nav slider-nav--next';
+    nextBtn.setAttribute('aria-label', 'بعدی');
+    nextBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+
+    wrap.appendChild(prevBtn);
+    wrap.appendChild(nextBtn);
+
+    const dotsWrap = document.createElement('div');
+    dotsWrap.className = 'slider-dots';
+    wrap.appendChild(dotsWrap);
+
+    const getGap = () => parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 16;
+    const getCardWidth = () => cards[0].getBoundingClientRect().width;
+
+    function getVisibleCount() {
+      const step = getCardWidth() + getGap();
+      return Math.max(1, Math.round(track.clientWidth / step));
+    }
+
+    function getPageCount() {
+      return Math.max(1, Math.ceil(cards.length / getVisibleCount()));
+    }
+
+    function getCurrentPage() {
+      const step = getCardWidth() + getGap();
+      const visible = getVisibleCount();
+      const pageWidth = visible * step;
+      const scrollPos = Math.abs(track.scrollLeft);
+      return Math.min(getPageCount() - 1, Math.round(scrollPos / Math.max(1, pageWidth)));
+    }
+
+    function scrollToPage(pageIndex) {
+      pageIndex = Math.max(0, Math.min(getPageCount() - 1, pageIndex));
+      const visible = getVisibleCount();
+      const targetCard = pageIndex * visible;
+      const el = cards[Math.min(targetCard, cards.length - 1)];
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+    }
+
+    function renderDots() {
+      const count = getPageCount();
+      if (dotsWrap.dataset.count === String(count)) return;
+      dotsWrap.dataset.count = String(count);
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('button');
+        dot.className = 'slider-dot' + (i === 0 ? ' is-active' : '');
+        dot.addEventListener('click', () => scrollToPage(i));
+        dotsWrap.appendChild(dot);
+      }
+    }
+
+    function updateDots() {
+      const dots = dotsWrap.querySelectorAll('.slider-dot');
+      if (!dots.length) return;
+      const current = getCurrentPage();
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+    }
+
+    function updateButtons() {
+      const current = getCurrentPage();
+      const total = getPageCount();
+      prevBtn.disabled = current <= 0;
+      nextBtn.disabled = current >= total - 1;
+    }
+
+    // در RTL: «بعدی» می‌ره به صفحه بعد (کارت‌های سمت چپ)، «قبلی» به صفحه قبل
+    nextBtn.addEventListener('click', () => scrollToPage(getCurrentPage() + 1));
+    prevBtn.addEventListener('click', () => scrollToPage(getCurrentPage() - 1));
+
+    let scrollTimeout;
+    track.addEventListener('scroll', () => {
+      updateButtons();
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(updateDots, 80);
+    }, { passive: true });
+
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        renderDots();
+        updateButtons();
+        updateDots();
+      }, 200);
     });
 
-    // اگه صفحه در بالاترین نقطه بود (هیرو)، هیچ لینکی فعال نباشه
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (window.scrollY < 100) {
-          navLinks.forEach((link) => link.classList.remove('is-active'));
-        }
-      },
-      { passive: true }
-    );
+    renderDots();
+    updateButtons();
+    updateDots();
   }
-     
-   })();
+
+  initSlider('.products-slider');
+  initSlider('.portfolio-slider');
+  initSlider('.pricing-slider');
+
+
+})();
+
+/* ============================================================
+   HERO FADE — عکس با اسکرول محو می‌شه، سپس سفید
+   ============================================================ */
+(function () {
+  const hero = document.getElementById('hero');
+  const heroBg = document.getElementById('heroBg');
+  if (!hero || !heroBg) return;
+
+  let currentOpacity = 1;
+  let targetOpacity = 1;
+  let rafId = null;
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function animate() {
+    currentOpacity = lerp(currentOpacity, targetOpacity, 0.1);
+    heroBg.style.opacity = currentOpacity.toFixed(3);
+
+    if (Math.abs(currentOpacity - targetOpacity) > 0.001) {
+      rafId = requestAnimationFrame(animate);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function onScroll() {
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const viewportH = window.innerHeight || document.documentElement.clientHeight;
+
+    // progress: از ۰ تا ۱ در طول یه صفحه اسکرول
+    const rawProgress = Math.min(1, Math.max(0, scrollY / viewportH));
+
+    // easing نرم (ease-out cubic)
+    const eased = 1 - Math.pow(1 - rawProgress, 3);
+
+    // opacity از ۱ به ۰
+    targetOpacity = 1 - eased;
+
+    if (!rafId) {
+      rafId = requestAnimationFrame(animate);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('touchmove', onScroll, { passive: true });
+
+  onScroll();
+})();
