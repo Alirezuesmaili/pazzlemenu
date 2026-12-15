@@ -235,3 +235,101 @@
 
   onScroll();
 })();
+
+/* ============================================================
+   PHONE FOLDER — پوشه‌ی آیفونی
+   ============================================================ */
+(function () {
+  const folders = {
+    cafe: {
+      title: 'کافه',
+      items: [
+        { name: 'دمو ۱', file: 'demo/cafe1.html' },
+        { name: 'دمو ۲', file: 'demo/cafe2.html' }
+      ]
+    },
+    restoran: {
+      title: 'رستوران',
+      items: [
+        { name: 'دمو ۱', file: 'demo/restoran1.html' }
+      ]
+    },
+    fastfood: {
+      title: 'فست‌فود',
+      items: [
+        { name: 'دمو ۱', file: 'demo/fastfood1.html' },
+        { name: 'دمو ۲', file: 'demo/fastfood2.html' },
+        { name: 'دمو ۳', file: 'demo/pizza1.html' }
+      ]
+    },
+    fitnes: {
+      title: 'باشگاه',
+      items: [
+        { name: 'دمو ۱', file: 'demo/fitnes1.html' },
+        { name: 'دمو ۲', file: 'demo/fitnes2.html' }
+      ]
+    },
+    ghamadi: {
+      title: 'قنادی',
+      items: [
+        { name: 'دمو ۱', file: 'demo/ghamadi1.html' },
+        { name: 'دمو ۲', file: 'demo/ghamadi2.html' }
+      ]
+    },
+    hotel: {
+      title: 'هتل',
+      items: [
+        { name: 'دمو ۱', file: 'demo/hotel1.html' },
+        { name: 'دمو ۲', file: 'demo/hotel2.html' }
+      ]
+    }
+  };
+
+  const home = document.getElementById('phoneHome');
+  const folder = document.getElementById('phoneFolder');
+  const folderTitle = document.getElementById('folderTitle');
+  const folderGrid = document.getElementById('folderGrid');
+  const backBtn = document.getElementById('folderBack');
+
+  if (!home || !folder || !folderTitle || !folderGrid || !backBtn) return;
+
+  // باز کردن پوشه
+  function openFolder(key) {
+    const data = folders[key];
+    if (!data) return;
+
+    folderTitle.textContent = data.title;
+    folderGrid.innerHTML = '';
+
+    data.items.forEach((item) => {
+      const a = document.createElement('a');
+      a.href = item.file;
+      a.target = '_blank';
+      a.className = 'phone__folder-item';
+      a.innerHTML = `
+        <div class="phone__folder-item-icon">${item.name.replace('دمو ', '')}</div>
+        <div class="phone__folder-item-name">${item.name}</div>
+      `;
+      folderGrid.appendChild(a);
+    });
+
+    home.style.display = 'none';
+    folder.classList.add('is-open');
+  }
+
+  // بستن پوشه
+  function closeFolder() {
+    folder.classList.remove('is-open');
+    home.style.display = 'grid';
+  }
+
+  // کلیک روی آیکون‌ها
+  home.querySelectorAll('.phone__app').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.folder;
+      if (key) openFolder(key);
+    });
+  });
+
+  backBtn.addEventListener('click', closeFolder);
+})();
