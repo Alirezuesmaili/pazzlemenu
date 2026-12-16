@@ -2,11 +2,11 @@ FROM php:8.2-cli
 
 WORKDIR /app
 
-# کپی کردن محتوای public به داخل کانتینر
 COPY public/ /app/
 
-# سرور داخلی PHP روی پورت 8080
-EXPOSE 8080
+# کپی router.php به ریشه
+COPY public/router.php /app/router.php
 
-# اجرای PHP با router.php برای پشتیبانی از مسیریابی سفارشی
-CMD ["php", "-S", "0.0.0.0:8080", "router.php"]
+EXPOSE 80
+
+CMD ["php", "-S", "0.0.0.0:80", "router.php"]
