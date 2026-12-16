@@ -66,7 +66,7 @@ function renderMenu() {
       </tr>
     `).join('');
 
-    const uploadHtml = PLAN?.allow_images
+    const uploadHtml = PLAN?.allow_images && PLAN?.theme_capabilities?.supports_category_images
       ? `<label class="btn btn-secondary btn-small btn-upload">
            ${ICONS.img} آپلود عکس
            <input type="file" accept="image/*" hidden data-cat="${cat.id}">
@@ -218,10 +218,9 @@ async function updateItem(row, itemId, btn) {
   if (btn) btn.disabled = false;
 
   if (ok) {
+    // بعد از ذخیره، سبز کردن ردیف
     row.classList.add('is-saved');
     setTimeout(() => row.classList.remove('is-saved'), 1200);
-    // بارگذاری مجدد منو از دیتابیس
-    await loadMenu();
   }
 }
 

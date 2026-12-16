@@ -21,7 +21,7 @@ if (!$user) {
 $pdo = getDB();
 $plan = plan_row($pdo, $user['plan']);
 
-guard_can_upload_image($plan);
+guard_can_upload_image($plan, $user['theme'] ?? 'default');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);

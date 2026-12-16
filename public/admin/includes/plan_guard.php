@@ -43,12 +43,21 @@ function guard_can_add_item(PDO $pdo, array $user, array $plan): void {
     }
 }
 
-function guard_can_upload_image(array $plan): void {
+function guard_can_upload_image(array $plan, string $theme = 'default'): void {
     if (!can_images($plan)) {
         http_response_code(403);
         echo json_encode([
             'success' => false,
             'message' => 'پلن فعلی شما اجازه‌ی آپلود تصویر ندارد.'
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    if (!theme_supports_category_images($theme)) {
+        http_response_code(403);
+        echo json_encode([
+            'success' => false,
+            'message' => 'تم فعلی شما از عکس دسته‌بندی پشتیبانی نمی‌کند.'
         ], JSON_UNESCAPED_UNICODE);
         exit;
     }

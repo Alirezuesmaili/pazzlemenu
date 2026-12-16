@@ -10,6 +10,7 @@ require __DIR__ . '/../../db.php';
 require __DIR__ . '/../includes/auth.php';
 require __DIR__ . '/../includes/plan.php';
 require __DIR__ . '/../includes/plan_guard.php';
+require __DIR__ . '/../includes/theme.php';
 
 $user = current_user();
 if (!$user) {

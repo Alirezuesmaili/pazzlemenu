@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $p = $_POST['password'] ?? '';
 
     $stmt = getDB()->prepare("
-        SELECT u.*, c.plan_id, c.slug, p.code AS plan_code
+        SELECT u.*, c.plan_id, c.slug, c.theme, p.code AS plan_code
         FROM users u
         JOIN clients c ON c.id = u.client_id
         JOIN plans p ON p.id = c.plan_id
