@@ -2,7 +2,7 @@
 require __DIR__ . '/../db.php';
 require __DIR__ . '/includes/auth.php';
 require __DIR__ . '/includes/plan.php';
-require __DIR__ . '/includes/layout.php';
+require_once __DIR__ . '/includes/layout.php';
 
 $user = require_login();
 $pdo = getDB();
