@@ -1,6 +1,8 @@
 'use strict';
 
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
+
+  // ===== هدر: تغییر حالت با اسکرول =====
   const header = document.getElementById('siteHeader');
   if (header) {
     const update = () => header.classList.toggle('scrolled', window.scrollY > 10);
@@ -8,6 +10,7 @@
     update();
   }
 
+  // ===== منوی موبایل =====
   const navToggle = document.getElementById('navToggle');
   const navList = document.getElementById('navList');
   if (navToggle && navList) {
@@ -23,6 +26,7 @@
     });
   }
 
+  // ===== لینک فعال در ناوبری =====
   const navLinks = document.querySelectorAll('.nav__link');
   const sections = document.querySelectorAll('main section[id]');
   if (navLinks.length && sections.length && 'IntersectionObserver' in window) {
@@ -43,25 +47,7 @@
     sections.forEach((s) => observer.observe(s));
   }
 
-  const demoCats = document.getElementById('demoCats');
-  const demoItems = document.getElementById('demoItems');
-  if (demoCats && demoItems) {
-    const cats = demoCats.querySelectorAll('.demo__cat');
-    const items = demoItems.querySelectorAll('.demo__item');
-    const filter = (cat) => {
-      items.forEach((item) => { item.style.display = item.dataset.category === cat ? '' : 'none'; });
-    };
-    cats.forEach((c) => {
-      c.addEventListener('click', () => {
-        cats.forEach((x) => x.classList.remove('active'));
-        c.classList.add('active');
-        filter(c.dataset.cat);
-      });
-    });
-    if (cats.length) filter(cats[0].dataset.cat);
-  }
-
-  /* ===== SLIDER ===== */
+  // ===== اسلایدر =====
   function initSlider(trackSelector) {
     const track = document.querySelector(trackSelector);
     if (!track || track.dataset.sliderInit) return;
@@ -76,13 +62,11 @@
     track.parentNode.insertBefore(wrap, track);
     wrap.appendChild(track);
 
-    // دکمه قبلی (سمت راست) — نوک پیکان به سمت راست
     const prevBtn = document.createElement('button');
     prevBtn.className = 'slider-nav slider-nav--prev';
     prevBtn.setAttribute('aria-label', 'قبلی');
     prevBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
 
-    // دکمه بعدی (سمت چپ) — نوک پیکان به سمت چپ
     const nextBtn = document.createElement('button');
     nextBtn.className = 'slider-nav slider-nav--next';
     nextBtn.setAttribute('aria-label', 'بعدی');
@@ -151,7 +135,6 @@
       nextBtn.disabled = current >= total - 1;
     }
 
-    // در RTL: «بعدی» می‌ره به صفحه بعد (کارت‌های سمت چپ)، «قبلی» به صفحه قبل
     nextBtn.addEventListener('click', () => scrollToPage(getCurrentPage() + 1));
     prevBtn.addEventListener('click', () => scrollToPage(getCurrentPage() - 1));
 
@@ -181,65 +164,51 @@
   initSlider('.portfolio-slider');
   initSlider('.pricing-slider');
 
-
-})();
-
-/* ============================================================
-   HERO FADE — عکس با اسکرول محو می‌شه، سپس سفید
-   ============================================================ */
-(function () {
+  // ===== HERO FADE =====
   const hero = document.getElementById('hero');
   const heroBg = document.getElementById('heroBg');
-  if (!hero || !heroBg) return;
+  if (hero && heroBg) {
+    let currentOpacity = 1;
+    let targetOpacity = 1;
+    let rafId = null;
 
-  let currentOpacity = 1;
-  let targetOpacity = 1;
-  let rafId = null;
-
-  function lerp(a, b, t) {
-    return a + (b - a) * t;
-  }
-
-  function animate() {
-    currentOpacity = lerp(currentOpacity, targetOpacity, 0.1);
-    heroBg.style.opacity = currentOpacity.toFixed(3);
-
-    if (Math.abs(currentOpacity - targetOpacity) > 0.001) {
-      rafId = requestAnimationFrame(animate);
-    } else {
-      rafId = null;
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
     }
-  }
 
-  function onScroll() {
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-    const viewportH = window.innerHeight || document.documentElement.clientHeight;
+    function animate() {
+      currentOpacity = lerp(currentOpacity, targetOpacity, 0.1);
+      heroBg.style.opacity = currentOpacity.toFixed(3);
 
-    // progress: از ۰ تا ۱ در طول یه صفحه اسکرول
-    const rawProgress = Math.min(1, Math.max(0, scrollY / viewportH));
-
-    // easing نرم (ease-out cubic)
-    const eased = 1 - Math.pow(1 - rawProgress, 3);
-
-    // opacity از ۱ به ۰
-    targetOpacity = 1 - eased;
-
-    if (!rafId) {
-      rafId = requestAnimationFrame(animate);
+      if (Math.abs(currentOpacity - targetOpacity) > 0.001) {
+        rafId = requestAnimationFrame(animate);
+      } else {
+        rafId = null;
+      }
     }
+
+    function onScroll() {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const viewportH = window.innerHeight || document.documentElement.clientHeight;
+
+      const rawProgress = Math.min(1, Math.max(0, scrollY / viewportH));
+      const eased = 1 - Math.pow(1 - rawProgress, 3);
+
+      targetOpacity = 1 - eased;
+
+      if (!rafId) {
+        rafId = requestAnimationFrame(animate);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('touchmove', onScroll, { passive: true });
+
+    onScroll();
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  window.addEventListener('touchmove', onScroll, { passive: true });
-
-  onScroll();
-})();
-
-/* ============================================================
-   PHONE FOLDER — پوشه‌ی آیفونی
-   ============================================================ */
-(function () {
+  // ===== PHONE FOLDER =====
   const folders = {
     cafe: {
       title: 'کافه',
@@ -291,45 +260,44 @@
   const folderGrid = document.getElementById('folderGrid');
   const backBtn = document.getElementById('folderBack');
 
-  if (!home || !folder || !folderTitle || !folderGrid || !backBtn) return;
+  if (home && folder && folderTitle && folderGrid && backBtn) {
 
-  // باز کردن پوشه
-  function openFolder(key) {
-    const data = folders[key];
-    if (!data) return;
+    function openFolder(key) {
+      const data = folders[key];
+      if (!data) return;
 
-    folderTitle.textContent = data.title;
-    folderGrid.innerHTML = '';
+      folderTitle.textContent = data.title;
+      folderGrid.innerHTML = '';
 
-    data.items.forEach((item) => {
-      const a = document.createElement('a');
-      a.href = item.file;
-      a.target = '_blank';
-      a.className = 'phone__folder-item';
-      a.innerHTML = `
-        <div class="phone__folder-item-icon">${item.name.replace('دمو ', '')}</div>
-        <div class="phone__folder-item-name">${item.name}</div>
-      `;
-      folderGrid.appendChild(a);
+      data.items.forEach((item) => {
+        const a = document.createElement('a');
+        a.href = item.file;
+        a.target = '_blank';
+        a.className = 'phone__folder-item';
+        a.innerHTML = `
+          <div class="phone__folder-item-icon">${item.name.replace('دمو ', '')}</div>
+          <div class="phone__folder-item-name">${item.name}</div>
+        `;
+        folderGrid.appendChild(a);
+      });
+
+      home.style.display = 'none';
+      folder.classList.add('is-open');
+    }
+
+    function closeFolder() {
+      folder.classList.remove('is-open');
+      home.style.display = 'grid';
+    }
+
+    home.querySelectorAll('.phone__app').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.folder;
+        if (key) openFolder(key);
+      });
     });
 
-    home.style.display = 'none';
-    folder.classList.add('is-open');
+    backBtn.addEventListener('click', closeFolder);
   }
 
-  // بستن پوشه
-  function closeFolder() {
-    folder.classList.remove('is-open');
-    home.style.display = 'grid';
-  }
-
-  // کلیک روی آیکون‌ها
-  home.querySelectorAll('.phone__app').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.folder;
-      if (key) openFolder(key);
-    });
-  });
-
-  backBtn.addEventListener('click', closeFolder);
-})();
+});

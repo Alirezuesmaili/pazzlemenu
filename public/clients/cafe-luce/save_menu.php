@@ -1,16 +1,17 @@
 <?php
+declare(strict_types=1);
 session_start();
 
-// بررسی لاگین
-if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
+header('Content-Type: application/json; charset=utf-8');
+
+// بررسی احراز هویت
+if (empty($_SESSION['user_id'])) {
     http_response_code(401);
-    header('Content-Type: application/json; charset=utf-8');
     echo json_encode(['status' => 'error', 'message' => 'دسترسی غیرمجاز']);
     exit;
 }
 
-header('Content-Type: application/json; charset=utf-8');
-
+// خواندن ورودی
 $json = file_get_contents('php://input');
 $data = json_decode($json, true);
 
@@ -20,8 +21,21 @@ if ($data === null) {
     exit;
 }
 
+// اعتبارسنجی ساده
+if (!isset($data['categories']) || !is_array($data['categories'])) {
+    http_response_code(400);
+    echo json_encode(['status' => 'error', 'message' => 'ساختار داده نامعتبر است.']);
+    exit;
+}
+
+// نوشتن فایل
 $newJsonContent = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
 $filename = __DIR__ . '/menu.json';
+
+// پشتیبان‌گیری قبل از نوشتن
+if (is_file($filename)) {
+    copy($filename, $filename . '.bak');
+}
 
 if (file_put_contents($filename, $newJsonContent) !== false) {
     http_response_code(200);

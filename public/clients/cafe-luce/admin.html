@@ -1,35 +1,64 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>مدیریت کافه لوچه</title>
-  <link rel="stylesheet" href="admin.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/webp" href="assets/icons/logo.webp">
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
-  
+
   <header class="admin-header">
-    <h1>مدیریت کافه</h1>
+    <h1>مدیریت کافه لوچه</h1>
     <div class="header-actions">
-      <a href="admin_settings.html" class="btn-text">تنظیمات</a>
+      <a href="admin.html#settings" class="btn-text">تنظیمات</a>
       <a href="menu.html" target="_blank" class="btn-text">مشاهده سایت</a>
       <a href="logout.php" class="btn-text btn-danger-text">خروج</a>
     </div>
   </header>
 
   <main class="admin-container">
-    
-    <!-- دکمه‌ها وسط چین شدند -->
-    <div class="action-bar">
-      <button id="btn-add-category" class="btn btn-primary">+ دسته‌بندی جدید</button>
-      <button id="btn-save-json" class="btn btn-success">ذخیره تغییرات روی سرور</button>
-      <button id="btn-reload" class="btn btn-secondary">بازخوانی اطلاعات</button>
+
+    <!-- تب‌ها -->
+    <div class="tabs">
+      <button class="tab is-active" data-tab="menu">منو</button>
+      <button class="tab" data-tab="settings">تنظیمات</button>
     </div>
 
-    <div id="admin-categories" class="categories-list"></div>
+    <!-- تب منو -->
+    <div class="tab-panel is-active" id="tab-menu">
+      <div class="action-bar">
+        <button id="btn-add-category" class="btn-primary">+ دسته‌بندی جدید</button>
+        <button id="btn-save-json" class="btn-success">ذخیره تغییرات</button>
+        <button id="btn-reload" class="btn-secondary">بازخوانی</button>
+      </div>
+      <div id="admin-categories" class="categories-list"></div>
+    </div>
+
+    <!-- تب تنظیمات -->
+    <div class="tab-panel" id="tab-settings">
+      <div class="settings-card">
+        <h2>تنظیمات کافه</h2>
+        <p class="settings-desc">اطلاعات کلی کافه را ویرایش کنید.</p>
+        <div class="form-group">
+          <label>نام کافه</label>
+          <input type="text" id="setting-name" value="کافه لوچه">
+        </div>
+        <div class="form-group">
+          <label>توضیح کوتاه</label>
+          <input type="text" id="setting-desc" value="قهوه، صبحانه، دسر">
+        </div>
+        <button id="btn-save-settings" class="btn-primary">ذخیره تنظیمات</button>
+      </div>
+    </div>
+
   </main>
 
   <div id="toast" class="toast">تغییرات با موفقیت ذخیره شد!</div>
-  <script src="admin.js"></script>
+  <script src="assets/js/admin.js"></script>
 </body>
 </html>
