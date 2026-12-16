@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>۴۰۴ | پازل منو</title>
+  <title>۴۰۴ | دیجی پازل</title>
   <link rel="icon" type="image/png" href="assets/img/logo.png" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
@@ -38,10 +38,10 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="logo"><img src="assets/img/logo.png" alt="پازل منو" /></div>
+    <div class="logo"><img src="assets/img/logo.png" alt="دیجی پازل" /></div>
     <h1>۴۰۴</h1>
     <p>این صفحه پیدا نشد</p>
-    <a href="/">بازگشت به پازل منو</a>
+    <a href="/">بازگشت به دیجی پازل</a>
   </div>
 </body>
 </html>

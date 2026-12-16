@@ -1,5 +1,5 @@
 /* ============================================================
-   پازل منو — CSS واحد
+   دیجی پازل — CSS واحد
    ادغام‌شده از: base, layout, components, responsive
    ============================================================ */
 
@@ -1271,4 +1271,315 @@ img { height:auto; }
 
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+}
+/* ============================================================
+   RESPONSIVE — بهینه‌سازی برای موبایل و تبلت
+   ============================================================ */
+
+/* ===== تبلت (۹۰۰px و کمتر) ===== */
+@media (max-width: 900px) {
+  .site-header__inner {
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+  }
+
+  .nav__toggle {
+    display: flex;
+  }
+
+  .nav {
+    justify-self: end;
+  }
+
+  .nav__list {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(75vw, 280px);
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    background: #fff;
+    border-inline-start: 1px solid var(--border-light);
+    transform: translateX(100%);
+    transition: var(--transition);
+    z-index: 110;
+    padding-inline: 20px;
+  }
+
+  .nav__list.is-open {
+    transform: translateX(0);
+  }
+
+  .nav__link {
+    font-size: 0.95rem;
+  }
+
+  /* اسلایدرها: ۲ کارت در تبلت */
+  .product-card {
+    flex: 0 0 calc((100% - 16px) / 2);
+  }
+
+  .portfolio-card {
+    flex: 0 0 calc((100% - 16px) / 2);
+  }
+
+  .pricing-card {
+    flex: 0 0 calc((100% - 16px) / 2);
+  }
+
+  /* گوشی دمو: کوچک‌تر */
+  .phone {
+    width: min(280px, 80vw) !important;
+  }
+}
+
+/* ===== موبایل (۶۴۰px و کمتر) ===== */
+@media (max-width: 640px) {
+  :root {
+    --header-height: 56px;
+  }
+
+  .container {
+    padding-inline: 16px;
+  }
+
+  /* هدر */
+  .brand img {
+    height: 26px;
+  }
+
+  .brand__name {
+    font-size: 0.9rem;
+  }
+
+  /* Hero */
+  .hero-content__title {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  .hero-content__subtitle {
+    font-size: 0.9rem;
+  }
+
+  .hero-content__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  /* اسلایدرها: ۱ کارت در موبایل (تمام‌عرض) */
+  .product-card {
+    flex: 0 0 85%;
+    min-width: 0;
+  }
+
+  .portfolio-card {
+    flex: 0 0 85%;
+    min-width: 0;
+  }
+
+  .pricing-card {
+    flex: 0 0 85%;
+    min-width: 0;
+  }
+
+  .slider-wrap {
+    padding-inline: 0;
+  }
+
+  .slider-nav {
+    display: none;
+  }
+
+  /* دموی زنده: گوشی کوچک‌تر */
+  .phone {
+    width: min(260px, 78vw) !important;
+  }
+
+  .phone__app-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .phone__app-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .phone__app-name {
+    font-size: 0.65rem;
+  }
+
+  /* Features: ۱ ستون */
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Contact */
+  .contact-card {
+    padding: 24px 16px;
+  }
+
+  .socials {
+    justify-content: center;
+  }
+
+  /* Footer */
+  .site-footer {
+    font-size: 0.72rem;
+    padding-block: 24px;
+  }
+
+  /* WhatsApp float */
+  .whatsapp-float {
+    width: 44px;
+    height: 44px;
+    bottom: 16px;
+    inset-inline-start: 16px;
+  }
+}
+
+/* ===== موبایل خیلی کوچک (۳۶۰px و کمتر) ===== */
+@media (max-width: 360px) {
+  .hero-content__title {
+    font-size: 1.3rem;
+  }
+
+  .phone {
+    width: 85vw !important;
+  }
+
+  .product-card,
+  .portfolio-card,
+  .pricing-card {
+    flex: 0 0 92%;
+  }
+}
+
+/* ===== حالت افقی گوشی (landscape) ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding-block: 3rem;
+  }
+
+  .phone {
+    width: min(220px, 50vw) !important;
+  }
+}
+
+/* ===== کاهش انیمیشن برای کاربرانی که نمی‌خواهند ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   FIX: ریسپانسیو موبایل — هیرو کوتاه‌تر + کارت‌های وسط‌چین
+   ============================================================ */
+@media (max-width: 640px) {
+  .hero {
+    min-height: 55vh;
+    height: 55vh;
+    margin-top: var(--header-height);
+  }
+
+  .hero__bg {
+    background-position: center center;
+    background-size: cover;
+  }
+
+  .slider-track {
+    justify-content: center;
+  }
+
+  .product-card,
+  .portfolio-card,
+  .pricing-card {
+    flex: 0 0 82%;
+    margin-inline: auto;
+    scroll-snap-align: center;
+  }
+
+  .slider-wrap {
+    padding-inline: 16px;
+  }
+
+  .slider-dots {
+    justify-content: center;
+  }
+}
+
+/* ============================================================
+   FIX: اسکرول آزاد کارت‌ها + عکس هیرو ثابت در موبایل
+   ============================================================ */
+@media (max-width: 640px) {
+  /* هیرو */
+  .hero {
+    min-height: 50vh;
+    height: 50vh;
+    margin-top: var(--header-height);
+    position: relative;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('../img/hero-bg.webp');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 1;
+  }
+
+  /* اسکرول آزاد کارت‌ها */
+  .slider-track {
+    scroll-snap-type: none;
+    justify-content: flex-start;
+    padding-inline: 16px;
+  }
+
+  .product-card,
+  .portfolio-card,
+  .pricing-card {
+    flex: 0 0 78%;
+    scroll-snap-align: none;
+    margin-inline: 0;
+  }
+
+  .slider-track > * {
+    scroll-snap-align: none;
+  }
+}
+
+/* ============================================================
+   FIX: عکس هیرو در موبایل — کامل و بدون بریدگی
+   ============================================================ */
+@media (max-width: 640px) {
+  .hero {
+    min-height: auto;
+    height: auto;
+    margin-top: var(--header-height);
+    aspect-ratio: 16 / 9;
+    background: #f5f5f7;
+    overflow: hidden;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('../img/hero-bg.webp');
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 1;
+  }
 }
