@@ -212,3 +212,203 @@ body {
     flex-direction: column;
   }
 }
+
+/* ===== صفحه ویرایش منو ===== */
+.menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.menu-header h1 {
+  margin: 0;
+}
+
+.btn-small {
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+  width: auto;
+}
+
+.btn-danger {
+  background: #e53935;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #c62828;
+}
+
+/* ===== کارت دسته‌بندی ===== */
+.menu-category {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .03);
+}
+
+.menu-category__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.menu-category__header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+
+.menu-category__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ===== جدول آیتم‌ها ===== */
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.items-table th,
+.items-table td {
+  padding: 8px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.items-table th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  background: #fafafa;
+}
+
+.items-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.items-table .actions {
+  white-space: nowrap;
+  width: 80px;
+}
+
+.input-inline {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  background: #fff;
+}
+
+.input-inline:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.input-price {
+  width: 100px;
+  text-align: left;
+  direction: ltr;
+}
+
+.btn-icon {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  margin-inline-start: 4px;
+}
+
+.btn-icon:hover {
+  background: var(--bg);
+  border-color: var(--accent);
+}
+
+.btn-save {
+  color: var(--accent);
+}
+
+.btn-delete {
+  color: #e53935;
+}
+
+/* ===== موبایل ===== */
+@media (max-width: 700px) {
+  .menu-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-header .btn {
+    width: 100%;
+  }
+
+  .items-table thead {
+    display: none;
+  }
+
+  .items-table,
+  .items-table tbody,
+  .items-table tr,
+  .items-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .items-table tr {
+    background: #fafafa;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .items-table td {
+    border: none;
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .items-table td::before {
+    content: attr(data-label);
+    font-size: 0.72rem;
+    color: var(--muted);
+    min-width: 60px;
+  }
+
+  .items-table .actions {
+    justify-content: flex-end;
+    border-top: 1px dashed var(--border);
+    padding-top: 8px;
+    margin-top: 4px;
+  }
+
+  .input-price {
+    width: 100%;
+  }
+}
