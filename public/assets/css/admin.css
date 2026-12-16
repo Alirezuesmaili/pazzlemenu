@@ -164,3 +164,51 @@ body {
     flex-wrap: wrap;
   }
 }
+/* ===== ردیف اطلاعات (تاریخ شروع/پایان) ===== */
+.info-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.info-item {
+  flex: 1;
+  min-width: 160px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-item span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.info-item strong {
+  font-size: 0.95rem;
+  color: var(--text);
+  direction: ltr;
+  text-align: right;
+}
+
+/* ===== هشدار ===== */
+.alert-warning {
+  background: #fff8e1;
+  color: #8a6d00;
+  border: 1px solid #ffe082;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  margin: 12px 0;
+}
+
+@media (max-width: 600px) {
+  .info-row {
+    flex-direction: column;
+  }
+}
