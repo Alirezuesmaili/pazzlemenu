@@ -44,7 +44,7 @@ if (!can_admin($plan)) {
   <div id="usersContainer">
     <p class="muted">در حال بارگذاری...</p>
   </div>
-</main><?php render_admin_footer(); ?>
+</main><?php render_admin_footer(); ?><?php render_admin_footer(); ?>
 
 <script src="../assets/js/admin-users.js"></script>
 </body>

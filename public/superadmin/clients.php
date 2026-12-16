@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'creat
         $insUser->execute([$clientId, $adminUser, $hash]);
 
         $pdo->commit();
-        $msg = "کلاینت «$name» با موفقیت ساخته شد.";
+        $msg = "کلاینت «" . htmlspecialchars($name) . "» با موفقیت ساخته شد.";
     } catch (Exception $e) {
         if ($pdo->inTransaction()) $pdo->rollBack();
         $err = $e->getMessage();

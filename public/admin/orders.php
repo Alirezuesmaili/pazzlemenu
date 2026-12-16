@@ -42,7 +42,7 @@ if (!$canOrders) {
   <div id="ordersContainer">
     <p class="muted">در حال بارگذاری...</p>
   </div>
-</main><?php render_admin_footer(); ?>
+</main><?php render_admin_footer(); ?><?php render_admin_footer(); ?>
 
 <script src="../assets/js/admin-orders.js"></script>
 </body>

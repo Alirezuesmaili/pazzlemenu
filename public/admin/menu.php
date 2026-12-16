@@ -39,7 +39,7 @@ $plan = plan_row($pdo, $user['plan']);
   <div id="menuContainer">
     <p class="muted">در حال بارگذاری...</p>
   </div>
-</main><?php render_admin_footer(); ?>
+</main><?php render_admin_footer(); ?><?php render_admin_footer(); ?>
 
 <script src="../assets/js/admin-menu.js"></script>
 </body>
