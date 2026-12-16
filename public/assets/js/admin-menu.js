@@ -220,6 +220,8 @@ async function updateItem(row, itemId, btn) {
   if (ok) {
     row.classList.add('is-saved');
     setTimeout(() => row.classList.remove('is-saved'), 1200);
+    // بارگذاری مجدد منو از دیتابیس
+    await loadMenu();
   }
 }
 
