@@ -1110,3 +1110,11 @@ tr.is-saved input {
   border-bottom: 2px solid var(--accent);
   padding-bottom: 4px;
 }
+
+/* ===== لینک فعال در ناوبری ===== */
+.admin-header nav a.is-active {
+  color: var(--accent) !important;
+  font-weight: 700;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 4px;
+}

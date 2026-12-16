@@ -14,10 +14,10 @@ if (!function_exists('render_admin_header')) {
 
         $navItems = [
             'dashboard' => ['label' => 'داشبورد', 'href' => 'dashboard.php', 'show' => true],
-            'menu' => ['label' => 'منو', 'href' => 'menu.php', 'show' => $user['role'] === 'admin'],
-            'users' => ['label' => 'کاربران', 'href' => 'users.php', 'show' => $user['role'] === 'admin' && can_admin($plan)],
-            'orders' => ['label' => 'سفارش‌ها', 'href' => 'orders.php', 'show' => ($user['role'] === 'cashier') || ($user['role'] === 'admin' && can_cashier($plan))],
-            'tickets' => ['label' => 'تیکت‌ها', 'href' => 'tickets.php', 'show' => $user['role'] === 'admin'],
+            'menu'      => ['label' => 'منو',      'href' => 'menu.php',      'show' => $user['role'] === 'admin'],
+            'users'     => ['label' => 'کاربران',  'href' => 'users.php',     'show' => $user['role'] === 'admin' && can_admin($plan)],
+            'orders'    => ['label' => 'سفارش‌ها', 'href' => 'orders.php',    'show' => ($user['role'] === 'cashier') || ($user['role'] === 'admin' && can_cashier($plan))],
+            'tickets'   => ['label' => 'تیکت‌ها',  'href' => 'tickets.php',   'show' => $user['role'] === 'admin'],
         ];
         ?>
         <header class="admin-header">

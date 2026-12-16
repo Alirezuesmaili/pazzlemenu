@@ -23,27 +23,16 @@ if (!$canOrders) {
 <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <body class="admin-body">
-<header class="admin-header">
-  <div class="container admin-header__inner">
-    <strong>دیجی پازل — پنل مدیریت</strong>
-    <nav>
-      <a href="dashboard.php">داشبورد</a>
-      <?php if ($user['role'] === 'admin'): ?><a href="menu.php">منو</a><?php endif; ?>
-      <?php if (can_admin($plan)): ?><a href="users.php">کاربران</a><?php endif; ?>
-      <a href="orders.php">سفارش‌ها</a>
-      <a href="logout.php">خروج</a>
-    </nav>
-  </div>
-</header>
+<?php render_admin_header($user, 'orders'); ?>
 
 <main class="container admin-main">
   <h1>سفارش‌ها</h1>
-
   <div id="ordersContainer">
     <p class="muted">در حال بارگذاری...</p>
   </div>
-</main><?php render_admin_footer(); ?><?php render_admin_footer(); ?>
+</main>
 
+<?php render_admin_footer(); ?>
 <script src="../assets/js/admin-orders.js"></script>
 </body>
 </html>
