@@ -1,23 +1,19 @@
-﻿'use strict';
-
-/* ============================================================
-   کافه لوچه — منطق مشتری
-   خواندن menu.json و نمایش دسته‌بندی‌ها و آیتم‌ها
-   ============================================================ */
+'use strict';
 
 (function () {
   const container = document.getElementById('menu-categories');
   if (!container) return;
 
-  // مسیر فایل‌های تصویر
   const ICONS_PATH = 'assets/icons/';
+  const API_URL = '../../api/menu.php?slug=cafe-luce';
 
-  // بارگذاری منو
   async function loadMenu() {
     try {
-      const res = await fetch('menu.json?t=' + Date.now());
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const res = await fetch(API_URL, { credentials: 'same-origin' });
       const data = await res.json();
+
+      if (!data.success) throw new Error(data.message || 'خطا در خواندن منو');
+
       renderMenu(data);
     } catch (err) {
       console.error('خطا در خواندن منو:', err);
@@ -31,11 +27,12 @@
     }
   }
 
-  // نمایش منو
   function renderMenu(data) {
     container.innerHTML = '';
 
-    if (!data || !Array.isArray(data.categories) || data.categories.length === 0) {
+    const categories = data.categories || [];
+
+    if (!categories.length) {
       container.innerHTML = `
         <div class="category-card">
           <p style="text-align:center; color: var(--text-muted);">
@@ -46,26 +43,24 @@
       return;
     }
 
-    data.categories.forEach((category) => {
+    categories.forEach((category) => {
       const card = document.createElement('div');
       card.className = 'category-card';
 
-      // هدر دسته‌بندی
       const header = document.createElement('div');
       header.className = 'category-card__header';
 
-      // آیکون
       const icon = document.createElement('img');
       icon.className = 'category-card__icon';
-      icon.src = ICONS_PATH + category.id + '.webp';
+      icon.src = category.icon
+        ? '../../' + category.icon
+        : ICONS_PATH + category.id + '.webp';
       icon.alt = category.name || '';
       icon.loading = 'lazy';
       icon.onerror = function () {
-        // اگر تصویر پیدا نشد، آیکون پیش‌فرض
         this.style.display = 'none';
       };
 
-      // عنوان
       const title = document.createElement('h2');
       title.className = 'category-card__title';
       title.textContent = category.name || '';
@@ -74,7 +69,6 @@
       header.appendChild(title);
       card.appendChild(header);
 
-      // آیتم‌ها
       const items = category.items || [];
       if (items.length === 0) {
         const empty = document.createElement('p');
@@ -95,10 +89,10 @@
 
           const desc = document.createElement('div');
           desc.className = 'menu-item__desc';
-          desc.textContent = item.desc || '';
+          desc.textContent = item.description || '';
 
           info.appendChild(name);
-          if (item.desc) info.appendChild(desc);
+          if (item.description) info.appendChild(desc);
 
           const price = document.createElement('div');
           price.className = 'menu-item__price';
@@ -114,7 +108,6 @@
     });
   }
 
-  // فرمت قیمت (اضافه کردن کاما)
   function formatPrice(value) {
     if (value === null || value === undefined || value === '') return '۰';
     let clean = String(value).replace(/\D/g, '');
@@ -122,10 +115,8 @@
     return clean.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
 
-  // شروع
   loadMenu();
 
-  // هدر: تغییر حالت با اسکرول
   const header = document.getElementById('siteHeader');
   if (header) {
     const update = () => header.classList.toggle('scrolled', window.scrollY > 10);

@@ -627,3 +627,47 @@ tr.is-saved input {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ===== سفارش‌ها ===== */
+.order-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.order-meta strong {
+  color: var(--text);
+}
+
+.order-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.order-items li {
+  padding: 4px 0;
+  color: var(--text);
+}
+
+.order-items li::before {
+  content: '•';
+  color: var(--accent);
+  margin-inline-end: 6px;
+}
+
+@media (max-width: 600px) {
+  .order-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
