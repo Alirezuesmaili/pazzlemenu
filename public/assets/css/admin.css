@@ -884,3 +884,111 @@ tr.is-saved input {
     gap: 4px;
   }
 }
+
+/* ===== تیکت‌ها ===== */
+.ticket-card {
+  border-inline-start: 4px solid var(--accent);
+}
+
+.ticket-status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ticket-status--open {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.ticket-status--answered {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.ticket-status--closed {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.ticket-body {
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.ticket-body p {
+  margin: 0 0 6px;
+}
+
+.ticket-reply {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+}
+
+.ticket-reply strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #0369a1;
+}
+
+.ticket-reply p {
+  margin: 0 0 4px;
+}
+
+.reply-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  resize: vertical;
+  min-height: 60px;
+}
+
+.reply-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.reply-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* ===== فرم‌های داخل تیکت (textarea) ===== */
+.form-grid textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  resize: vertical;
+  width: 100%;
+}
+
+.form-grid textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ===== موبایل ===== */
+@media (max-width: 600px) {
+  .reply-actions {
+    flex-direction: column;
+  }
+  .reply-actions .btn {
+    width: 100%;
+  }
+}
