@@ -1,5 +1,6 @@
 <?php
-// router.php — برای php -S
+// router.php — برای سرور داخلی PHP (php -S)
+
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $file = __DIR__ . $uri;
 
