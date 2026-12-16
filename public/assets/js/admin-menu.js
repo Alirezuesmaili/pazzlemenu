@@ -66,7 +66,7 @@ function renderMenu() {
       </tr>
     `).join('');
 
-    const uploadHtml = PLAN?.allow_images && PLAN?.theme_capabilities?.supports_category_images
+    const uploadHtml = PLAN?.allow_images && PLAN?.theme_capabilities?.supports_category_images && PLAN?.theme_capabilities?.supports_category_images
       ? `<label class="btn btn-secondary btn-small btn-upload">
            ${ICONS.img} آپلود عکس
            <input type="file" accept="image/*" hidden data-cat="${cat.id}">

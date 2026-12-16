@@ -6,46 +6,50 @@ $admin = require_platform_admin();
 $pdo = getDB();
 
 $id = (int)($_GET['id'] ?? 0);
-if ($id <= 0) {
-    header('Location: clients.php');
-    exit;
-}
+if ($id <= 0) { header('Location: clients.php'); exit; }
 
-$msg = '';
-$err = '';
+$msg = ''; $err = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
     $planId = (int)($_POST['plan_id'] ?? 0);
     $theme = trim($_POST['theme'] ?? 'default');
     $status = $_POST['status'] ?? 'active';
+    $startDate = $_POST['start_date'] ?? null;
+    $duration = (int)($_POST['plan_duration_days'] ?? 30);
+    $adminUsername = trim($_POST['admin_username'] ?? '');
 
     try {
-        if ($name === '' || $planId <= 0) {
-            throw new Exception('نام و پلن الزامی هستند.');
+        if ($name === '' || $planId <= 0) throw new Exception('نام و پلن الزامی هستند.');
+        if (!in_array($duration, [30, 180, 365], true)) throw new Exception('مدت پلن نامعتبر.');
+
+        // تغییر نام کاربری ادمین (اگر فرستاده شده)
+        if ($adminUsername !== '') {
+            $cur = $pdo->prepare("SELECT id, username FROM users WHERE client_id = ? AND role = 'admin' LIMIT 1");
+            $cur->execute([$id]);
+            $adminRow = $cur->fetch();
+            if ($adminRow && $adminRow['username'] !== $adminUsername) {
+                if (username_exists($pdo, $adminUsername)) {
+                    throw new Exception('این نام کاربری قبلاً در سیستم استفاده شده است.');
+                }
+                $pdo->prepare("UPDATE users SET username = ? WHERE id = ?")->execute([$adminUsername, $adminRow['id']]);
+            }
         }
 
+        // لوگو
         $logoPath = null;
-
         if (!empty($_FILES['logo']) && $_FILES['logo']['error'] === UPLOAD_ERR_OK) {
             $tmp = $_FILES['logo']['tmp_name'];
             $info = @getimagesize($tmp);
-
-            if (!$info) throw new Exception('فایل لوگو یک تصویر معتبر نیست.');
-
+            if (!$info) throw new Exception('فایل لوگو معتبر نیست.');
             $mime = $info['mime'] ?? '';
-            $allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
-            if (!in_array($mime, $allowed, true)) {
-                throw new Exception('فرمت لوگو پشتیبانی نمی‌شود (JPG, PNG, WEBP, SVG).');
-            }
-
+            $allowed = ['image/jpeg','image/png','image/webp','image/svg+xml'];
+            if (!in_array($mime, $allowed, true)) throw new Exception('فرمت لوگو پشتیبانی نمی‌شود.');
             $ext = $mime === 'image/svg+xml' ? 'svg' : 'webp';
             $dir = __DIR__ . '/../uploads/clients/' . $id;
             if (!is_dir($dir)) mkdir($dir, 0755, true);
-
             $filename = 'logo-' . date('Ymd-His') . '-' . bin2hex(random_bytes(4)) . '.' . $ext;
             $dest = $dir . '/' . $filename;
-
             if ($mime === 'image/svg+xml') {
                 move_uploaded_file($tmp, $dest);
             } else {
@@ -56,57 +60,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     case 'image/webp': $src = @imagecreatefromwebp($tmp); break;
                 }
                 if ($src) {
-                    $w = imagesx($src);
-                    $h = imagesy($src);
-                    $maxW = 400;
-                    $newW = $w > $maxW ? $maxW : $w;
+                    $w = imagesx($src); $h = imagesy($src);
+                    $maxW = 400; $newW = $w > $maxW ? $maxW : $w;
                     $newH = (int)round($h * ($newW / $w));
-
                     $dst = imagecreatetruecolor($newW, $newH);
-                    imagealphablending($dst, false);
-                    imagesavealpha($dst, true);
-                    $transparent = imagecolorallocatealpha($dst, 0, 0, 0, 127);
-                    imagefill($dst, 0, 0, $transparent);
+                    imagealphablending($dst, false); imagesavealpha($dst, true);
+                    $t = imagecolorallocatealpha($dst, 0, 0, 0, 127);
+                    imagefill($dst, 0, 0, $t);
                     imagecopyresampled($dst, $src, 0, 0, 0, 0, $newW, $newH, $w, $h);
                     imagewebp($dst, $dest, 80);
-                    imagedestroy($src);
-                    imagedestroy($dst);
-                } else {
-                    move_uploaded_file($tmp, $dest);
-                }
+                    imagedestroy($src); imagedestroy($dst);
+                } else { move_uploaded_file($tmp, $dest); }
             }
-
             $logoPath = 'uploads/clients/' . $id . '/' . $filename;
         }
 
-        if ($logoPath) {
-            $pdo->prepare("UPDATE clients SET name = ?, plan_id = ?, theme = ?, status = ?, logo = ? WHERE id = ?")
-                ->execute([$name, $planId, $theme, $status, $logoPath, $id]);
-        } else {
-            $pdo->prepare("UPDATE clients SET name = ?, plan_id = ?, theme = ?, status = ? WHERE id = ?")
-                ->execute([$name, $planId, $theme, $status, $id]);
-        }
+        $sql = "UPDATE clients SET name=?, plan_id=?, theme=?, status=?, start_date=?, plan_duration_days=?";
+        $params = [$name, $planId, $theme, $status, $startDate ?: null, $duration];
+        if ($logoPath) { $sql .= ", logo=?"; $params[] = $logoPath; }
+        $sql .= " WHERE id=?";
+        $params[] = $id;
+        $pdo->prepare($sql)->execute($params);
 
         $msg = 'تغییرات ذخیره شد.';
-    } catch (Exception $e) {
-        $err = $e->getMessage();
-    }
+    } catch (Exception $e) { $err = $e->getMessage(); }
 }
 
 $st = $pdo->prepare("SELECT * FROM clients WHERE id = ?");
 $st->execute([$id]);
 $client = $st->fetch();
-
-if (!$client) {
-    header('Location: clients.php');
-    exit;
-}
+if (!$client) { header('Location: clients.php'); exit; }
 
 $plans = $pdo->query("SELECT * FROM plans ORDER BY price_monthly")->fetchAll();
 
 $usersStmt = $pdo->prepare("SELECT * FROM users WHERE client_id = ? ORDER BY id");
 $usersStmt->execute([$id]);
 $users = $usersStmt->fetchAll();
+
+$adminStmt = $pdo->prepare("SELECT username FROM users WHERE client_id = ? AND role = 'admin' LIMIT 1");
+$adminStmt->execute([$id]);
+$adminUsername = $adminStmt->fetchColumn() ?: '';
 ?>
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -148,6 +141,10 @@ $users = $usersStmt->fetchAll();
         <input type="text" value="<?= htmlspecialchars($client['slug']) ?>" disabled>
       </label>
 
+      <label>نام کاربری ادمین
+        <input type="text" name="admin_username" value="<?= htmlspecialchars($adminUsername) ?>" required>
+      </label>
+
       <label>پلن
         <select name="plan_id" required>
           <?php foreach ($plans as $p): ?>
@@ -156,6 +153,18 @@ $users = $usersStmt->fetchAll();
             </option>
           <?php endforeach; ?>
         </select>
+      </label>
+
+      <label>مدت پلن
+        <select name="plan_duration_days">
+          <option value="30" <?= (int)($client['plan_duration_days'] ?? 30) === 30 ? 'selected' : '' ?>>۱ ماه</option>
+          <option value="180" <?= (int)($client['plan_duration_days'] ?? 30) === 180 ? 'selected' : '' ?>>۶ ماه</option>
+          <option value="365" <?= (int)($client['plan_duration_days'] ?? 30) === 365 ? 'selected' : '' ?>>۱ سال</option>
+        </select>
+      </label>
+
+      <label>تاریخ شروع (میلادی)
+        <input type="date" name="start_date" value="<?= htmlspecialchars($client['start_date'] ?? '') ?>">
       </label>
 
       <label>تم
@@ -193,9 +202,7 @@ $users = $usersStmt->fetchAll();
       <p class="muted">کاربری ثبت نشده.</p>
     <?php else: ?>
       <table class="items-table">
-        <thead>
-          <tr><th>نام کاربری</th><th>نقش</th><th>وضعیت</th><th>آخرین ورود</th></tr>
-        </thead>
+        <thead><tr><th>نام کاربری</th><th>نقش</th><th>وضعیت</th><th>آخرین ورود</th></tr></thead>
         <tbody>
           <?php foreach ($users as $u): ?>
             <tr>

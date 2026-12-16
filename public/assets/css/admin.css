@@ -992,3 +992,113 @@ tr.is-saved input {
     width: 100%;
   }
 }
+
+/* ===== ریسپانسیو لاگین و پنل ===== */
+@media (max-width: 600px) {
+  .auth-body {
+    padding: 1rem;
+  }
+
+  .auth-card {
+    padding: 24px 16px;
+    border-radius: 14px;
+  }
+
+  .auth-title {
+    font-size: 1.05rem;
+  }
+
+  .form input, .form select, .form textarea {
+    font-size: 0.9rem;
+  }
+
+  .admin-header__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .admin-header nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .admin-header nav a {
+    font-size: 0.78rem;
+    padding: 4px 8px;
+  }
+
+  .admin-main {
+    padding: 16px 12px;
+  }
+
+  .menu-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .menu-header .btn {
+    width: 100%;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-card {
+    padding: 14px 10px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .items-table thead {
+    display: none;
+  }
+
+  .items-table, .items-table tbody, .items-table tr, .items-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .items-table tr {
+    background: #fafafa;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .items-table td {
+    border: none;
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .items-table .actions {
+    justify-content: flex-end;
+    border-top: 1px dashed var(--border);
+    padding-top: 8px;
+    margin-top: 4px;
+  }
+
+  .admin-footer__links {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 380px) {
+  .auth-card {
+    padding: 20px 12px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
