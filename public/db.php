@@ -33,3 +33,17 @@ function getDB(): PDO
         throw new RuntimeException('اتصال به دیتابیس برقرار نشد.');
     }
 }
+/**
+ * بررسی یکتایی نام کاربری در کل سیستم (users + platform_admins)
+ */
+function username_exists(PDO $pdo, string $username): bool {
+    $st1 = $pdo->prepare("SELECT id FROM users WHERE username = ? LIMIT 1");
+    $st1->execute([$username]);
+    if ($st1->fetch()) return true;
+
+    $st2 = $pdo->prepare("SELECT id FROM platform_admins WHERE username = ? LIMIT 1");
+    $st2->execute([$username]);
+    if ($st2->fetch()) return true;
+
+    return false;
+}

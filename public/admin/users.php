@@ -2,6 +2,7 @@
 require __DIR__ . '/../db.php';
 require __DIR__ . '/includes/auth.php';
 require __DIR__ . '/includes/plan.php';
+require __DIR__ . '/includes/layout.php';
 
 $user = require_admin();
 $pdo = getDB();
@@ -43,7 +44,7 @@ if (!can_admin($plan)) {
   <div id="usersContainer">
     <p class="muted">در حال بارگذاری...</p>
   </div>
-</main>
+</main><?php render_admin_footer(); ?>
 
 <script src="../assets/js/admin-users.js"></script>
 </body>

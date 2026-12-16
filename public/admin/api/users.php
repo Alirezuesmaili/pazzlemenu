@@ -1,6 +1,6 @@
 <?php
 /**
- * admin/api/users.php — API مدیریت کاربران
+ * admin/api/users.php — API مدیریت کاربران (فقط صندوق‌دار برای ادمین کلاینت)
  */
 
 header('Content-Type: application/json; charset=utf-8');
@@ -34,9 +34,9 @@ if (!can_admin($plan)) {
     exit;
 }
 
-// ===== GET: لیست کاربران =====
+// ===== GET: لیست کاربران (فقط صندوق‌دارها + خود ادمین) =====
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    $st = $pdo->prepare("SELECT id, username, role, is_active, last_login, created_at FROM users WHERE client_id = ? ORDER BY id");
+    $st = $pdo->prepare("SELECT id, username, role, is_active, last_login, created_at FROM users WHERE client_id = ? ORDER BY role, id");
     $st->execute([$clientId]);
 
     echo json_encode([
@@ -44,8 +44,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         'users' => $st->fetchAll(),
         'plan' => [
             'code' => $plan['code'],
-            'max_users' => max_users($plan),
             'allow_cashier' => can_cashier($plan),
+            'max_cashiers' => $plan['code'] === 'pro' ? 2 : ($plan['code'] === 'vip' ? null : 0),
         ]
     ], JSON_UNESCAPED_UNICODE);
     exit;
@@ -62,70 +62,60 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         switch ($action) {
 
-            // --- ایجاد کاربر ---
+            // --- ایجاد صندوق‌دار ---
             case 'create_user':
-                $max = max_users($plan);
-                if ($max !== null) {
-                    $cnt = $pdo->prepare("SELECT COUNT(*) FROM users WHERE client_id = ?");
+                if (!can_cashier($plan)) {
+                    throw new Exception('پلن فعلی شما اجازه‌ی ساخت صندوق‌دار را ندارد.');
+                }
+
+                // محدودیت تعداد صندوق‌دار
+                $maxCashiers = $plan['code'] === 'pro' ? 2 : ($plan['code'] === 'vip' ? null : 0);
+                if ($maxCashiers !== null) {
+                    $cnt = $pdo->prepare("SELECT COUNT(*) FROM users WHERE client_id = ? AND role = 'cashier'");
                     $cnt->execute([$clientId]);
-                    if ((int)$cnt->fetchColumn() >= $max) {
-                        throw new Exception("به سقف کاربران ($max) رسیده‌اید.");
+                    if ((int)$cnt->fetchColumn() >= $maxCashiers) {
+                        throw new Exception("به سقف صندوق‌دارها ($maxCashiers) رسیده‌اید.");
                     }
                 }
 
                 $username = trim($data['username'] ?? '');
                 $password = $data['password'] ?? '';
-                $role = $data['role'] ?? 'admin';
 
                 if ($username === '' || strlen($password) < 6) {
                     throw new Exception('نام کاربری الزامی و رمز باید حداقل ۶ کاراکتر باشد.');
                 }
 
-                if (!in_array($role, ['admin', 'cashier'], true)) {
-                    throw new Exception('نقش نامعتبر.');
-                }
-
-                if ($role === 'cashier' && !can_cashier($plan)) {
-                    throw new Exception('پلن فعلی شما اجازه‌ی نقش صندوقدار را ندارد.');
-                }
-
-                $chk = $pdo->prepare("SELECT id FROM users WHERE client_id = ? AND username = ?");
-                $chk->execute([$clientId, $username]);
-                if ($chk->fetch()) {
-                    throw new Exception('این نام کاربری قبلاً ثبت شده است.');
+                // یکتایی سراسری نام کاربری
+                if (username_exists($pdo, $username)) {
+                    throw new Exception('این نام کاربری قبلاً در سیستم استفاده شده است.');
                 }
 
                 $hash = password_hash($password, PASSWORD_BCRYPT);
-                $ins = $pdo->prepare("INSERT INTO users (client_id, username, password_hash, role, is_active) VALUES (?, ?, ?, ?, 1)");
-                $ins->execute([$clientId, $username, $hash, $role]);
+                $ins = $pdo->prepare("INSERT INTO users (client_id, username, password_hash, role, is_active) VALUES (?, ?, ?, 'cashier', 1)");
+                $ins->execute([$clientId, $username, $hash]);
 
                 echo json_encode(['success' => true, 'id' => $pdo->lastInsertId()], JSON_UNESCAPED_UNICODE);
                 break;
 
-            // --- ویرایش کاربر ---
+            // --- ویرایش صندوق‌دار ---
             case 'update_user':
                 $id = (int)($data['id'] ?? 0);
-                $role = $data['role'] ?? 'admin';
                 $isActive = isset($data['is_active']) ? (int)$data['is_active'] : 1;
                 $newPassword = $data['password'] ?? '';
 
                 if ($id <= 0) throw new Exception('شناسه نامعتبر.');
-                if (!in_array($role, ['admin', 'cashier'], true)) throw new Exception('نقش نامعتبر.');
-                if ($role === 'cashier' && !can_cashier($plan)) throw new Exception('پلن فعلی شما اجازه‌ی نقش صندوقدار را ندارد.');
 
-                // کاربر نباید خودش را غیرفعال یا نقشش را عوض کند
-                if ($id === (int)$user['id']) {
-                    if ($role !== 'admin' || $isActive !== 1) {
-                        throw new Exception('نمی‌توانید نقش یا وضعیت خودتان را تغییر دهید.');
-                    }
+                // کاربر نباید ادمین اصلی باشد (نمی‌توان صندوق‌دار را ادمین کرد یا ادمین را ویرایش کرد)
+                $chk = $pdo->prepare("SELECT id, role FROM users WHERE id = ? AND client_id = ?");
+                $chk->execute([$id, $clientId]);
+                $target = $chk->fetch();
+                if (!$target) throw new Exception('کاربر پیدا نشد.');
+                if ($target['role'] !== 'cashier') {
+                    throw new Exception('فقط صندوق‌دارها قابل ویرایش هستند.');
                 }
 
-                $chk = $pdo->prepare("SELECT id FROM users WHERE id = ? AND client_id = ?");
-                $chk->execute([$id, $clientId]);
-                if (!$chk->fetch()) throw new Exception('کاربر پیدا نشد.');
-
-                $params = [$role, $isActive];
-                $sql = "UPDATE users SET role = ?, is_active = ?";
+                $params = [$isActive];
+                $sql = "UPDATE users SET is_active = ?";
 
                 if ($newPassword !== '') {
                     if (strlen($newPassword) < 6) throw new Exception('رمز جدید باید حداقل ۶ کاراکتر باشد.');
@@ -142,15 +132,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 echo json_encode(['success' => true], JSON_UNESCAPED_UNICODE);
                 break;
 
-            // --- حذف کاربر ---
+            // --- حذف صندوق‌دار ---
             case 'delete_user':
                 $id = (int)($data['id'] ?? 0);
                 if ($id <= 0) throw new Exception('شناسه نامعتبر.');
-                if ($id === (int)$user['id']) throw new Exception('نمی‌توانید خودتان را حذف کنید.');
 
-                $chk = $pdo->prepare("SELECT id FROM users WHERE id = ? AND client_id = ?");
+                $chk = $pdo->prepare("SELECT id, role FROM users WHERE id = ? AND client_id = ?");
                 $chk->execute([$id, $clientId]);
-                if (!$chk->fetch()) throw new Exception('کاربر پیدا نشد.');
+                $target = $chk->fetch();
+                if (!$target) throw new Exception('کاربر پیدا نشد.');
+                if ($target['role'] !== 'cashier') {
+                    throw new Exception('فقط صندوق‌دارها قابل حذف هستند.');
+                }
 
                 $pdo->prepare("DELETE FROM users WHERE id = ? AND client_id = ?")->execute([$id, $clientId]);
 

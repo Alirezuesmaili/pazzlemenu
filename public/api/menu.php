@@ -22,7 +22,7 @@ try {
 
     // پیدا کردن کلاینت
     $clientStmt = $pdo->prepare("
-        SELECT c.id, c.name, c.theme, c.status, p.code AS plan_code
+        SELECT c.id, c.name, c.theme, c.logo, c.status, p.code AS plan_code
         FROM clients c
         JOIN plans p ON p.id = c.plan_id
         WHERE c.slug = ? AND c.status = 'active'

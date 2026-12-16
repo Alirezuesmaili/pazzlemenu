@@ -36,6 +36,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'creat
             throw new Exception('این اسلاگ قبلاً استفاده شده است.');
         }
 
+        // بررسی یکتایی نام کاربری ادمین (سراسری)
+        if (username_exists($pdo, $adminUser)) {
+            throw new Exception('این نام کاربری قبلاً در سیستم استفاده شده است.');
+        }
+
         $pdo->beginTransaction();
 
         $ins = $pdo->prepare("INSERT INTO clients (slug, name, plan_id, theme, status) VALUES (?, ?, ?, ?, 'active')");

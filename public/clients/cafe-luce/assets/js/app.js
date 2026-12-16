@@ -30,6 +30,12 @@
   function renderMenu(data) {
     container.innerHTML = '';
 
+    // لوگوی کلاینت در هدر
+    const brandImg = document.querySelector('.brand img');
+    if (brandImg && data.client && data.client.logo) {
+      brandImg.src = '../../' + data.client.logo;
+    }
+
     const categories = data.categories || [];
 
     if (!categories.length) {

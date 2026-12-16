@@ -5,12 +5,12 @@ let PLAN = null;
 
 document.addEventListener('DOMContentLoaded', () => {
   loadUsers();
-  document.getElementById('btnAddUser')?.addEventListener('click', addUser);
+  document.getElementById('btnAddUser')?.addEventListener('click', addCashier);
 });
 
 /* ===== آیکون‌ها ===== */
 const ICONS = {
-  edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  save: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>',
   del: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>'
 };
 
@@ -48,10 +48,18 @@ function renderUsers() {
     return;
   }
 
-  const maxUsers = PLAN?.max_users;
-  const countText = maxUsers === null || maxUsers === undefined
-    ? `${USERS.length} کاربر`
-    : `${USERS.length} از ${maxUsers} کاربر`;
+  // نمایش دکمه‌ی ساخت صندوق‌دار فقط اگر پلن اجازه بدهد
+  const addBtn = document.getElementById('btnAddUser');
+  if (addBtn) {
+    addBtn.style.display = PLAN?.allow_cashier ? '' : 'none';
+  }
+
+  // متن شمارش
+  const cashiersCount = USERS.filter(u => u.role === 'cashier').length;
+  const maxCashiers = PLAN?.max_cashiers;
+  const countText = maxCashiers === null
+    ? `${cashiersCount} صندوق‌دار (نامحدود)`
+    : `${cashiersCount} از ${maxCashiers} صندوق‌دار`;
 
   const header = document.createElement('p');
   header.className = 'muted';
@@ -80,39 +88,45 @@ function renderUsers() {
     const tr = document.createElement('tr');
     tr.dataset.userId = u.id;
 
+    // ادمین اصلی: فقط خواندنی (غیرقابل ویرایش/حذف)
+    const isMainAdmin = u.role === 'admin';
+
     tr.innerHTML = `
-      <td><input type="text" class="input-inline" value="${escapeHtml(u.username)}" data-field="username" disabled></td>
+      <td><input type="text" class="input-inline" value="${escapeHtml(u.username)}" disabled></td>
+      <td>${isMainAdmin ? '<strong>ادمین اصلی</strong>' : 'صندوق‌دار'}</td>
       <td>
-        <select class="input-inline" data-field="role">
-          <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>ادمین</option>
-          <option value="cashier" ${u.role === 'cashier' ? 'selected' : ''} ${PLAN?.allow_cashier ? '' : 'disabled'}>صندوقدار</option>
-        </select>
-      </td>
-      <td>
-        <select class="input-inline" data-field="is_active">
-          <option value="1" ${u.is_active == 1 ? 'selected' : ''}>فعال</option>
-          <option value="0" ${u.is_active == 0 ? 'selected' : ''}>غیرفعال</option>
-        </select>
+        ${isMainAdmin
+          ? '<span class="muted">همیشه فعال</span>'
+          : `<select class="input-inline" data-field="is_active">
+               <option value="1" ${u.is_active == 1 ? 'selected' : ''}>فعال</option>
+               <option value="0" ${u.is_active == 0 ? 'selected' : ''}>غیرفعال</option>
+             </select>`
+        }
       </td>
       <td>${escapeHtml(u.last_login || '-')}</td>
       <td class="actions">
-        <button class="btn-icon btn-save" title="ذخیره">${ICONS.edit}</button>
-        <button class="btn-icon btn-delete" title="حذف">${ICONS.del}</button>
+        ${isMainAdmin
+          ? '<span class="muted">—</span>'
+          : `<button class="btn-icon btn-save" title="ذخیره">${ICONS.save}</button>
+             <button class="btn-icon btn-delete" title="حذف">${ICONS.del}</button>`
+        }
       </td>
     `;
 
     tbody.appendChild(tr);
 
-    tr.querySelector('.btn-save')?.addEventListener('click', (e) => saveUserRow(tr, u.id, e.currentTarget));
-    tr.querySelector('.btn-delete')?.addEventListener('click', () => deleteUser(u.id, u.username));
+    if (!isMainAdmin) {
+      tr.querySelector('.btn-save')?.addEventListener('click', (e) => saveCashierRow(tr, u.id, e.currentTarget));
+      tr.querySelector('.btn-delete')?.addEventListener('click', () => deleteCashier(u.id, u.username));
+    }
   });
 
   container.appendChild(table);
 }
 
 /* ===== عملیات ===== */
-async function addUser() {
-  const username = prompt('نام کاربری جدید:');
+async function addCashier() {
+  const username = prompt('نام کاربری صندوق‌دار جدید:');
   if (!username || !username.trim()) return;
 
   const password = prompt('رمز عبور (حداقل ۶ کاراکتر):');
@@ -121,16 +135,12 @@ async function addUser() {
     return;
   }
 
-  const role = confirm('این کاربر نقش صندوقدار داشته باشد؟ (Cancel = ادمین)') ? 'cashier' : 'admin';
-
-  const ok = await apiCall({ action: 'create_user', username: username.trim(), password, role });
+  const ok = await apiCall({ action: 'create_user', username: username.trim(), password });
   if (ok) await loadUsers();
 }
 
-async function saveUserRow(row, userId, btn) {
-  const role = row.querySelector('select[data-field="role"]').value;
+async function saveCashierRow(row, userId, btn) {
   const isActive = parseInt(row.querySelector('select[data-field="is_active"]').value, 10);
-
   const newPassword = prompt('رمز عبور جدید (خالی = بدون تغییر):') || '';
 
   if (btn) btn.disabled = true;
@@ -138,7 +148,6 @@ async function saveUserRow(row, userId, btn) {
   const ok = await apiCall({
     action: 'update_user',
     id: userId,
-    role,
     is_active: isActive,
     password: newPassword
   });
@@ -151,8 +160,8 @@ async function saveUserRow(row, userId, btn) {
   }
 }
 
-async function deleteUser(id, username) {
-  if (!confirm(`کاربر «${username}» حذف شود؟`)) return;
+async function deleteCashier(id, username) {
+  if (!confirm(`صندوق‌دار «${username}» حذف شود؟`)) return;
 
   const ok = await apiCall({ action: 'delete_user', id });
   if (ok) await loadUsers();

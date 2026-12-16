@@ -2,6 +2,7 @@
 require __DIR__ . '/../db.php';
 require __DIR__ . '/includes/auth.php';
 require __DIR__ . '/includes/plan.php';
+require __DIR__ . '/includes/layout.php';
 
 $user = require_login();
 $pdo = getDB();
@@ -38,7 +39,7 @@ $plan = plan_row($pdo, $user['plan']);
   <div id="menuContainer">
     <p class="muted">در حال بارگذاری...</p>
   </div>
-</main>
+</main><?php render_admin_footer(); ?>
 
 <script src="../assets/js/admin-menu.js"></script>
 </body>
