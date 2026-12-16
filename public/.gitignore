@@ -1,0 +1,17 @@
+# فایل‌های اضافه
+*.zip
+*.bak
+*.log
+
+# پوشه‌های اضافه
+.vscode/
+node_modules/
+vendor/
+
+# فایل‌های تنظیمات محلی
+.env
+settings.json
+
+# فایل‌های موقت
+*.tmp
+*.swp
