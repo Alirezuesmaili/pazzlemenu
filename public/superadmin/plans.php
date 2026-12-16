@@ -54,6 +54,7 @@ $plans = $pdo->query("SELECT * FROM plans ORDER BY price_monthly")->fetchAll();
       <a href="clients.php">کلاینت‌ها</a>
       <a href="plans.php">پلن‌ها</a>
       <a href="themes.php">تم‌ها</a>
+      <a href="tickets.php">تیکت‌ها</a>
       <a href="logout.php">خروج</a>
     </nav>
   </div>
