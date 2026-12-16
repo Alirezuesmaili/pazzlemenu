@@ -3,6 +3,7 @@ require __DIR__ . '/../db.php';
 require __DIR__ . '/includes/auth.php';
 require __DIR__ . '/includes/plan.php';
 require __DIR__ . '/includes/layout.php';
+require __DIR__ . '/includes/layout.php';
 
 $user = require_login();
 $pdo = getDB();
@@ -80,6 +81,6 @@ $catsFull = ($maxCats !== null && $cats >= $maxCats);
     <div class="stat-card"><span><?= $items ?></span><small>آیتم</small></div>
     <div class="stat-card"><span><?= htmlspecialchars($user['plan']) ?></span><small>پلن فعلی</small></div>
   </div>
-</main><?php render_admin_footer(); ?>
+</main><?php render_admin_footer(); ?><?php render_admin_footer(); ?>
 </body>
 </html>

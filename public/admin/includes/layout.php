@@ -5,15 +5,17 @@
 
 function render_admin_header(array $user, string $activePage = ''): void
 {
-    $name = $user['client_name'] ?: 'دیجی پازل';
-    $logo = $user['client_logo'];
+    $name = $user['client_name'] ?? 'دیجی پازل';
+    $logo = $user['client_logo'] ?? null;
     $logoUrl = $logo ? '../' . htmlspecialchars($logo) : null;
 
+    $plan = plan_row(getDB(), $user['plan']);
+
     $navItems = [
-        'dashboard' => ['label' => 'داشبورد', 'href' => 'dashboard.php'],
+        'dashboard' => ['label' => 'داشبورد', 'href' => 'dashboard.php', 'show' => true],
         'menu' => ['label' => 'منو', 'href' => 'menu.php', 'show' => $user['role'] === 'admin'],
-        'users' => ['label' => 'کاربران', 'href' => 'users.php', 'show' => $user['role'] === 'admin' && can_admin(plan_row(getDB(), $user['plan']))],
-        'orders' => ['label' => 'سفارش‌ها', 'href' => 'orders.php', 'show' => ($user['role'] === 'cashier') || ($user['role'] === 'admin' && can_cashier(plan_row(getDB(), $user['plan'])))],
+        'users' => ['label' => 'کاربران', 'href' => 'users.php', 'show' => $user['role'] === 'admin' && can_admin($plan)],
+        'orders' => ['label' => 'سفارش‌ها', 'href' => 'orders.php', 'show' => ($user['role'] === 'cashier') || ($user['role'] === 'admin' && can_cashier($plan))],
         'tickets' => ['label' => 'تیکت‌ها', 'href' => 'tickets.php', 'show' => $user['role'] === 'admin'],
     ];
     ?>
@@ -29,7 +31,7 @@ function render_admin_header(array $user, string $activePage = ''): void
         </a>
         <nav>
           <?php foreach ($navItems as $key => $item): ?>
-            <?php if (isset($item['show']) && !$item['show']) continue; ?>
+            <?php if (!$item['show']) continue; ?>
             <a href="<?= $item['href'] ?>" class="<?= $activePage === $key ? 'is-active' : '' ?>">
               <?= $item['label'] ?>
             </a>
