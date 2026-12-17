@@ -1,11 +1,6 @@
 <?php
 declare(strict_types=1);
 
-// ============================================
-//  clients/cafe-luce/menu.html
-//  Serve کردن menu.html تم cafe3
-// ============================================
-
 $themeMenu = __DIR__ . '/../../themes/cafe3/menu.html';
 
 if (!is_file($themeMenu)) {
@@ -16,7 +11,7 @@ if (!is_file($themeMenu)) {
 
 $html = file_get_contents($themeMenu);
 
-// تزریق CAPS
+// تزریق CAPS — بدون </head>
 $capsScript = '<script>window.__CAPS__ = { logo: true, category: false, product: false };</script>';
 $html = str_replace('</head>', $capsScript . "\n</head>", $html);
 
