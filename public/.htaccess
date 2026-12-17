@@ -1,4 +1,4 @@
-﻿RewriteEngine On
+RewriteEngine On
 
 # ===== Route برای menu.html (از template + CAPS) =====
 # هر درخواست /clients/<slug>/menu.html → index.php
@@ -11,3 +11,5 @@ RewriteRule ^ - [L]
 
 # ===== بقیه → index.php =====
 RewriteRule ^ index.php [L]
+# ===== Route برای menu-cafe-luce.php =====
+RewriteRule ^clients/cafe-luce/menu\.html$ menu-cafe-luce.php [L]
