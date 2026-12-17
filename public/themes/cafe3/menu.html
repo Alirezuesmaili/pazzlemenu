@@ -277,7 +277,7 @@ body { background-image: none !important; }
   <header class="site-header" id="siteHeader">
     <div class="container site-header__inner">
       <a href="#" class="brand" id="brandLink">
-        <img src="../../assets/img/logo.webp" alt="لوگو" width="36" height="36" id="brandLogo" data-edit="brand.logo">
+        <img src="assets/img/logo.webp" alt="لوگو" width="36" height="36" id="brandLogo" data-edit="brand.logo">
         <span class="brand__name" id="brandName">کافه</span>
       </a>
     </div>
@@ -347,7 +347,7 @@ body { background-image: none !important; }
         document.getElementById('menuTitle').textContent = 'منوی ' + (data.brand.name || '');
         document.getElementById('menuSubtitle').textContent = data.brand.tagline || '';
         if (data.brand.logo) {
-          document.getElementById('brandLogo').src = '../../' + data.brand.logo;
+          document.getElementById('brandLogo').src = data.brand.logo;
         }
       }
 
