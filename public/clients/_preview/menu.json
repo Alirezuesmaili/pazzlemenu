@@ -1,0 +1,54 @@
+{
+    "brand": {
+        "title": "تست",
+        "tagline": "طعمی از آرامش",
+        "logo": ""
+    },
+    "contact": {
+        "address": "خیابان نمونه، پلاک ۱",
+        "phone": "۰۲۱-۱۲۳۴۵۶۷۸",
+        "instagram": "@preview"
+    },
+    "categories": [
+        {
+            "id": "cat-hot",
+            "title": "نوشیدنی‌های گرم",
+            "subtitle": "Hot Drinks",
+            "image": "",
+            "items": [
+                {
+                    "id": "item-1",
+                    "name": "اسپرسو تک",
+                    "price": "۱۲۰,۰۰۰",
+                    "desc": "قهوه عربیکا، دم‌آوری حرفه‌ای",
+                    "badge": "",
+                    "image": ""
+                },
+                {
+                    "id": "item-2",
+                    "name": "لاته",
+                    "price": "۱۸۰,۰۰۰",
+                    "desc": "شیر بخارپز، فوم نرم",
+                    "badge": "پرفروش",
+                    "image": ""
+                }
+            ]
+        },
+        {
+            "id": "cat-cold",
+            "title": "نوشیدنی‌های سرد",
+            "subtitle": "Cold Drinks",
+            "image": "",
+            "items": [
+                {
+                    "id": "item-3",
+                    "name": "آیس آمریکانو",
+                    "price": "۱۶۰,۰۰۰",
+                    "desc": "قهوه سرد، یخ",
+                    "badge": "",
+                    "image": ""
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+# ===== بکاپ‌های موقت =====
+_backup_extra_*/
+*.bak
+*.sql
+*.log
+
+# ===== فایل‌های سیستمی =====
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# ===== وابستگی‌ها =====
+node_modules/
+vendor/
+
+# ===== تنظیمات محلی =====
+.env
+settings.json
+
+# ===== IDE =====
+.vscode/
+.idea/

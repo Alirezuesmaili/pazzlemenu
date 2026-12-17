@@ -1,16 +1,16 @@
 <?php
 require __DIR__ . '/../db.php';
 require __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/layout.php';
 
 $admin = require_platform_admin();
 $pdo = getDB();
 
-// آمار کلی
 $clientsCount = (int)$pdo->query("SELECT COUNT(*) FROM clients")->fetchColumn();
 $usersCount = (int)$pdo->query("SELECT COUNT(*) FROM users")->fetchColumn();
 $itemsCount = (int)$pdo->query("SELECT COUNT(*) FROM items")->fetchColumn();
+$ticketsOpen = (int)$pdo->query("SELECT COUNT(*) FROM tickets WHERE status = 'open'")->fetchColumn();
 
-// لیست کلاینت‌ها با پلن و تعداد کاربر/آیتم
 $clients = $pdo->query("
     SELECT c.*, p.code AS plan_code, p.name AS plan_name,
            (SELECT COUNT(*) FROM users u WHERE u.client_id = c.id) AS users_count,
@@ -25,65 +25,74 @@ $clients = $pdo->query("
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پنل مدیر پلتفرم | دیجی پازل</title>
+<title>داشبورد مدیر پلتفرم | دیجی پازل</title>
 <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <body class="admin-body">
-<header class="admin-header">
-  <div class="container admin-header__inner">
-    <strong>دیجی پازل — مدیر پلتفرم</strong>
-    <nav>
-      <a href="dashboard.php">داشبورد</a>
-      <a href="clients.php">کلاینت‌ها</a>
-      <a href="plans.php">پلن‌ها</a>
-      <a href="themes.php">تم‌ها</a>
-      <a href="tickets.php">تیکت‌ها</a>
-      <a href="logout.php">خروج</a>
-    </nav>
-  </div>
-</header>
+<?php render_superadmin_header('dashboard'); ?>
 
 <main class="container admin-main">
-  <h1>داشبورد مدیر پلتفرم</h1>
-  <p>خوش آمدید، <strong><?= htmlspecialchars($admin['username']) ?></strong></p>
+  <div class="sa-hero">
+    <div>
+      <h1>داشبورد مدیر پلتفرم</h1>
+      <p>خوش آمدید، <strong><?= htmlspecialchars($admin['username']) ?></strong></p>
+    </div>
+    <a href="clients.php" class="btn btn-primary">مدیریت کلاینت‌ها</a>
+  </div>
 
   <div class="stats">
     <div class="stat-card"><span><?= $clientsCount ?></span><small>کلاینت</small></div>
     <div class="stat-card"><span><?= $usersCount ?></span><small>کاربر</small></div>
     <div class="stat-card"><span><?= $itemsCount ?></span><small>آیتم</small></div>
+    <div class="stat-card"><span><?= $ticketsOpen ?></span><small>تیکت باز</small></div>
   </div>
 
-  <h2>کلاینت‌ها</h2>
-  <?php if (empty($clients)): ?>
-    <p class="muted">هنوز کلاینتی ثبت نشده.</p>
-  <?php else: ?>
-    <table class="items-table">
-      <thead>
-        <tr>
-          <th>نام</th>
-          <th>Slug</th>
-          <th>پلن</th>
-          <th>کاربر</th>
-          <th>آیتم</th>
-          <th>وضعیت</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <?php foreach ($clients as $c): ?>
+  <section class="sa-section" style="margin-top:20px;">
+    <div class="sa-section__head">
+      <h2>کلاینت‌ها</h2>
+      <a href="clients.php" class="sa-link">مشاهده همه →</a>
+    </div>
+
+    <?php if (empty($clients)): ?>
+      <p class="muted">هنوز کلاینتی ثبت نشده.</p>
+    <?php else: ?>
+      <table class="items-table sa-table">
+        <thead>
           <tr>
-            <td><?= htmlspecialchars($c['name']) ?></td>
-            <td><?= htmlspecialchars($c['slug']) ?></td>
-            <td><?= htmlspecialchars($c['plan_name']) ?></td>
-            <td><?= (int)$c['users_count'] ?></td>
-            <td><?= (int)$c['items_count'] ?></td>
-            <td><?= htmlspecialchars($c['status']) ?></td>
-            <td><a href="client-edit.php?id=<?= (int)$c['id'] ?>" class="btn btn-small btn-primary">ویرایش</a></td>
+            <th>نام</th>
+            <th>Slug</th>
+            <th>پلن</th>
+            <th>کاربر</th>
+            <th>آیتم</th>
+            <th>وضعیت</th>
+            <th></th>
           </tr>
-        <?php endforeach; ?>
-      </tbody>
-    </table>
-  <?php endif; ?>
+        </thead>
+        <tbody>
+          <?php foreach ($clients as $c): ?>
+            <tr>
+              <td data-label="نام"><?= htmlspecialchars($c['name']) ?></td>
+              <td data-label="Slug"><code><?= htmlspecialchars($c['slug']) ?></code></td>
+              <td data-label="پلن"><span class="badge badge-plan"><?= htmlspecialchars($c['plan_name']) ?></span></td>
+              <td data-label="کاربر"><?= (int)$c['users_count'] ?></td>
+              <td data-label="آیتم"><?= (int)$c['items_count'] ?></td>
+              <td data-label="وضعیت">
+                <span class="badge <?= $c['status'] === 'active' ? 'badge-ok' : 'badge-off' ?>">
+                  <?= $c['status'] === 'active' ? 'فعال' : 'معلق' ?>
+                </span>
+              </td>
+              <td class="actions" data-label="عملیات">
+                <a href="client-edit.php?id=<?= (int)$c['id'] ?>" class="btn btn-small btn-primary">ویرایش</a>
+                <a href="../clients/<?= htmlspecialchars($c['slug']) ?>/menu.html" target="_blank" class="btn btn-small btn-secondary">مشاهده منو</a>
+              </td>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    <?php endif; ?>
+  </section>
 </main>
+
+<?php render_superadmin_footer(); ?>
 </body>
 </html>

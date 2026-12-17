@@ -8,25 +8,20 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnAddUser')?.addEventListener('click', addCashier);
 });
 
-/* ===== آیکون‌ها ===== */
 const ICONS = {
   save: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>',
   del: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>'
 };
 
-/* ===== بارگذاری کاربران ===== */
 async function loadUsers() {
   const container = document.getElementById('usersContainer');
   if (!container) return;
-
   container.innerHTML = '<p class="muted">در حال بارگذاری...</p>';
 
   try {
     const res = await fetch('api/users.php', { credentials: 'same-origin' });
     const data = await res.json();
-
     if (!data.success) throw new Error(data.message || 'خطا');
-
     USERS = data.users || [];
     PLAN = data.plan || {};
     renderUsers();
@@ -36,11 +31,9 @@ async function loadUsers() {
   }
 }
 
-/* ===== نمایش کاربران ===== */
 function renderUsers() {
   const container = document.getElementById('usersContainer');
   if (!container) return;
-
   container.innerHTML = '';
 
   if (!USERS.length) {
@@ -48,13 +41,9 @@ function renderUsers() {
     return;
   }
 
-  // نمایش دکمه‌ی ساخت صندوق‌دار فقط اگر پلن اجازه بدهد
   const addBtn = document.getElementById('btnAddUser');
-  if (addBtn) {
-    addBtn.style.display = PLAN?.allow_cashier ? '' : 'none';
-  }
+  if (addBtn) addBtn.style.display = PLAN?.allow_cashier ? '' : 'none';
 
-  // متن شمارش
   const cashiersCount = USERS.filter(u => u.role === 'cashier').length;
   const maxCashiers = PLAN?.max_cashiers;
   const countText = maxCashiers === null
@@ -87,14 +76,12 @@ function renderUsers() {
   USERS.forEach((u) => {
     const tr = document.createElement('tr');
     tr.dataset.userId = u.id;
-
-    // ادمین اصلی: فقط خواندنی (غیرقابل ویرایش/حذف)
     const isMainAdmin = u.role === 'admin';
 
     tr.innerHTML = `
-      <td><input type="text" class="input-inline" value="${escapeHtml(u.username)}" disabled></td>
-      <td>${isMainAdmin ? '<strong>ادمین اصلی</strong>' : 'صندوق‌دار'}</td>
-      <td>
+      <td data-label="نام کاربری"><input type="text" class="input-inline" value="${escapeHtml(u.username)}" disabled></td>
+      <td data-label="نقش">${isMainAdmin ? '<strong>ادمین اصلی</strong>' : 'صندوق‌دار'}</td>
+      <td data-label="وضعیت">
         ${isMainAdmin
           ? '<span class="muted">همیشه فعال</span>'
           : `<select class="input-inline" data-field="is_active">
@@ -103,8 +90,8 @@ function renderUsers() {
              </select>`
         }
       </td>
-      <td>${escapeHtml(u.last_login || '-')}</td>
-      <td class="actions">
+      <td data-label="آخرین ورود">${escapeHtml(u.last_login || '-')}</td>
+      <td class="actions" data-label="عملیات">
         ${isMainAdmin
           ? '<span class="muted">—</span>'
           : `<button class="btn-icon btn-save" title="ذخیره">${ICONS.save}</button>
@@ -124,7 +111,6 @@ function renderUsers() {
   container.appendChild(table);
 }
 
-/* ===== عملیات ===== */
 async function addCashier() {
   const username = prompt('نام کاربری صندوق‌دار جدید:');
   if (!username || !username.trim()) return;
@@ -144,14 +130,7 @@ async function saveCashierRow(row, userId, btn) {
   const newPassword = prompt('رمز عبور جدید (خالی = بدون تغییر):') || '';
 
   if (btn) btn.disabled = true;
-
-  const ok = await apiCall({
-    action: 'update_user',
-    id: userId,
-    is_active: isActive,
-    password: newPassword
-  });
-
+  const ok = await apiCall({ action: 'update_user', id: userId, is_active: isActive, password: newPassword });
   if (btn) btn.disabled = false;
 
   if (ok) {
@@ -162,12 +141,10 @@ async function saveCashierRow(row, userId, btn) {
 
 async function deleteCashier(id, username) {
   if (!confirm(`صندوق‌دار «${username}» حذف شود؟`)) return;
-
   const ok = await apiCall({ action: 'delete_user', id });
   if (ok) await loadUsers();
 }
 
-/* ===== API ===== */
 async function apiCall(payload) {
   try {
     const res = await fetch('api/users.php', {
@@ -176,7 +153,6 @@ async function apiCall(payload) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-
     const data = await res.json();
     if (!data.success) {
       alert(data.message || 'خطا در انجام عملیات');
@@ -190,7 +166,6 @@ async function apiCall(payload) {
   }
 }
 
-/* ===== کمکی ===== */
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')

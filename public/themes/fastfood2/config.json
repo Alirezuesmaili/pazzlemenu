@@ -1,0 +1,17 @@
+{
+    "code": "fastfood2",
+    "name": "فست‌فود ۲",
+    "category": "fastfood",
+    "capabilities": {
+        "logo": true,
+        "category_images": true,
+        "item_images": false,
+        "dark_mode": false
+    },
+    "colors": {
+        "ink": "#117554",
+        "amber": "#4379F2",
+        "sand": "#6EC207",
+        "cream": "#FFEB00"
+    }
+}

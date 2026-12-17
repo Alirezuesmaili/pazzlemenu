@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3123">
+<title>منوی دیجیتال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════════════════════════════════════
+   ۱. RESET — پایه‌گذاری تمیز
+   ═══════════════════════════════════════════════════════════════ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+ul, ol { list-style: none; }
+
+/* ═══════════════════════════════════════════════════════════════
+   ۲. VARIABLES — سیستم طراحی کامل
+   پالت: #6f5849 #a78b71 #e5bf89 #f6ebce
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  /* ── پالت اصلی (استخراج از ColorHunt) ── */
+  --c-deep:    #6f5849;   /* قهوه‌ای عمیق — DARK */
+  --c-tan:     #a78b71;   /* شتری — PRIMARY */
+  --c-gold:    #e5bf89;   /* طلایی مات — ACCENT */
+  --c-cream:   #f6ebce;   /* کرم روشن — SECONDARY/LIGHT */
+
+  /* ── نقش‌های معنایی ── */
+  --primary:        var(--c-tan);
+  --primary-soft:   rgba(167, 139, 113, 0.10);
+  --primary-mid:    rgba(167, 139, 113, 0.22);
+
+  --secondary:      #c4a87d;   /* مشتق‌شده از gold/tan برای هاور */
+  --secondary-soft: rgba(229, 191, 137, 0.18);
+
+  --accent:         var(--c-gold);
+  --accent-strong:  #b8925a;   /* مشتق‌شده — طلایی تیره‌تر برای کنتراست */
+  --accent-soft:    rgba(229, 191, 137, 0.28);
+
+  --dark:           var(--c-deep);
+  --dark-soft:      rgba(111, 88, 73, 0.10);
+
+  /* ── نوترال‌های مشتق‌شده ── */
+  --bg:          #faf6ec;
+  --surface:     #fffdf7;
+  --surface-alt: #f2e8d2;
+  --hairline:    rgba(111, 88, 73, 0.14);
+  --hairline-strong: rgba(111, 88, 73, 0.28);
+
+  /* ── جوهر (متن) ── */
+  --ink:      #4a3a2e;   /* مشتق‌شده از deep برای متن بدنه */
+  --ink-soft: rgba(74, 58, 46, 0.72);
+  --ink-mute: rgba(74, 58, 46, 0.48);
+
+  /* ── تایپوگرافی ── */
+  --font-display: 'Playfair Display', 'Vazirmatn', serif;
+  --font-body:    'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+
+  /* ── شعاع ── */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-pill: 999px;
+
+  /* ── سایه — مقیاس ارتفاع ۴ سطح ── */
+  --shadow-xs: 0 1px 2px rgba(74, 58, 46, 0.05);
+  --shadow-sm: 0 2px 8px rgba(74, 58, 46, 0.07);
+  --shadow-md: 0 8px 24px rgba(74, 58, 46, 0.10);
+  --shadow-lg: 0 16px 48px rgba(74, 58, 46, 0.13);
+
+  /* ── easing ── */
+  --ease:        cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── فواصل ── */
+  --container: 1200px;
+  --gutter:    clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۳. NOISE OVERLAY — بافت دانه‌ای ظریف
+   ═══════════════════════════════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۴. AMBIENT BACKGROUND — گرادیان محیطی برای عمق
+   ═══════════════════════════════════════════════════════════════ */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 12% 8%,  rgba(229, 191, 137, 0.14), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 88% 82%, rgba(167, 139, 113, 0.10), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 50% 0%,  rgba(246, 235, 206, 0.22), transparent 50%),
+    linear-gradient(180deg, var(--bg) 0%, #f4ecd9 100%);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۵. CONTAINER & UTILITIES
+   ═══════════════════════════════════════════════════════════════ */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.section-header .count {
+  font-size: 0.78rem;
+  color: var(--ink-mute);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۶. MASTHEAD — سربرگ مجله‌ای
+   ═══════════════════════════════════════════════════════════════ */
+.masthead {
+  padding-block: 2rem 1.25rem;
+  position: relative;
+}
+
+.masthead::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: var(--gutter);
+  left: var(--gutter);
+  height: 1px;
+  background: var(--hairline);
+}
+
+/* خط تأکید ۲px زیر هیرلاین */
+.masthead::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: var(--gutter);
+  width: 64px;
+  height: 2px;
+  background: var(--accent-strong);
+  z-index: 1;
+}
+
+.masthead__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.masthead__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.masthead__mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--dark);
+  color: var(--c-cream);
+  border-radius: var(--radius-md);
+  font-size: 1.1rem;
+  transition: transform 0.5s var(--ease-spring);
+  flex-shrink: 0;
+}
+
+.masthead__brand:hover .masthead__mark {
+  transform: rotate(-8deg) scale(1.04);
+}
+
+.masthead__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.masthead__title em {
+  font-style: italic;
+  color: var(--accent-strong);
+}
+
+.masthead__sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-top: 0.15rem;
+}
+
+.masthead__meta {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.masthead__meta i {
+  color: var(--secondary);
+  margin-left: 0.35rem;
+  font-size: 0.7rem;
+}
+
+.masthead__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: rgba(255, 253, 247, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۷. HERO — تیتر بزرگ سرمقاله‌ای
+   ═══════════════════════════════════════════════════════════════ */
+.hero {
+  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: rgba(255, 253, 247, 0.5);
+  margin-bottom: 1.5rem;
+}
+
+.hero__pill i {
+  color: var(--secondary);
+  font-size: 0.6rem;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--accent-strong);
+}
+
+.hero__desc {
+  max-width: 520px;
+  margin-inline: auto;
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  line-height: 1.9;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۸. CONTACT STRIP — سه کارت تماس
+   ═══════════════════════════════════════════════════════════════ */
+.contact {
+  padding-block: 1rem clamp(2.5rem, 5vw, 4rem);
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.contact__card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.3s;
+}
+
+.contact__card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--hairline-strong);
+}
+
+.contact__icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease-spring);
+}
+
+.contact__card:hover .contact__icon {
+  transform: scale(1.08);
+}
+
+.contact__icon--primary {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.contact__icon--secondary {
+  background: var(--secondary-soft);
+  color: var(--accent-strong);
+}
+
+.contact__icon--accent {
+  background: var(--accent-soft);
+  color: var(--dark);
+}
+
+.contact__label {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 0.2rem;
+}
+
+.contact__value {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  direction: ltr;
+  text-align: right;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۹. FEATURED — آیتم ویژه (گرید نامتقارن 55/45)
+   ═══════════════════════════════════════════════════════════════ */
+.featured {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.featured__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding: 1.5rem;
+}
+
+.featured__media {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.featured__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+
+.featured__media:hover img {
+  transform: scale(1.05);
+}
+
+.featured__badge {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  padding: 0.3rem 0.7rem;
+  background: rgba(111, 88, 73, 0.82);
+  backdrop-filter: blur(8px);
+  color: var(--c-cream);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+}
+
+.featured__body {
+  padding: 0.25rem;
+}
+
+.featured__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 0.75rem;
+}
+
+.featured__kicker::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--accent-strong);
+}
+
+.featured__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 0.65rem;
+}
+
+.featured__desc {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  line-height: 1.85;
+  margin-bottom: 1.1rem;
+}
+
+.featured__price-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+}
+
+.featured__price {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+
+.featured__price small {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--ink-mute);
+  margin-right: 0.25rem;
+}
+
+.featured__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  background: var(--dark);
+  color: var(--c-cream);
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  transition: background 0.3s, transform 0.3s var(--ease);
+}
+
+.featured__cta:hover {
+  background: #5c4739;
+  transform: translateY(-1px);
+}
+
+.featured__cta i {
+  font-size: 0.65rem;
+  transition: transform 0.3s var(--ease);
+}
+
+.featured__cta:hover i {
+  transform: translateX(-3px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۱۰. MENU GRID — گرید آیتم‌ها
+   ═══════════════════════════════════════════════════════════════ */
+.menu {
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 6vw, 5rem);
+}
+
+.menu__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ── کارت آیتم ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--hairline-strong);
+}
+
+/* ── تصویر ── */
+.card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+
+.card:hover .card__media img {
+  transform: scale(1.06);
+}
+
+.card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(111, 88, 73, 0.22), transparent 55%);
+  pointer-events: none;
+}
+
+/* ── نشان ── */
+.card__badge {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  padding: 0.28rem 0.65rem;
+  background: rgba(255, 253, 247, 0.82);
+  backdrop-filter: blur(8px);
+  color: var(--dark);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+  z-index: 1;
+}
+
+/* ── بدنه ── */
+.card__body {
+  padding: 1rem 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.card__en {
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 0.45rem;
+}
+
+.card__price {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.card__desc {
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  line-height: 1.8;
+  margin-bottom: 0.85rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card__rule {
+  height: 1px;
+  background: var(--hairline);
+  margin-bottom: 0.75rem;
+}
+
+.card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  font-size: 0.62rem;
+  color: var(--ink-mute);
+  background: rgba(255, 253, 247, 0.5);
+}
+
+.chip i {
+  font-size: 0.55rem;
+  color: var(--secondary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۱۱. FOOTER
+   ═══════════════════════════════════════════════════════════════ */
+.footer {
+  border-top: 1px solid var(--hairline);
+  padding-block: 2rem 2.5rem;
+  margin-top: auto;
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  text-align: center;
+}
+
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.footer__brand i {
+  color: var(--secondary);
+  font-size: 0.85rem;
+}
+
+.footer__copy {
+  font-size: 0.7rem;
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+}
+
+.footer__tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۱۲. REVEAL ANIMATION — ظاهر شدن تدریجی
+   ═══════════════════════════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal[data-delay="1"] { transition-delay: 0.08s; }
+.reveal[data-delay="2"] { transition-delay: 0.16s; }
+.reveal[data-delay="3"] { transition-delay: 0.24s; }
+.reveal[data-delay="4"] { transition-delay: 0.32s; }
+.reveal[data-delay="5"] { transition-delay: 0.40s; }
+
+/* ═══════════════════════════════════════════════════════════════
+   ۱۳. FOCUS VISIBLE — دسترس‌پذیری کیبورد
+   ═══════════════════════════════════════════════════════════════ */
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۱۴. REDUCED MOTION
+   ═══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal { opacity: 1; transform: none; }
+  .card:hover, .contact__card:hover { transform: none; }
+  .card:hover .card__media img,
+  .featured__media:hover img { transform: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ۱۵. RESPONSIVE — Mobile-first
+   ═══════════════════════════════════════════════════════════════ */
+@media (min-width: 480px) {
+  .contact__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .featured__grid {
+    grid-template-columns: 55% 1fr;
+    padding: 2rem;
+    gap: 2rem;
+  }
+  .featured__media { aspect-ratio: 3 / 2; }
+  .footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: right;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masthead { padding-block: 2.5rem 1.5rem; }
+  .featured__grid { padding: 2.5rem; }
+  .menu__grid { gap: 1.5rem; }
+}
+
+@media (min-width: 1440px) {
+  :root { --container: 1320px; }
+}
+
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M14 3a2 2 0 0 1 2 2v1h2a2 2 0 0 1 2 2v2h-1a2 2 0 0 0 0 4h1v2a2 2 0 0 1-2 2h-2v-1a2 2 0 0 0-4 0v1h-2a2 2 0 0 1-2-2v-2h1a2 2 0 0 0 0-4H7V8a2 2 0 0 1 2-2h2V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<header class="masthead">
+  <span class="masthead__mark" aria-hidden="true"><svg><use href="#i-puzzle"/></svg></span>
+  <h1 class="masthead__title" data-edit="brand.title"></h1>
+  <hr class="masthead__rule" aria-hidden="true">
+  <p class="masthead__tagline" data-edit="brand.tagline"></p>
+</header>
+
+<main class="menu" id="menuRoot" aria-label="منو"></main>
+
+<footer class="colophon" aria-label="اطلاعات تماس">
+  <div class="colophon__grid">
+    <div class="contact">
+      <svg class="contact__icon" aria-hidden="true"><use href="#i-pin"/></svg>
+      <span class="contact__label">آدرس</span>
+      <span data-edit="contact.address"></span>
+    </div>
+    <div class="contact">
+      <svg class="contact__icon" aria-hidden="true"><use href="#i-phone"/></svg>
+      <span class="contact__label">تماس</span>
+      <a data-edit="contact.phone" href="#" dir="ltr"></a>
+    </div>
+    <div class="contact">
+      <svg class="contact__icon" aria-hidden="true"><use href="#i-instagram"/></svg>
+      <span class="contact__label">اینستاگرام</span>
+      <a data-edit="contact.instagram" href="#" target="_blank" rel="noopener noreferrer" dir="ltr"></a>
+    </div>
+  </div>
+  <p class="colophon__signature">CAFE PUZZLE · EST. 2024</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var MENU_URL = window.location.pathname.replace(/menu\.html$/, '') + 'menu.json';
+  var IS_EDITOR = (window.parent !== window);
+  if (IS_EDITOR) {
+    document.body.classList.add('is-editor');
+  }
+
+  // ---------- قابلیت‌های قالب از window.__CAPS__ (تزریق‌شده توسط PHP) ----------
+  var CAPS = {};
+  (function () {
+    // ۱. اول از window.__CAPS__ (تزریق PHP)
+    if (Array.isArray(window.__CAPS__)) {
+      window.__CAPS__.forEach(function (c) {
+        if (c) CAPS[c] = true;
+      });
+    }
+    // ۲. اگه نبود، از query string (fallback)
+    if (Object.keys(CAPS).length === 0) {
+      var params = new URLSearchParams(window.location.search);
+      var capsStr = params.get('caps') || '';
+      if (capsStr) {
+        capsStr.split(',').forEach(function (c) {
+          if (c) CAPS[c.trim()] = true;
+        });
+      }
+    }
+    // ۳. اگه هنوز خالی بود، پیش‌فرض: فقط logo
+    if (Object.keys(CAPS).length === 0) {
+      CAPS.logo = true;
+    }
+  })();
+
+
+  // ---------- تبدیل مسیر نسبی تصویر به مطلق ----------
+  function resolveImageUrl(path) {
+    if (!path) return '';
+    // اگه از قبل مطلق بود (http یا /)، همون رو برگردون
+    if (/^(https?:)?\/\//.test(path) || path.startsWith('/')) {
+      return path;
+    }
+    // مسیر نسبی: از /public/ شروع کن
+    // menu.html توی /public/clients/<slug>/ هست
+    var base = window.location.pathname;
+    // /pazzlemenu/public/clients/test/menu.html → /pazzlemenu/public/
+    var publicBase = base.replace(/\/clients\/[^/]+\/.*$/, '/');
+    return publicBase + path;
+  }
+  // ---------- رندر ----------
+  function renderMenu(data) {
+    // برند
+    var brandTitle = document.querySelector('[data-edit="brand.title"]');
+    var brandTag = document.querySelector('[data-edit="brand.tagline"]');
+    if (brandTitle) brandTitle.textContent = data.brand.title;
+    if (brandTag) brandTag.textContent = data.brand.tagline;
+
+    // لوگو — فقط اگه قالب پشتیبانی کنه
+    var mastheadMark = document.querySelector('.masthead__mark');
+    var existingLogo = document.querySelector('.masthead__logo');
+    var existingPlaceholder = document.querySelector('.masthead__logo-placeholder');
+
+    if (mastheadMark) mastheadMark.remove();
+    if (existingLogo) existingLogo.remove();
+    if (existingPlaceholder) existingPlaceholder.remove();
+
+    if (CAPS.logo || data.brand.logo) {
+      var logoEl;
+      if (data.brand.logo) {
+        logoEl = document.createElement('div');
+        logoEl.className = 'masthead__logo';
+        var logoImg = document.createElement('img');
+        logoImg.src = resolveImageUrl(data.brand.logo);
+        logoImg.alt = data.brand.title || 'لوگو';
+        logoImg.setAttribute('data-edit', 'brand.logo');
+        logoEl.appendChild(logoImg);
+      } else {
+        logoEl = document.createElement('div');
+        logoEl.className = 'masthead__logo-placeholder';
+        logoEl.setAttribute('data-edit', 'brand.logo');
+        logoEl.textContent = 'لوگو';
+      }
+      var masthead = document.querySelector('.masthead');
+      if (masthead) masthead.insertBefore(logoEl, masthead.firstChild);
+    } else {
+      // اگه قالب لوگو نداره، آیکون SVG پیش‌فرض رو برگردون
+      var mark = document.createElement('span');
+      mark.className = 'masthead__mark';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.innerHTML = '<svg><use href="#i-puzzle"/></svg>';
+      var masthead2 = document.querySelector('.masthead');
+      if (masthead2) masthead2.insertBefore(mark, masthead2.firstChild);
+    }
+
+    // تماس
+    var addr = document.querySelector('[data-edit="contact.address"]');
+    var phone = document.querySelector('[data-edit="contact.phone"]');
+    var insta = document.querySelector('[data-edit="contact.instagram"]');
+    if (addr) addr.textContent = data.contact.address;
+    if (phone) { phone.textContent = data.contact.phone; phone.href = 'tel:' + data.contact.phone; }
+    if (insta) { insta.textContent = data.contact.instagram; insta.href = 'https://instagram.com/' + data.contact.instagram.replace('@',''); }
+
+    // دسته‌ها
+    var root = document.getElementById('menuRoot');
+    root.innerHTML = '';
+
+    data.categories.forEach(function (cat, ci) {
+      var section = document.createElement('section');
+      section.className = 'category';
+      section.setAttribute('data-category-index', ci);
+      section.setAttribute('data-category-index', ci);
+
+      var head = document.createElement('div');
+      head.className = 'category__head';
+
+      // drag handle (فقط در حالت ویرایشگر)
+      if (IS_EDITOR) {
+        var handle = document.createElement('span');
+        handle.className = 'drag-handle';
+        handle.setAttribute('draggable', 'true');
+        handle.setAttribute('data-drag-type', 'category');
+        handle.setAttribute('data-category-index', ci);
+        handle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg>';
+        head.appendChild(handle);
+      }
+
+      // تصویر دسته — فقط اگه قالب پشتیبانی کنه
+      if (CAPS.category || cat.image) {
+        var catImgEl;
+        if (cat.image) {
+          catImgEl = document.createElement('img');
+          catImgEl.className = 'category__image';
+          catImgEl.src = resolveImageUrl(cat.image);
+          catImgEl.alt = cat.title || '';
+          catImgEl.loading = 'lazy';
+          catImgEl.setAttribute('data-edit', 'categories.' + ci + '.image');
+        } else {
+          catImgEl = document.createElement('div');
+          catImgEl.className = 'category__image-placeholder';
+          catImgEl.setAttribute('data-edit', 'categories.' + ci + '.image');
+          catImgEl.textContent = 'تصویر';
+        }
+        head.appendChild(catImgEl);
+      }
+
+      var marker = document.createElement('span');
+      marker.className = 'category__marker';
+      marker.setAttribute('aria-hidden', 'true');
+      head.appendChild(marker);
+
+      var titleEl = document.createElement('h2');
+      titleEl.className = 'category__title';
+      titleEl.setAttribute('data-edit', 'categories.' + ci + '.title');
+      titleEl.textContent = cat.title || '';
+      head.appendChild(titleEl);
+
+      var subEl = document.createElement('span');
+      subEl.className = 'category__subtitle';
+      subEl.setAttribute('data-edit', 'categories.' + ci + '.subtitle');
+      subEl.textContent = cat.subtitle || '';
+      head.appendChild(subEl);
+
+      section.appendChild(head);
+
+      var ul = document.createElement('ul');
+      ul.className = 'category__list';
+
+      cat.items.forEach(function (item, ii) {
+        var li = document.createElement('li');
+        li.className = 'item';
+        li.setAttribute('data-category-index', ci);
+        li.setAttribute('data-item-index', ii);
+        li.setAttribute('data-category-index', ci);
+        li.setAttribute('data-item-index', ii);
+
+        // drag handle (فقط در حالت ویرایشگر)
+        if (IS_EDITOR) {
+          var itemHandle = document.createElement('span');
+          itemHandle.className = 'drag-handle';
+          itemHandle.setAttribute('draggable', 'true');
+          itemHandle.setAttribute('data-drag-type', 'item');
+          itemHandle.setAttribute('data-category-index', ci);
+          itemHandle.setAttribute('data-item-index', ii);
+          itemHandle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg>';
+          li.appendChild(itemHandle);
+        }
+
+        // تصویر محصول — فقط اگه قالب پشتیبانی کنه
+        if (CAPS.product || item.image) {
+          li.classList.add('item--with-image');
+          var itemImgEl;
+          if (item.image) {
+            itemImgEl = document.createElement('img');
+            itemImgEl.className = 'item__image';
+            itemImgEl.src = resolveImageUrl(item.image);
+            itemImgEl.alt = item.name || '';
+            itemImgEl.loading = 'lazy';
+            itemImgEl.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.image');
+          } else {
+            itemImgEl = document.createElement('div');
+            itemImgEl.className = 'item__image-placeholder';
+            itemImgEl.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.image');
+            itemImgEl.textContent = 'عکس';
+          }
+          li.appendChild(itemImgEl);
+        }
+
+        var nameSpan = document.createElement('span');
+        nameSpan.className = 'item__name';
+        nameSpan.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.name');
+        nameSpan.textContent = item.name;
+
+        if (item.badge) {
+          var badge = document.createElement('span');
+          badge.className = 'item__badge';
+          badge.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.badge');
+          badge.textContent = item.badge;
+          nameSpan.appendChild(document.createTextNode(' '));
+          nameSpan.appendChild(badge);
+        }
+
+        var priceSpan = document.createElement('span');
+        priceSpan.className = 'item__price';
+        priceSpan.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.price');
+        priceSpan.textContent = item.price;
+
+        var descSpan = document.createElement('span');
+        descSpan.className = 'item__desc';
+        descSpan.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.desc');
+        descSpan.textContent = item.desc;
+
+        li.appendChild(nameSpan);
+        li.appendChild(priceSpan);
+        li.appendChild(descSpan);
+        ul.appendChild(li);
+      });
+
+      section.appendChild(ul);
+      root.appendChild(section);
+    });
+
+    // فعال‌سازی ویرایشگر
+    if (IS_EDITOR) {
+      bindEditor();
+    }
+  }
+
+  // ---------- ویرایشگر ----------
+  function bindEditor() {
+    document.querySelectorAll('[data-edit]').forEach(function (el) {
+      el.style.cursor = 'pointer';
+      el.title = 'برای ویرایش کلیک کنید';
+
+      el.addEventListener('mouseenter', function () {
+        el.style.outline = '2px dashed #0071e3';
+        el.style.outlineOffset = '4px';
+        el.style.borderRadius = '4px';
+      });
+
+      el.addEventListener('mouseleave', function () {
+        el.style.outline = '';
+      });
+
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var editId = el.getAttribute('data-edit');
+        var text = el.textContent.trim();
+
+        var badge = el.querySelector('.item__badge');
+        if (badge) {
+          text = el.textContent.replace(badge.textContent, '').trim();
+        }
+
+        document.querySelectorAll('[data-edit]').forEach(function (x) {
+          x.style.outline = '';
+        });
+        el.style.outline = '2px solid #0071e3';
+        el.style.outlineOffset = '4px';
+
+        var menu = window.__menuData;
+        if (!menu) return;
+
+        // تشخیص کلیک روی تصویر (لوگو، تصویر دسته، تصویر محصول)
+        if (editId === 'brand.logo' || /\.image$/.test(editId)) {
+          window.parent.postMessage({
+            type: 'edit-image',
+            target: editId
+          }, '*');
+          return;
+        }
+
+        // item
+        var m = editId.match(/^categories\.(\d+)\.items\.(\d+)/);
+        if (m) {
+          var ci = parseInt(m[1], 10);
+          var ii = parseInt(m[2], 10);
+          var item = menu.categories[ci] && menu.categories[ci].items[ii];
+          if (!item) return;
+          window.parent.postMessage({
+            type: 'edit-item',
+            editId: editId,
+            categoryIndex: ci,
+            itemIndex: ii,
+            item: {
+              name: item.name || '',
+              price: item.price || '',
+              desc: item.desc || '',
+              badge: item.badge || '',
+              image: item.image || ''
+            }
+          }, '*');
+          return;
+        }
+
+        // category
+        var mc = editId.match(/^categories\.(\d+)\.(title|subtitle|image)$/);
+        if (mc) {
+          var ci2 = parseInt(mc[1], 10);
+          var cat = menu.categories[ci2];
+          if (!cat) return;
+          window.parent.postMessage({
+            type: 'edit-category',
+            editId: editId,
+            categoryIndex: ci2,
+            category: {
+              title: cat.title || '',
+              subtitle: cat.subtitle || '',
+              image: cat.image || ''
+            }
+          }, '*');
+          return;
+        }
+
+        // brand / contact
+        window.parent.postMessage({
+          type: 'edit-field',
+          editId: editId,
+          text: text
+        }, '*');
+      });
+    });
+  }
+
+
+  // ---------- Reveal on scroll (IntersectionObserver) ----------
+  function initReveal() {
+    var sections = document.querySelectorAll('.category');
+    if (!sections.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      // fallback: همه رو visible کن
+      sections.forEach(function (s) { s.classList.add('is-visible'); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -10% 0px',
+      threshold: 0.05
+    });
+
+    sections.forEach(function (s) { observer.observe(s); });
+  }
+
+// ---------- بارگذاری ----------
+
+
+  // ---------- Drag & Drop با Pointer Events (ماوس + تاچ) ----------
+  function initDragDrop() {
+    if (!IS_EDITOR) return;
+    if (window.__dragDropInitialized) return;
+    window.__dragDropInitialized = true;
+
+    var dragState = null;
+
+    // pointerdown — از handle شروع می‌شه
+    document.addEventListener('pointerdown', function (e) {
+      var handle = e.target.closest('.drag-handle');
+      if (!handle) return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return; // فقط کلیک چپ
+
+      // preventDefault فقط برای ماوس (تاچ با touch-action: none مدیریت می‌شه)
+      if (e.pointerType === 'mouse') {
+        e.preventDefault();
+      }
+      var type = handle.getAttribute('data-drag-type');
+      var ci = parseInt(handle.getAttribute('data-category-index'), 10);
+      var ii = handle.getAttribute('data-item-index');
+      var target = type === 'category' ? handle.closest('.category') : handle.closest('.item');
+      if (!target) return;
+
+      dragState = {
+        type: type,
+        categoryIndex: ci,
+        itemIndex: ii !== null ? parseInt(ii, 10) : null,
+        target: target,
+        startX: e.clientX,
+        startY: e.clientY
+      };
+
+      target.classList.add('dragging');
+      handle.setPointerCapture(e.pointerId);
+    });
+
+    // pointermove — پیدا کردن drop target
+    document.addEventListener('pointermove', function (e) {
+      if (!dragState) return;
+      // preventDefault فقط برای ماوس
+      if (e.pointerType === 'mouse') {
+        e.preventDefault();
+      }
+
+      // ==== Auto-Scroll ====
+      var EDGE = 80;       // فاصله از لبه (px)
+      var MAX_SPEED = 15;  // حداکثر سرعت (px/frame)
+      var y = e.clientY;
+      var h = window.innerHeight;
+
+      if (y < EDGE) {
+        // نزدیک بالا → اسکرول به بالا
+        var ratio = (EDGE - y) / EDGE;
+        window.scrollBy(0, -Math.max(1, Math.round(MAX_SPEED * ratio)));
+      } else if (y > h - EDGE) {
+        // نزدیک پایین → اسکرول به پایین
+        var ratio2 = (y - (h - EDGE)) / EDGE;
+        window.scrollBy(0, Math.max(1, Math.round(MAX_SPEED * ratio2)));
+      }
+
+      // ==== پیدا کردن drop target ====
+      var el = document.elementFromPoint(e.clientX, e.clientY);
+      if (!el) return;
+
+      var dropEl = dragState.type === 'category' ? el.closest('.category') : el.closest('.item');
+      if (!dropEl) return;
+      if (dropEl === dragState.target) return;
+
+      document.querySelectorAll('.drag-over').forEach(function (x) { x.classList.remove('drag-over'); });
+      dropEl.classList.add('drag-over');
+      dragState.dropEl = dropEl;
+    });
+
+    // pointerup — اجرای drop
+    document.addEventListener('pointerup', function (e) {
+      if (!dragState) return;
+      if (e.pointerType === 'mouse') {
+        e.preventDefault();
+      }
+
+      var dropEl = dragState.dropEl;
+      if (dropEl && dropEl !== dragState.target) {
+        var allCats = Array.from(document.querySelectorAll('.category'));
+        if (dragState.type === 'category') {
+          var toIndex = allCats.indexOf(dropEl);
+          if (toIndex >= 0 && toIndex !== dragState.categoryIndex) {
+            window.parent.postMessage({ type: 'reorder-categories', from: dragState.categoryIndex, to: toIndex }, '*');
+          }
+        } else {
+          var cat = dropEl.closest('.category');
+          var toCat = allCats.indexOf(cat);
+          var items = Array.from(cat.querySelectorAll('.item'));
+          var toItem = items.indexOf(dropEl);
+          if (dragState.categoryIndex === toCat && dragState.itemIndex !== toItem) {
+            window.parent.postMessage({ type: 'reorder-items', categoryIndex: dragState.categoryIndex, from: dragState.itemIndex, to: toItem }, '*');
+          }
+        }
+      }
+
+      // پاک کردن
+      document.querySelectorAll('.dragging').forEach(function (x) { x.classList.remove('dragging'); });
+      document.querySelectorAll('.drag-over').forEach(function (x) { x.classList.remove('drag-over'); });
+      dragState = null;
+    });
+
+    // pointercancel
+    document.addEventListener('pointercancel', function () {
+      document.querySelectorAll('.dragging').forEach(function (x) { x.classList.remove('dragging'); });
+      document.querySelectorAll('.drag-over').forEach(function (x) { x.classList.remove('drag-over'); });
+      dragState = null;
+    });
+  }
+
+  fetch(MENU_URL + (MENU_URL.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now())
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      window.__menuData = data;
+      renderMenu(data);
+      initReveal();
+      initDragDrop();
+    })
+    .catch(function (err) {
+      console.error('خطا در بارگذاری منو:', err);
+      document.getElementById('menuRoot').innerHTML =
+        '<p style="text-align:center;color:#f00;">خطا در بارگذاری منو</p>';
+    });
+
+  // گوش دادن به پیام ذخیره
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'saved') {
+      location.reload();
+    }
+  });
+})();
+</script>
+</body>
+</html>

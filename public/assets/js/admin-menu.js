@@ -8,19 +8,22 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnAddCategory')?.addEventListener('click', addCategory);
 });
 
-/* ===== بارگذاری منو ===== */
+const ICONS = {
+  save: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>',
+  del: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
+  img: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>',
+  plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'
+};
+
 async function loadMenu() {
   const container = document.getElementById('menuContainer');
   if (!container) return;
-
   container.innerHTML = '<p class="muted">در حال بارگذاری...</p>';
 
   try {
     const res = await fetch('api/menu.php', { credentials: 'same-origin' });
     const data = await res.json();
-
     if (!data.success) throw new Error(data.message || 'خطا');
-
     MENU = data.categories || [];
     PLAN = data.plan || {};
     renderMenu();
@@ -30,19 +33,9 @@ async function loadMenu() {
   }
 }
 
-/* ===== آیکون‌ها ===== */
-const ICONS = {
-  save: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>',
-  del: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
-  img: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>',
-  plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'
-};
-
-/* ===== نمایش منو ===== */
 function renderMenu() {
   const container = document.getElementById('menuContainer');
   if (!container) return;
-
   container.innerHTML = '';
 
   if (!MENU.length) {
@@ -54,24 +47,24 @@ function renderMenu() {
     const card = document.createElement('section');
     card.className = 'menu-category';
 
-    const itemsHtml = (cat.items || []).map((item) => `
-      <tr data-item-id="${item.id}">
-        <td><input type="text" class="input-inline" value="${escapeHtml(item.name || '')}" data-field="name"></td>
-        <td><input type="text" class="input-inline" value="${escapeHtml(item.description || '')}" data-field="description"></td>
-        <td><input type="number" class="input-inline input-price" value="${item.price ?? 0}" data-field="price"></td>
-        <td class="actions">
-          <button class="btn-icon btn-save" title="ذخیره">${ICONS.save}</button>
-          <button class="btn-icon btn-delete" title="حذف">${ICONS.del}</button>
-        </td>
-      </tr>
-    `).join('');
-
-    const uploadHtml = PLAN?.allow_images && PLAN?.theme_capabilities?.supports_category_images && PLAN?.theme_capabilities?.supports_category_images
+    const uploadHtml = PLAN?.allow_images
       ? `<label class="btn btn-secondary btn-small btn-upload">
            ${ICONS.img} آپلود عکس
            <input type="file" accept="image/*" hidden data-cat="${cat.id}">
          </label>`
       : '';
+
+    const itemsHtml = (cat.items || []).map((item) => `
+      <tr data-item-id="${item.id}">
+        <td data-label="نام"><input type="text" class="input-inline" value="${escapeHtml(item.name || '')}" data-field="name"></td>
+        <td data-label="توضیح"><input type="text" class="input-inline" value="${escapeHtml(item.description || '')}" data-field="description"></td>
+        <td data-label="قیمت"><input type="number" class="input-inline input-price" value="${item.price ?? 0}" data-field="price"></td>
+        <td class="actions" data-label="عملیات">
+          <button class="btn-icon btn-save" title="ذخیره">${ICONS.save}</button>
+          <button class="btn-icon btn-delete" title="حذف">${ICONS.del}</button>
+        </td>
+      </tr>
+    `).join('');
 
     card.innerHTML = `
       <div class="menu-category__header">
@@ -97,11 +90,9 @@ function renderMenu() {
 
     container.appendChild(card);
 
-    // دکمه‌های دسته
     card.querySelector('.btn-add-item')?.addEventListener('click', () => addItem(cat.id));
     card.querySelector('.btn-delete-cat')?.addEventListener('click', () => deleteCategory(cat.id, cat.name));
 
-    // آپلود عکس
     const fileInput = card.querySelector('.btn-upload input[type=file]');
     if (fileInput) {
       fileInput.addEventListener('change', (e) => {
@@ -110,7 +101,6 @@ function renderMenu() {
       });
     }
 
-    // رویدادهای آیتم‌ها
     card.querySelectorAll('tr[data-item-id]').forEach((row) => {
       const itemId = row.dataset.itemId;
       row.querySelector('.btn-save')?.addEventListener('click', (e) => updateItem(row, itemId, e.currentTarget));
@@ -119,11 +109,9 @@ function renderMenu() {
   });
 }
 
-/* ===== عملیات ===== */
 async function addCategory() {
   const name = prompt('نام دسته‌بندی جدید:');
   if (!name || !name.trim()) return;
-
   await apiCall({ action: 'create_category', name: name.trim() });
   await loadMenu();
 }
@@ -137,18 +125,15 @@ async function deleteCategory(id, name) {
 function addItem(catId) {
   const card = document.querySelector(`.menu-category [data-cat="${catId}"]`)?.closest('.menu-category');
   if (!card) return;
-
   const tbody = card.querySelector('.items-table tbody');
   if (!tbody) return;
 
-  // اگر ردیف خالی قبلاً هست، فوکوس کن
   const existingNew = tbody.querySelector('tr[data-item-id="new"]');
   if (existingNew) {
     existingNew.querySelector('input[data-field="name"]')?.focus();
     return;
   }
 
-  // حذف پیام «آیتمی وجود ندارد»
   const emptyRow = tbody.querySelector('tr td[colspan]');
   if (emptyRow) emptyRow.parentElement.remove();
 
@@ -156,20 +141,18 @@ function addItem(catId) {
   tr.dataset.itemId = 'new';
   tr.dataset.categoryId = catId;
   tr.innerHTML = `
-    <td><input type="text" class="input-inline" placeholder="نام آیتم" data-field="name"></td>
-    <td><input type="text" class="input-inline" placeholder="توضیحات" data-field="description"></td>
-    <td><input type="number" class="input-inline input-price" placeholder="قیمت" value="0" data-field="price"></td>
-    <td class="actions">
+    <td data-label="نام"><input type="text" class="input-inline" placeholder="نام آیتم" data-field="name"></td>
+    <td data-label="توضیح"><input type="text" class="input-inline" placeholder="توضیحات" data-field="description"></td>
+    <td data-label="قیمت"><input type="number" class="input-inline input-price" placeholder="قیمت" value="0" data-field="price"></td>
+    <td class="actions" data-label="عملیات">
       <button class="btn-icon btn-save" title="ذخیره">${ICONS.save}</button>
       <button class="btn-icon btn-delete" title="انصراف">${ICONS.del}</button>
     </td>
   `;
 
   tbody.appendChild(tr);
-
   tr.querySelector('.btn-save')?.addEventListener('click', (e) => saveNewItem(tr, catId, e.currentTarget));
   tr.querySelector('.btn-delete')?.addEventListener('click', () => tr.remove());
-
   tr.querySelector('input[data-field="name"]')?.focus();
 }
 
@@ -185,20 +168,9 @@ async function saveNewItem(row, catId, btn) {
   }
 
   if (btn) btn.disabled = true;
-
-  const ok = await apiCall({
-    action: 'create_item',
-    category_id: catId,
-    name,
-    description,
-    price
-  });
-
+  const ok = await apiCall({ action: 'create_item', category_id: catId, name, description, price });
   if (btn) btn.disabled = false;
-
-  if (ok) {
-    await loadMenu();
-  }
+  if (ok) await loadMenu();
 }
 
 async function updateItem(row, itemId, btn) {
@@ -212,13 +184,10 @@ async function updateItem(row, itemId, btn) {
   }
 
   if (btn) btn.disabled = true;
-
   const ok = await apiCall({ action: 'update_item', id: itemId, name, description, price });
-
   if (btn) btn.disabled = false;
 
   if (ok) {
-    // بعد از ذخیره، سبز کردن ردیف
     row.classList.add('is-saved');
     setTimeout(() => row.classList.remove('is-saved'), 1200);
   }
@@ -240,31 +209,20 @@ async function uploadCategoryImage(catId, file) {
       credentials: 'same-origin',
       body: form
     });
-
     const data = await res.json();
-
     if (!data.success) {
       alert(data.message || 'خطا در آپلود تصویر');
       return;
     }
-
-    // ذخیره‌ی مسیر تصویر روی دسته‌بندی
-    const ok = await apiCall({ action: 'update_category', id: catId, name: findCategoryName(catId), icon: data.path });
-    if (ok) {
-      await loadMenu();
-    }
+    const cat = MENU.find(c => String(c.id) === String(catId));
+    const ok = await apiCall({ action: 'update_category', id: catId, name: cat?.name || '', icon: data.path });
+    if (ok) await loadMenu();
   } catch (err) {
     console.error(err);
     alert('خطا در آپلود تصویر');
   }
 }
 
-function findCategoryName(catId) {
-  const cat = MENU.find((c) => String(c.id) === String(catId));
-  return cat ? cat.name : '';
-}
-
-/* ===== API ===== */
 async function apiCall(payload) {
   try {
     const res = await fetch('api/menu.php', {
@@ -273,7 +231,6 @@ async function apiCall(payload) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-
     const data = await res.json();
     if (!data.success) {
       alert(data.message || 'خطا در انجام عملیات');
@@ -287,7 +244,6 @@ async function apiCall(payload) {
   }
 }
 
-/* ===== کمکی ===== */
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')

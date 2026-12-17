@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3123">
+<title>منوی دیجیتال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
+:root {
+  /* Palette (from Color Hunt) */
+  --c-ink:        #1F3123;
+  --c-ink-elev:   #263D2B;
+  --c-ink-deep:   #16241A;
+  --c-amber:      #BE6C11;
+  --c-amber-hi:   #D9821F;
+  --c-sand:       #CFAC7F;
+  --c-cream:      #F0DFC1;
+
+  /* Semantic */
+  --bg-base:      var(--c-ink);
+  --bg-elev:      var(--c-ink-elev);
+  --bg-deep:      var(--c-ink-deep);
+  --fg-primary:   var(--c-cream);
+  --fg-secondary: var(--c-sand);
+  --fg-muted:     color-mix(in srgb, var(--c-sand) 70%, transparent);
+  --accent:       var(--c-amber);
+  --accent-hi:    var(--c-amber-hi);
+  --accent-soft:  color-mix(in srgb, var(--c-amber) 12%, transparent);
+  --hairline:     color-mix(in srgb, var(--c-sand) 16%, transparent);
+  --hairline-strong: color-mix(in srgb, var(--c-sand) 28%, transparent);
+
+  /* Typography — modular scale 1.25 */
+  --fs-2xs: 0.6875rem;
+  --fs-xs:  0.75rem;
+  --fs-sm:  0.875rem;
+  --fs-md:  1rem;
+  --fs-lg:  1.25rem;
+  --fs-xl:  1.5625rem;
+  --fs-2xl: 1.9531rem;
+  --fs-3xl: 2.4414rem;
+
+  --lh-tight: 1.15;
+  --lh-snug:  1.5;
+  --lh-base:  1.8;
+
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.16em;
+
+  /* Spacing — 4px base */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+
+  /* Radii */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --r-full: 999px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 160ms;
+  --dur-2: 280ms;
+  --dur-3: 560ms;
+
+  /* Layout */
+  --container: 760px;
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+/* ============================================================
+   2. RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-block-size: 100dvh;
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(60% 45% at 50% 0%,   color-mix(in srgb, var(--accent) 8%, transparent) 0%, transparent 65%),
+    radial-gradient(50% 40% at 50% 100%, color-mix(in srgb, var(--c-sand) 5%, transparent) 0%, transparent 70%);
+  background-attachment: fixed;
+  color: var(--fg-primary);
+  font-family: 'Vazirmatn', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  font-size: var(--fs-md);
+  font-weight: 400;
+  line-height: var(--lh-base);
+  padding-inline: var(--gutter);
+  padding-block: var(--s-10) var(--s-16);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+}
+
+/* Subtle paper noise overlay — purely CSS, no image */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  background-image:
+    repeating-linear-gradient(0deg,  var(--c-cream) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, var(--c-cream) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+body > * { position: relative; z-index: 1; }
+
+img, svg { display: block; max-inline-size: 100%; }
+
+::selection {
+  background: var(--accent);
+  color: var(--c-ink-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-hi);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+/* ============================================================
+   3. UTILITIES
+   ============================================================ */
+.sr-only {
+  position: absolute;
+  inline-size: 1px; block-size: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   4. HEADER
+   ============================================================ */
+.masthead {
+  text-align: center;
+  padding-block-end: var(--s-10);
+  margin-block-end: var(--s-12);
+  position: relative;
+}
+
+.masthead__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 56px;
+  block-size: 56px;
+  margin-block-end: var(--s-4);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-full);
+  color: var(--accent);
+  transition: transform var(--dur-3) var(--ease-out), border-color var(--dur-2) var(--ease-standard);
+}
+.masthead__mark:hover { transform: rotate(45deg) scale(1.05); border-color: var(--accent); }
+.masthead__mark svg { inline-size: 26px; block-size: 26px; }
+
+.masthead__title {
+  font-size: var(--fs-3xl);
+  font-weight: 900;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-wide);
+  color: var(--fg-primary);
+  text-wrap: balance;
+}
+
+.masthead__rule {
+  inline-size: 64px;
+  block-size: 2px;
+  margin: var(--s-4) auto;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  border: 0;
+}
+
+.masthead__tagline {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  letter-spacing: var(--tracking-wider);
+  color: var(--fg-secondary);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   5. CATEGORY SECTION
+   ============================================================ */
+.menu {
+  display: grid;
+  gap: var(--s-16);
+}
+
+.category {
+  /* reveal animation initial state */
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-3) var(--ease-out),
+    transform var(--dur-3) var(--ease-out);
+}
+.category.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.category__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-block-end: var(--s-6);
+}
+
+.category__marker {
+  inline-size: 7px;
+  block-size: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.category__title {
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--fg-primary);
+}
+
+.category__subtitle {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--fg-muted);
+  margin-inline-start: auto;
+  letter-spacing: var(--tracking-wide);
+}
+
+.category__list {
+  list-style: none;
+  display: grid;
+}
+
+/* ============================================================
+   6. MENU ITEM
+   ============================================================ */
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--s-4);
+  align-items: baseline;
+  padding-block: var(--s-4);
+  padding-inline: var(--s-2);
+  margin-inline: calc(-1 * var(--s-2));
+  position: relative;
+  border-radius: var(--r-md);
+  transition:
+    background-color var(--dur-1) var(--ease-standard),
+    padding-inline var(--dur-2) var(--ease-out);
+}
+
+.item::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--s-2);
+  bottom: 0;
+  block-size: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--hairline) 12%,
+    var(--hairline) 88%,
+    transparent 100%
+  );
+}
+.item:last-child::after { display: none; }
+
+.item:hover {
+  background-color: var(--accent-soft);
+  padding-inline-start: var(--s-4);
+}
+.item:hover .item__name { color: var(--accent-hi); }
+.item:hover .item__price::after { opacity: 1; }
+
+.item__name {
+  font-size: var(--fs-md);
+  font-weight: 500;
+  color: var(--fg-primary);
+  transition: color var(--dur-1) var(--ease-standard);
+  text-wrap: balance;
+}
+
+.item__badge {
+  display: inline-block;
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: var(--r-full);
+  padding: 1px 8px;
+  margin-inline-start: var(--s-2);
+  vertical-align: middle;
+  line-height: 1.6;
+}
+
+.item__desc {
+  grid-column: 1 / -1;
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--fg-secondary);
+  opacity: 0.85;
+  margin-block-start: var(--s-1);
+  line-height: var(--lh-snug);
+}
+
+.item__price {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.item__price::after {
+  content: " تومان";
+  font-size: var(--fs-2xs);
+  font-weight: 300;
+  color: var(--fg-secondary);
+  opacity: 0.65;
+  transition: opacity var(--dur-1) var(--ease-standard);
+}
+
+/* ============================================================
+   7. FOOTER
+   ============================================================ */
+.colophon {
+  margin-block-start: var(--s-20);
+  padding-block-start: var(--s-8);
+  position: relative;
+}
+
+.colophon::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.colophon__grid {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: center;
+  text-align: center;
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--fs-sm);
+  color: var(--fg-secondary);
+}
+
+.contact__icon {
+  inline-size: 18px;
+  block-size: 18px;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.contact__label {
+  color: var(--fg-muted);
+  font-size: var(--fs-xs);
+  margin-inline-end: var(--s-2);
+}
+
+.contact a {
+  color: var(--fg-primary);
+  text-decoration: none;
+  position: relative;
+  transition: color var(--dur-1) var(--ease-standard);
+}
+.contact a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -2px;
+  block-size: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.contact a:hover { color: var(--accent-hi); }
+.contact a:hover::after { transform: scaleX(1); }
+
+.colophon__signature {
+  margin-block-start: var(--s-10);
+  text-align: center;
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--tracking-wider);
+  color: var(--fg-muted);
+  opacity: 0.7;
+}
+
+/* ============================================================
+   8. RESPONSIVE
+   ============================================================ */
+@media (max-width: 480px) {
+  :root {
+    --fs-3xl: 2rem;
+    --fs-xl: 1.375rem;
+  }
+  .category__subtitle { display: none; }
+  .item:hover { padding-inline-start: var(--s-2); }
+}
+
+/* ============================================================
+   9. PRINT
+   ============================================================ */
+@media print {
+  :root {
+    --bg-base: #fff;
+    --fg-primary: #111;
+    --fg-secondary: #555;
+    --accent: #8a4f0c;
+  }
+  body {
+    background: #fff !important;
+    color: #111;
+    padding: 0;
+    max-inline-size: none;
+  }
+  body::before { display: none; }
+  .masthead__mark, .colophon__signature { display: none; }
+  .category { opacity: 1 !important; transform: none !important; }
+  .item::after { background: #ddd; }
+  .item__price::after { content: " تومان"; color: #555; }
+  .colophon::before { background: #999; }
+}
+
+/* ============================================================
+   10. REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .category { opacity: 1; transform: none; }
+}
+
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M14 3a2 2 0 0 1 2 2v1h2a2 2 0 0 1 2 2v2h-1a2 2 0 0 0 0 4h1v2a2 2 0 0 1-2 2h-2v-1a2 2 0 0 0-4 0v1h-2a2 2 0 0 1-2-2v-2h1a2 2 0 0 0 0-4H7V8a2 2 0 0 1 2-2h2V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<header class="masthead">
+  <span class="masthead__mark" aria-hidden="true"><svg><use href="#i-puzzle"/></svg></span>
+  <h1 class="masthead__title" data-edit="brand.title"></h1>
+  <hr class="masthead__rule" aria-hidden="true">
+  <p class="masthead__tagline" data-edit="brand.tagline"></p>
+</header>
+
+<main class="menu" id="menuRoot" aria-label="منو"></main>
+
+<footer class="colophon" aria-label="اطلاعات تماس">
+  <div class="colophon__grid">
+    <div class="contact">
+      <svg class="contact__icon" aria-hidden="true"><use href="#i-pin"/></svg>
+      <span class="contact__label">آدرس</span>
+      <span data-edit="contact.address"></span>
+    </div>
+    <div class="contact">
+      <svg class="contact__icon" aria-hidden="true"><use href="#i-phone"/></svg>
+      <span class="contact__label">تماس</span>
+      <a data-edit="contact.phone" href="#" dir="ltr"></a>
+    </div>
+    <div class="contact">
+      <svg class="contact__icon" aria-hidden="true"><use href="#i-instagram"/></svg>
+      <span class="contact__label">اینستاگرام</span>
+      <a data-edit="contact.instagram" href="#" target="_blank" rel="noopener noreferrer" dir="ltr"></a>
+    </div>
+  </div>
+  <p class="colophon__signature">CAFE PUZZLE · EST. 2024</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var MENU_URL = window.location.pathname.replace(/menu\.html$/, '') + 'menu.json';
+  var IS_EDITOR = (window.parent !== window);
+  if (IS_EDITOR) {
+    document.body.classList.add('is-editor');
+  }
+
+  // ---------- قابلیت‌های قالب از window.__CAPS__ (تزریق‌شده توسط PHP) ----------
+  var CAPS = {};
+  (function () {
+    // ۱. اول از window.__CAPS__ (تزریق PHP)
+    if (Array.isArray(window.__CAPS__)) {
+      window.__CAPS__.forEach(function (c) {
+        if (c) CAPS[c] = true;
+      });
+    }
+    // ۲. اگه نبود، از query string (fallback)
+    if (Object.keys(CAPS).length === 0) {
+      var params = new URLSearchParams(window.location.search);
+      var capsStr = params.get('caps') || '';
+      if (capsStr) {
+        capsStr.split(',').forEach(function (c) {
+          if (c) CAPS[c.trim()] = true;
+        });
+      }
+    }
+    // ۳. اگه هنوز خالی بود، پیش‌فرض: فقط logo
+    if (Object.keys(CAPS).length === 0) {
+      CAPS.logo = true;
+    }
+  })();
+
+
+  // ---------- تبدیل مسیر نسبی تصویر به مطلق ----------
+  function resolveImageUrl(path) {
+    if (!path) return '';
+    // اگه از قبل مطلق بود (http یا /)، همون رو برگردون
+    if (/^(https?:)?\/\//.test(path) || path.startsWith('/')) {
+      return path;
+    }
+    // مسیر نسبی: از /public/ شروع کن
+    // menu.html توی /public/clients/<slug>/ هست
+    var base = window.location.pathname;
+    // /pazzlemenu/public/clients/test/menu.html → /pazzlemenu/public/
+    var publicBase = base.replace(/\/clients\/[^/]+\/.*$/, '/');
+    return publicBase + path;
+  }
+  // ---------- رندر ----------
+  function renderMenu(data) {
+    // برند
+    var brandTitle = document.querySelector('[data-edit="brand.title"]');
+    var brandTag = document.querySelector('[data-edit="brand.tagline"]');
+    if (brandTitle) brandTitle.textContent = data.brand.title;
+    if (brandTag) brandTag.textContent = data.brand.tagline;
+
+    // لوگو — فقط اگه قالب پشتیبانی کنه
+    var mastheadMark = document.querySelector('.masthead__mark');
+    var existingLogo = document.querySelector('.masthead__logo');
+    var existingPlaceholder = document.querySelector('.masthead__logo-placeholder');
+
+    if (mastheadMark) mastheadMark.remove();
+    if (existingLogo) existingLogo.remove();
+    if (existingPlaceholder) existingPlaceholder.remove();
+
+    if (CAPS.logo || data.brand.logo) {
+      var logoEl;
+      if (data.brand.logo) {
+        logoEl = document.createElement('div');
+        logoEl.className = 'masthead__logo';
+        var logoImg = document.createElement('img');
+        logoImg.src = resolveImageUrl(data.brand.logo);
+        logoImg.alt = data.brand.title || 'لوگو';
+        logoImg.setAttribute('data-edit', 'brand.logo');
+        logoEl.appendChild(logoImg);
+      } else {
+        logoEl = document.createElement('div');
+        logoEl.className = 'masthead__logo-placeholder';
+        logoEl.setAttribute('data-edit', 'brand.logo');
+        logoEl.textContent = 'لوگو';
+      }
+      var masthead = document.querySelector('.masthead');
+      if (masthead) masthead.insertBefore(logoEl, masthead.firstChild);
+    } else {
+      // اگه قالب لوگو نداره، آیکون SVG پیش‌فرض رو برگردون
+      var mark = document.createElement('span');
+      mark.className = 'masthead__mark';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.innerHTML = '<svg><use href="#i-puzzle"/></svg>';
+      var masthead2 = document.querySelector('.masthead');
+      if (masthead2) masthead2.insertBefore(mark, masthead2.firstChild);
+    }
+
+    // تماس
+    var addr = document.querySelector('[data-edit="contact.address"]');
+    var phone = document.querySelector('[data-edit="contact.phone"]');
+    var insta = document.querySelector('[data-edit="contact.instagram"]');
+    if (addr) addr.textContent = data.contact.address;
+    if (phone) { phone.textContent = data.contact.phone; phone.href = 'tel:' + data.contact.phone; }
+    if (insta) { insta.textContent = data.contact.instagram; insta.href = 'https://instagram.com/' + data.contact.instagram.replace('@',''); }
+
+    // دسته‌ها
+    var root = document.getElementById('menuRoot');
+    root.innerHTML = '';
+
+    data.categories.forEach(function (cat, ci) {
+      var section = document.createElement('section');
+      section.className = 'category';
+      section.setAttribute('data-category-index', ci);
+      section.setAttribute('data-category-index', ci);
+
+      var head = document.createElement('div');
+      head.className = 'category__head';
+
+      // drag handle (فقط در حالت ویرایشگر)
+      if (IS_EDITOR) {
+        var handle = document.createElement('span');
+        handle.className = 'drag-handle';
+        handle.setAttribute('draggable', 'true');
+        handle.setAttribute('data-drag-type', 'category');
+        handle.setAttribute('data-category-index', ci);
+        handle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg>';
+        head.appendChild(handle);
+      }
+
+      // تصویر دسته — فقط اگه قالب پشتیبانی کنه
+      if (CAPS.category || cat.image) {
+        var catImgEl;
+        if (cat.image) {
+          catImgEl = document.createElement('img');
+          catImgEl.className = 'category__image';
+          catImgEl.src = resolveImageUrl(cat.image);
+          catImgEl.alt = cat.title || '';
+          catImgEl.loading = 'lazy';
+          catImgEl.setAttribute('data-edit', 'categories.' + ci + '.image');
+        } else {
+          catImgEl = document.createElement('div');
+          catImgEl.className = 'category__image-placeholder';
+          catImgEl.setAttribute('data-edit', 'categories.' + ci + '.image');
+          catImgEl.textContent = 'تصویر';
+        }
+        head.appendChild(catImgEl);
+      }
+
+      var marker = document.createElement('span');
+      marker.className = 'category__marker';
+      marker.setAttribute('aria-hidden', 'true');
+      head.appendChild(marker);
+
+      var titleEl = document.createElement('h2');
+      titleEl.className = 'category__title';
+      titleEl.setAttribute('data-edit', 'categories.' + ci + '.title');
+      titleEl.textContent = cat.title || '';
+      head.appendChild(titleEl);
+
+      var subEl = document.createElement('span');
+      subEl.className = 'category__subtitle';
+      subEl.setAttribute('data-edit', 'categories.' + ci + '.subtitle');
+      subEl.textContent = cat.subtitle || '';
+      head.appendChild(subEl);
+
+      section.appendChild(head);
+
+      var ul = document.createElement('ul');
+      ul.className = 'category__list';
+
+      cat.items.forEach(function (item, ii) {
+        var li = document.createElement('li');
+        li.className = 'item';
+        li.setAttribute('data-category-index', ci);
+        li.setAttribute('data-item-index', ii);
+        li.setAttribute('data-category-index', ci);
+        li.setAttribute('data-item-index', ii);
+
+        // drag handle (فقط در حالت ویرایشگر)
+        if (IS_EDITOR) {
+          var itemHandle = document.createElement('span');
+          itemHandle.className = 'drag-handle';
+          itemHandle.setAttribute('draggable', 'true');
+          itemHandle.setAttribute('data-drag-type', 'item');
+          itemHandle.setAttribute('data-category-index', ci);
+          itemHandle.setAttribute('data-item-index', ii);
+          itemHandle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg>';
+          li.appendChild(itemHandle);
+        }
+
+        // تصویر محصول — فقط اگه قالب پشتیبانی کنه
+        if (CAPS.product || item.image) {
+          li.classList.add('item--with-image');
+          var itemImgEl;
+          if (item.image) {
+            itemImgEl = document.createElement('img');
+            itemImgEl.className = 'item__image';
+            itemImgEl.src = resolveImageUrl(item.image);
+            itemImgEl.alt = item.name || '';
+            itemImgEl.loading = 'lazy';
+            itemImgEl.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.image');
+          } else {
+            itemImgEl = document.createElement('div');
+            itemImgEl.className = 'item__image-placeholder';
+            itemImgEl.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.image');
+            itemImgEl.textContent = 'عکس';
+          }
+          li.appendChild(itemImgEl);
+        }
+
+        var nameSpan = document.createElement('span');
+        nameSpan.className = 'item__name';
+        nameSpan.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.name');
+        nameSpan.textContent = item.name;
+
+        if (item.badge) {
+          var badge = document.createElement('span');
+          badge.className = 'item__badge';
+          badge.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.badge');
+          badge.textContent = item.badge;
+          nameSpan.appendChild(document.createTextNode(' '));
+          nameSpan.appendChild(badge);
+        }
+
+        var priceSpan = document.createElement('span');
+        priceSpan.className = 'item__price';
+        priceSpan.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.price');
+        priceSpan.textContent = item.price;
+
+        var descSpan = document.createElement('span');
+        descSpan.className = 'item__desc';
+        descSpan.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.desc');
+        descSpan.textContent = item.desc;
+
+        li.appendChild(nameSpan);
+        li.appendChild(priceSpan);
+        li.appendChild(descSpan);
+        ul.appendChild(li);
+      });
+
+      section.appendChild(ul);
+      root.appendChild(section);
+    });
+
+    // فعال‌سازی ویرایشگر
+    if (IS_EDITOR) {
+      bindEditor();
+    }
+  }
+
+  // ---------- ویرایشگر ----------
+  function bindEditor() {
+    document.querySelectorAll('[data-edit]').forEach(function (el) {
+      el.style.cursor = 'pointer';
+      el.title = 'برای ویرایش کلیک کنید';
+
+      el.addEventListener('mouseenter', function () {
+        el.style.outline = '2px dashed #0071e3';
+        el.style.outlineOffset = '4px';
+        el.style.borderRadius = '4px';
+      });
+
+      el.addEventListener('mouseleave', function () {
+        el.style.outline = '';
+      });
+
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var editId = el.getAttribute('data-edit');
+        var text = el.textContent.trim();
+
+        var badge = el.querySelector('.item__badge');
+        if (badge) {
+          text = el.textContent.replace(badge.textContent, '').trim();
+        }
+
+        document.querySelectorAll('[data-edit]').forEach(function (x) {
+          x.style.outline = '';
+        });
+        el.style.outline = '2px solid #0071e3';
+        el.style.outlineOffset = '4px';
+
+        var menu = window.__menuData;
+        if (!menu) return;
+
+        // تشخیص کلیک روی تصویر (لوگو، تصویر دسته، تصویر محصول)
+        if (editId === 'brand.logo' || /\.image$/.test(editId)) {
+          window.parent.postMessage({
+            type: 'edit-image',
+            target: editId
+          }, '*');
+          return;
+        }
+
+        // item
+        var m = editId.match(/^categories\.(\d+)\.items\.(\d+)/);
+        if (m) {
+          var ci = parseInt(m[1], 10);
+          var ii = parseInt(m[2], 10);
+          var item = menu.categories[ci] && menu.categories[ci].items[ii];
+          if (!item) return;
+          window.parent.postMessage({
+            type: 'edit-item',
+            editId: editId,
+            categoryIndex: ci,
+            itemIndex: ii,
+            item: {
+              name: item.name || '',
+              price: item.price || '',
+              desc: item.desc || '',
+              badge: item.badge || '',
+              image: item.image || ''
+            }
+          }, '*');
+          return;
+        }
+
+        // category
+        var mc = editId.match(/^categories\.(\d+)\.(title|subtitle|image)$/);
+        if (mc) {
+          var ci2 = parseInt(mc[1], 10);
+          var cat = menu.categories[ci2];
+          if (!cat) return;
+          window.parent.postMessage({
+            type: 'edit-category',
+            editId: editId,
+            categoryIndex: ci2,
+            category: {
+              title: cat.title || '',
+              subtitle: cat.subtitle || '',
+              image: cat.image || ''
+            }
+          }, '*');
+          return;
+        }
+
+        // brand / contact
+        window.parent.postMessage({
+          type: 'edit-field',
+          editId: editId,
+          text: text
+        }, '*');
+      });
+    });
+  }
+
+
+  // ---------- Reveal on scroll (IntersectionObserver) ----------
+  function initReveal() {
+    var sections = document.querySelectorAll('.category');
+    if (!sections.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      // fallback: همه رو visible کن
+      sections.forEach(function (s) { s.classList.add('is-visible'); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -10% 0px',
+      threshold: 0.05
+    });
+
+    sections.forEach(function (s) { observer.observe(s); });
+  }
+
+// ---------- بارگذاری ----------
+
+
+  // ---------- Drag & Drop با Pointer Events (ماوس + تاچ) ----------
+  function initDragDrop() {
+    if (!IS_EDITOR) return;
+    if (window.__dragDropInitialized) return;
+    window.__dragDropInitialized = true;
+
+    var dragState = null;
+
+    // pointerdown — از handle شروع می‌شه
+    document.addEventListener('pointerdown', function (e) {
+      var handle = e.target.closest('.drag-handle');
+      if (!handle) return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return; // فقط کلیک چپ
+
+      // preventDefault فقط برای ماوس (تاچ با touch-action: none مدیریت می‌شه)
+      if (e.pointerType === 'mouse') {
+        e.preventDefault();
+      }
+      var type = handle.getAttribute('data-drag-type');
+      var ci = parseInt(handle.getAttribute('data-category-index'), 10);
+      var ii = handle.getAttribute('data-item-index');
+      var target = type === 'category' ? handle.closest('.category') : handle.closest('.item');
+      if (!target) return;
+
+      dragState = {
+        type: type,
+        categoryIndex: ci,
+        itemIndex: ii !== null ? parseInt(ii, 10) : null,
+        target: target,
+        startX: e.clientX,
+        startY: e.clientY
+      };
+
+      target.classList.add('dragging');
+      handle.setPointerCapture(e.pointerId);
+    });
+
+    // pointermove — پیدا کردن drop target
+    document.addEventListener('pointermove', function (e) {
+      if (!dragState) return;
+      // preventDefault فقط برای ماوس
+      if (e.pointerType === 'mouse') {
+        e.preventDefault();
+      }
+
+      // ==== Auto-Scroll ====
+      var EDGE = 80;       // فاصله از لبه (px)
+      var MAX_SPEED = 15;  // حداکثر سرعت (px/frame)
+      var y = e.clientY;
+      var h = window.innerHeight;
+
+      if (y < EDGE) {
+        // نزدیک بالا → اسکرول به بالا
+        var ratio = (EDGE - y) / EDGE;
+        window.scrollBy(0, -Math.max(1, Math.round(MAX_SPEED * ratio)));
+      } else if (y > h - EDGE) {
+        // نزدیک پایین → اسکرول به پایین
+        var ratio2 = (y - (h - EDGE)) / EDGE;
+        window.scrollBy(0, Math.max(1, Math.round(MAX_SPEED * ratio2)));
+      }
+
+      // ==== پیدا کردن drop target ====
+      var el = document.elementFromPoint(e.clientX, e.clientY);
+      if (!el) return;
+
+      var dropEl = dragState.type === 'category' ? el.closest('.category') : el.closest('.item');
+      if (!dropEl) return;
+      if (dropEl === dragState.target) return;
+
+      document.querySelectorAll('.drag-over').forEach(function (x) { x.classList.remove('drag-over'); });
+      dropEl.classList.add('drag-over');
+      dragState.dropEl = dropEl;
+    });
+
+    // pointerup — اجرای drop
+    document.addEventListener('pointerup', function (e) {
+      if (!dragState) return;
+      if (e.pointerType === 'mouse') {
+        e.preventDefault();
+      }
+
+      var dropEl = dragState.dropEl;
+      if (dropEl && dropEl !== dragState.target) {
+        var allCats = Array.from(document.querySelectorAll('.category'));
+        if (dragState.type === 'category') {
+          var toIndex = allCats.indexOf(dropEl);
+          if (toIndex >= 0 && toIndex !== dragState.categoryIndex) {
+            window.parent.postMessage({ type: 'reorder-categories', from: dragState.categoryIndex, to: toIndex }, '*');
+          }
+        } else {
+          var cat = dropEl.closest('.category');
+          var toCat = allCats.indexOf(cat);
+          var items = Array.from(cat.querySelectorAll('.item'));
+          var toItem = items.indexOf(dropEl);
+          if (dragState.categoryIndex === toCat && dragState.itemIndex !== toItem) {
+            window.parent.postMessage({ type: 'reorder-items', categoryIndex: dragState.categoryIndex, from: dragState.itemIndex, to: toItem }, '*');
+          }
+        }
+      }
+
+      // پاک کردن
+      document.querySelectorAll('.dragging').forEach(function (x) { x.classList.remove('dragging'); });
+      document.querySelectorAll('.drag-over').forEach(function (x) { x.classList.remove('drag-over'); });
+      dragState = null;
+    });
+
+    // pointercancel
+    document.addEventListener('pointercancel', function () {
+      document.querySelectorAll('.dragging').forEach(function (x) { x.classList.remove('dragging'); });
+      document.querySelectorAll('.drag-over').forEach(function (x) { x.classList.remove('drag-over'); });
+      dragState = null;
+    });
+  }
+
+  fetch(MENU_URL + (MENU_URL.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now())
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      window.__menuData = data;
+      renderMenu(data);
+      initReveal();
+      initDragDrop();
+    })
+    .catch(function (err) {
+      console.error('خطا در بارگذاری منو:', err);
+      document.getElementById('menuRoot').innerHTML =
+        '<p style="text-align:center;color:#f00;">خطا در بارگذاری منو</p>';
+    });
+
+  // گوش دادن به پیام ذخیره
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'saved') {
+      location.reload();
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/../db.php';
 require __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/layout.php';
 require __DIR__ . '/../admin/includes/theme.php';
 
 $admin = require_platform_admin();
@@ -93,19 +94,7 @@ if (is_dir($themesDir)) {
 <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <body class="admin-body">
-<header class="admin-header">
-  <div class="container admin-header__inner">
-    <strong>دیجی پازل — مدیر پلتفرم</strong>
-    <nav>
-      <a href="dashboard.php">داشبورد</a>
-      <a href="clients.php">کلاینت‌ها</a>
-      <a href="plans.php">پلن‌ها</a>
-      <a href="themes.php">تم‌ها</a>
-      <a href="tickets.php">تیکت‌ها</a>
-      <a href="logout.php">خروج</a>
-    </nav>
-  </div>
-</header>
+<?php render_superadmin_header('themes'); ?>
 
 <main class="container admin-main">
   <h1>مدیریت تم‌ها</h1>

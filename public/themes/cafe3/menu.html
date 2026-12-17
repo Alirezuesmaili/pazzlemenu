@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F1E8">
+  <title>منوی کافه لوچه | دیجی پازل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pazzlemenu/public/assets/css/main.css">
+  <link rel="stylesheet" href="/pazzlemenu/public/themes/cafe3/theme.css">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#" class="brand" id="brandLink">
+        <img src="/pazzlemenu/public/assets/img/logo.webp" alt="لوگو" width="36" height="36" id="brandLogo" data-edit="brand.logo">
+        <span class="brand__name" id="brandName">کافه</span>
+      </a>
+    </div>
+  </header>
+
+  <main style="margin-top: 64px;">
+    <section class="section">
+      <div class="container">
+        <header class="section__header">
+          <h1 class="section__title" id="menuTitle">منو</h1>
+          <p class="section__subtitle" id="menuSubtitle"></p>
+        </header>
+        <div id="menu-categories" class="categories-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" id="footerText">© ۱۴۰۴</div>
+  </footer>
+
+  <script>
+  (function(){
+    'use strict';
+
+    var IS_EDITOR = (window.parent !== window);
+    var jsonUrl = '/pazzlemenu/public/clients/cafe-luce/menu.json?t=' + Date.now();
+
+    fetch(jsonUrl)
+      .then(function(r){ return r.ok ? r.json() : Promise.reject('HTTP ' + r.status); })
+      .then(function(data){
+        renderMenu(data);
+        if (IS_EDITOR) {
+          bindEditor();
+          window.parent.postMessage({ type: 'menu-loaded' }, '*');
+        }
+      })
+      .catch(function(err){
+        var wrap = document.getElementById('menu-categories');
+        wrap.innerHTML = '<div style="padding:2rem;text-align:center;color:#b91c1c;">خطا در بارگذاری منو: ' + err + '</div>';
+      });
+
+        // ===== فرمت قیمت: کاما سه‌رقمی + تومان + ارقام فارسی =====
+    function formatPrice(price) {
+      var num = Number(price || 0);
+      if (!num) return '—';
+      // کاما سه‌رقمی (لاتین)
+      var withComma = num.toLocaleString('en-US');
+      // تبدیل ارقام لاتین به فارسی
+      var persian = withComma.replace(/\d/g, function(d) {
+        return '۰۱۲۳۴۵۶۷۸۹'[d];
+      });
+      return persian + ' تومان';
+    }
+
+    function parsePrice(text) {
+      // حذف تومان و فاصله، تبدیل ارقام فارسی به لاتین، حذف کاما
+      var clean = String(text || '')
+        .replace(/[۰-۹]/g, function(d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); })
+        .replace(/[^\d]/g, '');
+      return parseInt(clean, 10) || 0;
+    }
+
+    function renderMenu(data) {
+      if (data.brand) {
+        document.getElementById('brandName').textContent = data.brand.name || 'منو';
+        document.getElementById('menuTitle').textContent = 'منوی ' + (data.brand.name || '');
+        document.getElementById('menuSubtitle').textContent = data.brand.tagline || '';
+        if (data.brand.logo) {
+          document.getElementById('brandLogo').src = '/pazzlemenu/public/' + data.brand.logo;
+        }
+      }
+
+      var wrap = document.getElementById('menu-categories');
+      wrap.innerHTML = '';
+
+      (data.categories || []).forEach(function(cat, ci) {
+        var card = document.createElement('div');
+        card.className = 'category-card';
+        card.setAttribute('data-category-index', ci);
+
+        var title = document.createElement('h2');
+        title.className = 'category-card__title';
+        title.textContent = cat.title || '';
+        title.setAttribute('data-edit', 'categories.' + ci + '.title');
+        card.appendChild(title);
+
+        if (cat.subtitle) {
+          var sub = document.createElement('p');
+          sub.className = 'category-card__subtitle';
+          sub.textContent = cat.subtitle;
+          sub.setAttribute('data-edit', 'categories.' + ci + '.subtitle');
+          card.appendChild(sub);
+        }
+
+        var list = document.createElement('ul');
+        list.className = 'category-card__items';
+
+        (cat.items || []).forEach(function(item, ii) {
+          var li = document.createElement('li');
+          li.className = 'item-row';
+
+          var left = document.createElement('div');
+          left.className = 'item-row__info';
+
+          var name = document.createElement('div');
+          name.className = 'item-row__name';
+          name.textContent = item.name || '';
+          name.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.name');
+          left.appendChild(name);
+
+          if (item.badge) {
+            var badge = document.createElement('span');
+            badge.className = 'item-row__badge';
+            badge.textContent = item.badge;
+            badge.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.badge');
+            name.appendChild(document.createTextNode(' '));
+            name.appendChild(badge);
+          }
+
+          if (item.desc) {
+            var desc = document.createElement('div');
+            desc.className = 'item-row__desc';
+            desc.textContent = item.desc;
+            desc.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.desc');
+            left.appendChild(desc);
+          }
+
+          li.appendChild(left);
+
+          var price = document.createElement('div');
+          price.className = 'item-row__price';
+          price.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.price');
+          price.textContent = formatPrice(item.price);
+          li.appendChild(price);
+
+          list.appendChild(li);
+        });
+
+        card.appendChild(list);
+        wrap.appendChild(card);
+      });
+    }
+
+    function bindEditor() {
+      document.querySelectorAll('[data-edit]').forEach(function(el) {
+        el.style.cursor = 'pointer';
+        el.title = 'برای ویرایش کلیک کنید';
+
+        el.addEventListener('mouseenter', function() {
+          el.style.outline = '2px dashed #7A3B3F';
+          el.style.outlineOffset = '4px';
+          el.style.borderRadius = '4px';
+        });
+        el.addEventListener('mouseleave', function() {
+          el.style.outline = '';
+        });
+
+        el.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          var editId = el.getAttribute('data-edit');
+          var text = el.textContent.trim();
+
+                  // لوگو
+        if (editId === 'brand.logo') {
+          window.parent.postMessage({
+            type: 'edit-image',
+            target: 'brand.logo'
+          }, '*');
+          return;
+        }
+          if (/^categories\.\d+\.items\.\d+\.(name|desc|price|badge)$/.test(editId)) {
+            var m = editId.match(/^categories\.(\d+)\.items\.(\d+)\./);
+            var itemEl = el.closest('.item-row');
+            var itemName = itemEl.querySelector('.item-row__name') ? itemEl.querySelector('.item-row__name').textContent : '';
+            var itemPriceEl = itemEl.querySelector('.item-row__price');
+            var itemPrice = itemPriceEl ? parsePrice(itemPriceEl.textContent) : '';
+            var itemDesc = itemEl.querySelector('.item-row__desc') ? itemEl.querySelector('.item-row__desc').textContent : '';
+            window.parent.postMessage({
+              type: 'edit-item',
+              categoryIndex: parseInt(m[1]),
+              itemIndex: parseInt(m[2]),
+              item: { name: itemName, price: itemPrice, desc: itemDesc, badge: '' }
+            }, '*');
+            return;
+          }
+
+          if (/^categories\.\d+\.(title|subtitle)$/.test(editId)) {
+            var mc = editId.match(/^categories\.(\d+)\.(title|subtitle)$/);
+            var catEl = el.closest('.category-card');
+            var catTitle = catEl.querySelector('.category-card__title') ? catEl.querySelector('.category-card__title').textContent : '';
+            var catSub = catEl.querySelector('.category-card__subtitle') ? catEl.querySelector('.category-card__subtitle').textContent : '';
+            window.parent.postMessage({
+              type: 'edit-category',
+              categoryIndex: parseInt(mc[1]),
+              category: { title: catTitle, subtitle: catSub }
+            }, '*');
+            return;
+          }
+        });
+      });
+    }
+  })();
+  </script>
+</body>
+</html>

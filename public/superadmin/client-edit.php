@@ -1,122 +1,130 @@
 <?php
-require __DIR__ . '/../db.php';
+if (!function_exists('hexToRgbString')) {
+    function hexToRgbString(string $hex): string {
+        $hex = ltrim($hex, '#');
+        if (strlen($hex) === 3) $hex = $hex[0].$hex[0].$hex[1].$hex[1].$hex[2].$hex[2];
+        if (strlen($hex) !== 6) return '0, 0, 0';
+        $r = hexdec(substr($hex, 0, 2));
+        $g = hexdec(substr($hex, 2, 2));
+        $b = hexdec(substr($hex, 4, 2));
+        return "$r, $g, $b";
+    }
+}require __DIR__ . '/../db.php';
 require __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/layout.php';
+require_once __DIR__ . '/../admin/includes/theme.php';
 
 $admin = require_platform_admin();
 $pdo = getDB();
 
 $id = (int)($_GET['id'] ?? 0);
-if ($id <= 0) { header('Location: clients.php'); exit; }
-
-$msg = ''; $err = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = trim($_POST['name'] ?? '');
-    $planId = (int)($_POST['plan_id'] ?? 0);
-    $theme = trim($_POST['theme'] ?? 'default');
-    $status = $_POST['status'] ?? 'active';
-    $startDateRaw = trim(<?php
-require __DIR__ . '/../db.php';
-require __DIR__ . '/includes/auth.php';
-
-$admin = require_platform_admin();
-$pdo = getDB();
-
-$id = (int)($_GET['id'] ?? 0);
-if ($id <= 0) { header('Location: clients.php'); exit; }
-
-$msg = ''; $err = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = trim($_POST['name'] ?? '');
-    $planId = (int)($_POST['plan_id'] ?? 0);
-    $theme = trim($_POST['theme'] ?? 'default');
-    $status = $_POST['status'] ?? 'active';
-    $startDate = $_POST['start_date'] ?? null;
-    $duration = (int)($_POST['plan_duration_days'] ?? 30);
-    $adminUsername = trim($_POST['admin_username'] ?? '');
-
-    try {
-        if ($name === '' || $planId <= 0) throw new Exception('نام و پلن الزامی هستند.');
-        if (!in_array($duration, [30, 180, 365], true)) throw new Exception('مدت پلن نامعتبر.');
-
-        // تغییر نام کاربری ادمین (اگر فرستاده شده)
-        if ($adminUsername !== '') {
-            $cur = $pdo->prepare("SELECT id, username FROM users WHERE client_id = ? AND role = 'admin' LIMIT 1");
-            $cur->execute([$id]);
-            $adminRow = $cur->fetch();
-            if ($adminRow && $adminRow['username'] !== $adminUsername) {
-                if (username_exists($pdo, $adminUsername)) {
-                    throw new Exception('این نام کاربری قبلاً در سیستم استفاده شده است.');
-                }
-                $pdo->prepare("UPDATE users SET username = ? WHERE id = ?")->execute([$adminUsername, $adminRow['id']]);
-            }
-        }
-
-        // لوگو
-        $logoPath = null;
-        if (!empty($_FILES['logo']) && $_FILES['logo']['error'] === UPLOAD_ERR_OK) {
-            $tmp = $_FILES['logo']['tmp_name'];
-            $info = @getimagesize($tmp);
-            if (!$info) throw new Exception('فایل لوگو معتبر نیست.');
-            $mime = $info['mime'] ?? '';
-            $allowed = ['image/jpeg','image/png','image/webp','image/svg+xml'];
-            if (!in_array($mime, $allowed, true)) throw new Exception('فرمت لوگو پشتیبانی نمی‌شود.');
-            $ext = $mime === 'image/svg+xml' ? 'svg' : 'webp';
-            $dir = __DIR__ . '/../uploads/clients/' . $id;
-            if (!is_dir($dir)) mkdir($dir, 0755, true);
-            $filename = 'logo-' . date('Ymd-His') . '-' . bin2hex(random_bytes(4)) . '.' . $ext;
-            $dest = $dir . '/' . $filename;
-            if ($mime === 'image/svg+xml') {
-                move_uploaded_file($tmp, $dest);
-            } else {
-                $src = null;
-                switch ($mime) {
-                    case 'image/jpeg': $src = @imagecreatefromjpeg($tmp); break;
-                    case 'image/png':  $src = @imagecreatefrompng($tmp);  break;
-                    case 'image/webp': $src = @imagecreatefromwebp($tmp); break;
-                }
-                if ($src) {
-                    $w = imagesx($src); $h = imagesy($src);
-                    $maxW = 400; $newW = $w > $maxW ? $maxW : $w;
-                    $newH = (int)round($h * ($newW / $w));
-                    $dst = imagecreatetruecolor($newW, $newH);
-                    imagealphablending($dst, false); imagesavealpha($dst, true);
-                    $t = imagecolorallocatealpha($dst, 0, 0, 0, 127);
-                    imagefill($dst, 0, 0, $t);
-                    imagecopyresampled($dst, $src, 0, 0, 0, 0, $newW, $newH, $w, $h);
-                    imagewebp($dst, $dest, 80);
-                    imagedestroy($src); imagedestroy($dst);
-                } else { move_uploaded_file($tmp, $dest); }
-            }
-            $logoPath = 'uploads/clients/' . $id . '/' . $filename;
-        }
-
-        $sql = "UPDATE clients SET name=?, plan_id=?, theme=?, status=?, start_date=?, plan_duration_days=?";
-        $params = [$name, $planId, $theme, $status, $startDate ?: null, $duration];
-        if ($logoPath) { $sql .= ", logo=?"; $params[] = $logoPath; }
-        $sql .= " WHERE id=?";
-        $params[] = $id;
-        $pdo->prepare($sql)->execute($params);
-
-        $msg = 'تغییرات ذخیره شد.';
-    } catch (Exception $e) { $err = $e->getMessage(); }
+if ($id <= 0) {
+    header('Location: clients.php');
+    exit;
 }
 
 $st = $pdo->prepare("SELECT * FROM clients WHERE id = ?");
 $st->execute([$id]);
 $client = $st->fetch();
-if (!$client) { header('Location: clients.php'); exit; }
+if (!$client) {
+    header('Location: clients.php');
+    exit;
+}
 
+$msg = ''; $err = '';
+
+// ---------- ذخیره تغییرات مدیر ----------
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'save_settings') {
+    $name = trim($_POST['name'] ?? '');
+    $slug = trim($_POST['slug'] ?? '');
+    $planId = (int)($_POST['plan_id'] ?? 0);
+    $theme = trim($_POST['theme'] ?? 'default');
+    $cInk = trim($_POST['c_ink'] ?? '#1F3123');
+    $cAmber = trim($_POST['c_amber'] ?? '#BE6C11');
+    $cSand = trim($_POST['c_sand'] ?? '#CFAC7F');
+    $cCream = trim($_POST['c_cream'] ?? '#F0DFC1');
+
+    try {
+        if ($name === '' || $slug === '' || $planId <= 0) throw new Exception('نام، اسلاگ و پلن الزامی هستند.');
+        if (!preg_match('/^[a-z0-9-]+$/', $slug)) throw new Exception('اسلاگ فقط حروف کوچک، اعداد و خط تیره.');
+
+        // چک اسلاگ تکراری (به‌جز خودش)
+        $chk = $pdo->prepare("SELECT id FROM clients WHERE slug = ? AND id != ?");
+        $chk->execute([$slug, $id]);
+        if ($chk->fetch()) throw new Exception('این اسلاگ قبلاً استفاده شده است.');
+
+        $pdo->prepare("UPDATE clients SET name = ?, slug = ?, plan_id = ?, theme = ? WHERE id = ?")
+            ->execute([$name, $slug, $planId, $theme, $id]);
+
+        // theme.css
+        $clientDir = __DIR__ . '/../clients/' . $slug;
+        if (!is_dir($clientDir)) mkdir($clientDir, 0755, true);
+
+        $themeCss = ":root {\n  --c-ink: $cInk;\n  --c-amber: $cAmber;\n  --c-sand: $cSand;\n  --c-cream: $cCream;\n}\n";
+        file_put_contents($clientDir . '/theme.css', $themeCss);
+
+        $msg = 'تغییرات ذخیره شد.';
+        // رفرش client (برای نمایش جدید)
+        $st = $pdo->prepare("SELECT * FROM clients WHERE id = ?");
+        $st->execute([$id]);
+        $client = $st->fetch();
+    } catch (Exception $e) {
+        $err = $e->getMessage();
+    }
+}
+
+// ---------- تغییر کد بازیابی ----------
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'change_recovery') {
+    $newCode = trim($_POST['new_recovery_code'] ?? '');
+    $adminUserId = (int)($_POST['admin_user_id'] ?? 0);
+    try {
+        if ($adminUserId <= 0) throw new Exception('کاربر ادمین یافت نشد.');
+        // اگه خالی بود → کد تصادفی ۶ رقمی بساز
+        if ($newCode === '') {
+            $newCode = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        }
+        if (!preg_match('/^[0-9]{6}$/', $newCode)) throw new Exception('کد بازیابی باید ۶ رقم باشد.');
+        $pdo->prepare("UPDATE users SET recovery_code = ? WHERE id = ? AND client_id = ?")
+            ->execute([$newCode, $adminUserId, $id]);
+        $msg = "کد بازیابی تغییر کرد: $newCode";
+    } catch (Exception $e) {
+        $err = $e->getMessage();
+    }
+}
+
+// ---------- تغییر رمز ادمین ----------
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'change_password') {
+    $newPass = $_POST['new_password'] ?? '';
+    $adminUserId = (int)($_POST['admin_user_id'] ?? 0);
+    try {
+        if (strlen($newPass) < 6) throw new Exception('رمز حداقل ۶ کاراکتر.');
+        if ($adminUserId <= 0) throw new Exception('کاربر ادمین یافت نشد.');
+        $hash = password_hash($newPass, PASSWORD_BCRYPT);
+        $pdo->prepare("UPDATE users SET password_hash = ? WHERE id = ? AND client_id = ?")
+            ->execute([$hash, $adminUserId, $id]);
+        $msg = 'رمز ادمین تغییر کرد.';
+    } catch (Exception $e) {
+        $err = $e->getMessage();
+    }
+}
+
+// ---------- داده‌ها ----------
 $plans = $pdo->query("SELECT * FROM plans ORDER BY price_monthly")->fetchAll();
+$themesList = theme_list();
+$adminUser = $pdo->prepare("SELECT id, username, recovery_code FROM users WHERE client_id = ? AND role = 'admin' LIMIT 1");
+$adminUser->execute([$id]);
+$adminUserRow = $adminUser->fetch();
 
-$usersStmt = $pdo->prepare("SELECT * FROM users WHERE client_id = ? ORDER BY id");
-$usersStmt->execute([$id]);
-$users = $usersStmt->fetchAll();
-
-$adminStmt = $pdo->prepare("SELECT username FROM users WHERE client_id = ? AND role = 'admin' LIMIT 1");
-$adminStmt->execute([$id]);
-$adminUsername = $adminStmt->fetchColumn() ?: '';
+// ---------- رنگ‌های فعلی (از theme.css) ----------
+$themeCssPath = __DIR__ . '/../clients/' . $client['slug'] . '/theme.css';
+$cInk = '#1F3123'; $cAmber = '#BE6C11'; $cSand = '#CFAC7F'; $cCream = '#F0DFC1';
+if (is_file($themeCssPath)) {
+    $css = file_get_contents($themeCssPath);
+    if (preg_match('/--c-ink:\s*(#[0-9a-fA-F]{6})/', $css, $m)) $cInk = $m[1];
+    if (preg_match('/--c-amber:\s*(#[0-9a-fA-F]{6})/', $css, $m)) $cAmber = $m[1];
+    if (preg_match('/--c-sand:\s*(#[0-9a-fA-F]{6})/', $css, $m)) $cSand = $m[1];
+    if (preg_match('/--c-cream:\s*(#[0-9a-fA-F]{6})/', $css, $m)) $cCream = $m[1];
+}
 ?>
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -125,21 +133,111 @@ $adminUsername = $adminStmt->fetchColumn() ?: '';
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ویرایش کلاینت | مدیر پلتفرم</title>
 <link rel="stylesheet" href="../assets/css/admin.css">
+<style>
+  .sa-edit-layout {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 1100px) {
+    .sa-edit-layout { grid-template-columns: 1fr; }
+  }
+  .sa-edit-form {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid var(--border, #e5e5ea);
+  }
+  .sa-edit-form h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+  }
+  .sa-preview-wrap {
+    background: #fff;
+    border-radius: 14px;
+    padding: 12px;
+    border: 1px solid var(--border, #e5e5ea);
+  }
+  .sa-preview-wrap iframe {
+    width: 100%;
+    height: 700px;
+    border: 0;
+    border-radius: 10px;
+    background: #f5f5f7;
+    display: block;
+  }
+  .sa-preview-label {
+    font-size: 0.8rem;
+    color: #6e6e73;
+    margin-bottom: 8px;
+  }
+  .color-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .color-row input[type="color"] {
+    width: 40px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--border, #e5e5ea);
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .color-row input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    font-family: monospace;
+    font-size: 0.8rem;
+    padding: 6px 8px;
+    border: 1px solid var(--border, #e5e5ea);
+    border-radius: 8px;
+  }
+
+  /* ===== رسپانسیو موبایل ===== */
+  @media (max-width: 900px) {
+    .sa-edit-layout {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .sa-edit-form {
+      padding: 16px;
+    }
+    .sa-preview-wrap iframe {
+      height: 500px;
+    }
+    .sa-edit-form h2 {
+      font-size: 1rem;
+    }
+    .sa-edit-layout .form-grid {
+      grid-template-columns: 1fr;
+    }
+    .color-row {
+      flex-wrap: wrap;
+    }
+    .color-row input[type="color"] {
+      width: 100%;
+      height: 44px;
+    }
+    .color-row input[type="text"] {
+      flex: 1 1 calc(50% - 3px);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .sa-preview-wrap iframe {
+      height: 400px;
+    }
+    .sa-preview-label {
+      font-size: 0.75rem;
+    }
+  }
+</style>
 </head>
 <body class="admin-body">
-<header class="admin-header">
-  <div class="container admin-header__inner">
-    <strong>دیجی پازل — مدیر پلتفرم</strong>
-    <nav>
-      <a href="dashboard.php">داشبورد</a>
-      <a href="clients.php">کلاینت‌ها</a>
-      <a href="plans.php">پلن‌ها</a>
-      <a href="themes.php">تم‌ها</a>
-      <a href="tickets.php">تیکت‌ها</a>
-      <a href="logout.php">خروج</a>
-    </nav>
-  </div>
-</header>
+<?php render_superadmin_header('clients'); ?>
 
 <main class="container admin-main">
   <h1>ویرایش کلاینت: <?= htmlspecialchars($client['name']) ?></h1>
@@ -147,303 +245,213 @@ $adminUsername = $adminStmt->fetchColumn() ?: '';
   <?php if ($msg): ?><div class="alert alert-success"><?= htmlspecialchars($msg) ?></div><?php endif; ?>
   <?php if ($err): ?><div class="alert alert-error"><?= htmlspecialchars($err) ?></div><?php endif; ?>
 
-  <section class="menu-category">
-    <h2>اطلاعات کلاینت</h2>
-    <form method="post" class="form-grid" enctype="multipart/form-data">
-      <label>نام
-        <input type="text" name="name" value="<?= htmlspecialchars($client['name']) ?>" required>
-      </label>
+  <div class="sa-edit-layout">
 
-      <label>اسلاگ
-        <input type="text" value="<?= htmlspecialchars($client['slug']) ?>" disabled>
-      </label>
+    <!-- فرم مدیر (سمت چپ) -->
+    <div class="sa-edit-form">
+      <h2>تنظیمات مدیر</h2>
+      <form method="post" class="form-grid" id="settingsForm">
+        <input type="hidden" name="action" value="save_settings">
 
-      <label>نام کاربری ادمین
-        <input type="text" name="admin_username" value="<?= htmlspecialchars($adminUsername) ?>" required>
-      </label>
+        <label>نام کلاینت
+          <input type="text" name="name" id="fName" value="<?= htmlspecialchars($client['name']) ?>" required>
+        </label>
 
-      <label>پلن
-        <select name="plan_id" required>
-          <?php foreach ($plans as $p): ?>
-            <option value="<?= (int)$p['id'] ?>" <?= $p['id'] == $client['plan_id'] ? 'selected' : '' ?>>
-              <?= htmlspecialchars($p['name']) ?> — <?= number_format((int)$p['price_monthly']) ?> تومان
-            </option>
-          <?php endforeach; ?>
-        </select>
-      </label>
+        <label>اسلاگ
+          <input type="text" name="slug" value="<?= htmlspecialchars($client['slug']) ?>" required>
+        </label>
 
-      <label>مدت پلن
-        <select name="plan_duration_days">
-          <option value="30" <?= (int)($client['plan_duration_days'] ?? 30) === 30 ? 'selected' : '' ?>>۱ ماه</option>
-          <option value="180" <?= (int)($client['plan_duration_days'] ?? 30) === 180 ? 'selected' : '' ?>>۶ ماه</option>
-          <option value="365" <?= (int)($client['plan_duration_days'] ?? 30) === 365 ? 'selected' : '' ?>>۱ سال</option>
-        </select>
-      </label>
+        <label>پلن
+          <select name="plan_id" required>
+            <?php foreach ($plans as $p): ?>
+              <option value="<?= (int)$p['id'] ?>" <?= (int)$p['id'] === (int)$client['plan_id'] ? 'selected' : '' ?>>
+                <?= htmlspecialchars($p['name']) ?> — <?= number_format((int)$p['price_monthly']) ?> تومان
+              </option>
+            <?php endforeach; ?>
+          </select>
+        </label>
 
-      <label>تاریخ شروع (میلادی)
-        <input type="text" name="start_date" placeholder="1405/01/01" value="<?= $client['start_date'] ? jalali_date($client['start_date']) : '' ?>">
-      </label>
+        <label>قالب منو (Theme)
+          <select name="theme" id="fTheme" required>
+            <?php foreach ($themesList as $code => $t): ?>
+              <option value="<?= htmlspecialchars($code) ?>" <?= $client['theme'] === $code ? 'selected' : '' ?>>
+                <?= htmlspecialchars($t['name'] ?? $code) ?> (<?= htmlspecialchars($t['category'] ?? '—') ?>)
+              </option>
+            <?php endforeach; ?>
+          </select>
+        </label>
 
-      <label>تم
-        <input type="text" name="theme" value="<?= htmlspecialchars($client['theme'] ?? 'default') ?>">
-      </label>
+        <label>رنگ اصلی (Ink) — HEX
+          <div class="color-row">
+            <input type="color" name="c_ink" id="fInk" value="<?= htmlspecialchars($cInk) ?>" required>
+            <input type="text" id="fInkHex" value="<?= htmlspecialchars($cInk) ?>" maxlength="7">
+            <input type="text" id="fInkRgb" value="<?= hexToRgbString($cInk) ?>">
+          </div>
+        </label>
+        <label>رنگ دوم (Amber) — HEX
+          <div class="color-row">
+            <input type="color" name="c_amber" id="fAmber" value="<?= htmlspecialchars($cAmber) ?>" required>
+            <input type="text" id="fAmberHex" value="<?= htmlspecialchars($cAmber) ?>" maxlength="7">
+            <input type="text" id="fAmberRgb" value="<?= hexToRgbString($cAmber) ?>">
+          </div>
+        </label>
+        <label>رنگ سوم (Sand) — HEX
+          <div class="color-row">
+            <input type="color" name="c_sand" id="fSand" value="<?= htmlspecialchars($cSand) ?>" required>
+            <input type="text" id="fSandHex" value="<?= htmlspecialchars($cSand) ?>" maxlength="7">
+            <input type="text" id="fSandRgb" value="<?= hexToRgbString($cSand) ?>">
+          </div>
+        </label>
+        <label>رنگ چهارم (Cream) — HEX
+          <div class="color-row">
+            <input type="color" name="c_cream" id="fCream" value="<?= htmlspecialchars($cCream) ?>" required>
+            <input type="text" id="fCreamHex" value="<?= htmlspecialchars($cCream) ?>" maxlength="7">
+            <input type="text" id="fCreamRgb" value="<?= hexToRgbString($cCream) ?>">
+          </div>
+        </label>
 
-      <label>وضعیت
-        <select name="status">
-          <option value="active" <?= $client['status'] === 'active' ? 'selected' : '' ?>>فعال</option>
-          <option value="suspended" <?= $client['status'] === 'suspended' ? 'selected' : '' ?>>معلق</option>
-        </select>
-      </label>
-
-      <label>لوگوی کلاینت (اختیاری)
-        <input type="file" name="logo" accept="image/*">
-      </label>
-
-      <?php if (!empty($client['logo'])): ?>
-        <div class="logo-preview">
-          <img src="../<?= htmlspecialchars($client['logo']) ?>" alt="لوگوی فعلی">
-          <span>لوگوی فعلی</span>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">ذخیره تغییرات مدیر</button>
         </div>
-      <?php endif; ?>
+      </form>
+    </div>
 
-      <div class="form-actions">
-        <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
-        <a href="clients.php" class="btn btn-secondary">بازگشت</a>
-      </div>
-    </form>
-  </section>
+    <!-- iframe ابزار ویرایش منو (سمت راست) -->
+    <div class="sa-preview-wrap">
+      <div class="sa-preview-label">ابزار ویرایش منو (همون ابزار ادمین)</div>
+      <iframe id="menuFrame" src="about:blank"></iframe>
+    </div>
 
-  <section class="menu-category">
-    <h2>کاربران این کلاینت (<?= count($users) ?>)</h2>
-    <?php if (empty($users)): ?>
-      <p class="muted">کاربری ثبت نشده.</p>
-    <?php else: ?>
-      <table class="items-table">
-        <thead><tr><th>نام کاربری</th><th>نقش</th><th>وضعیت</th><th>آخرین ورود</th></tr></thead>
-        <tbody>
-          <?php foreach ($users as $u): ?>
-            <tr>
-              <td><?= htmlspecialchars($u['username']) ?></td>
-              <td><?= htmlspecialchars($u['role']) ?></td>
-              <td><?= $u['is_active'] ? 'فعال' : 'غیرفعال' ?></td>
-              <td><?= htmlspecialchars($u['last_login'] ?? '-') ?></td>
-            </tr>
-          <?php endforeach; ?>
-        </tbody>
-      </table>
-    <?php endif; ?>
-  </section>
-</main>
-</body>
-</html>POST['start_date'] ?? '');
-        $startDate = null;
-        if ($startDateRaw !== '') {
-            if (preg_match('/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/', $startDateRaw, $m)) {
-                $startDate = jalali_to_gregorian((int)$m[1], (int)$m[2], (int)$m[3]);
-            } else {
-                $startDate = $startDateRaw; // اگر میلادی بود
-            }
-        }
-    $duration = (int)($_POST['plan_duration_days'] ?? 30);
-    $adminUsername = trim($_POST['admin_username'] ?? '');
-
-    try {
-        if ($name === '' || $planId <= 0) throw new Exception('نام و پلن الزامی هستند.');
-        if (!in_array($duration, [30, 180, 365], true)) throw new Exception('مدت پلن نامعتبر.');
-
-        // تغییر نام کاربری ادمین (اگر فرستاده شده)
-        if ($adminUsername !== '') {
-            $cur = $pdo->prepare("SELECT id, username FROM users WHERE client_id = ? AND role = 'admin' LIMIT 1");
-            $cur->execute([$id]);
-            $adminRow = $cur->fetch();
-            if ($adminRow && $adminRow['username'] !== $adminUsername) {
-                if (username_exists($pdo, $adminUsername)) {
-                    throw new Exception('این نام کاربری قبلاً در سیستم استفاده شده است.');
-                }
-                $pdo->prepare("UPDATE users SET username = ? WHERE id = ?")->execute([$adminUsername, $adminRow['id']]);
-            }
-        }
-
-        // لوگو
-        $logoPath = null;
-        if (!empty($_FILES['logo']) && $_FILES['logo']['error'] === UPLOAD_ERR_OK) {
-            $tmp = $_FILES['logo']['tmp_name'];
-            $info = @getimagesize($tmp);
-            if (!$info) throw new Exception('فایل لوگو معتبر نیست.');
-            $mime = $info['mime'] ?? '';
-            $allowed = ['image/jpeg','image/png','image/webp','image/svg+xml'];
-            if (!in_array($mime, $allowed, true)) throw new Exception('فرمت لوگو پشتیبانی نمی‌شود.');
-            $ext = $mime === 'image/svg+xml' ? 'svg' : 'webp';
-            $dir = __DIR__ . '/../uploads/clients/' . $id;
-            if (!is_dir($dir)) mkdir($dir, 0755, true);
-            $filename = 'logo-' . date('Ymd-His') . '-' . bin2hex(random_bytes(4)) . '.' . $ext;
-            $dest = $dir . '/' . $filename;
-            if ($mime === 'image/svg+xml') {
-                move_uploaded_file($tmp, $dest);
-            } else {
-                $src = null;
-                switch ($mime) {
-                    case 'image/jpeg': $src = @imagecreatefromjpeg($tmp); break;
-                    case 'image/png':  $src = @imagecreatefrompng($tmp);  break;
-                    case 'image/webp': $src = @imagecreatefromwebp($tmp); break;
-                }
-                if ($src) {
-                    $w = imagesx($src); $h = imagesy($src);
-                    $maxW = 400; $newW = $w > $maxW ? $maxW : $w;
-                    $newH = (int)round($h * ($newW / $w));
-                    $dst = imagecreatetruecolor($newW, $newH);
-                    imagealphablending($dst, false); imagesavealpha($dst, true);
-                    $t = imagecolorallocatealpha($dst, 0, 0, 0, 127);
-                    imagefill($dst, 0, 0, $t);
-                    imagecopyresampled($dst, $src, 0, 0, 0, 0, $newW, $newH, $w, $h);
-                    imagewebp($dst, $dest, 80);
-                    imagedestroy($src); imagedestroy($dst);
-                } else { move_uploaded_file($tmp, $dest); }
-            }
-            $logoPath = 'uploads/clients/' . $id . '/' . $filename;
-        }
-
-        $sql = "UPDATE clients SET name=?, plan_id=?, theme=?, status=?, start_date=?, plan_duration_days=?";
-        $params = [$name, $planId, $theme, $status, $startDate ?: null, $duration];
-        if ($logoPath) { $sql .= ", logo=?"; $params[] = $logoPath; }
-        $sql .= " WHERE id=?";
-        $params[] = $id;
-        $pdo->prepare($sql)->execute($params);
-
-        $msg = 'تغییرات ذخیره شد.';
-    } catch (Exception $e) { $err = $e->getMessage(); }
-}
-
-$st = $pdo->prepare("SELECT * FROM clients WHERE id = ?");
-$st->execute([$id]);
-$client = $st->fetch();
-if (!$client) { header('Location: clients.php'); exit; }
-
-$plans = $pdo->query("SELECT * FROM plans ORDER BY price_monthly")->fetchAll();
-
-$usersStmt = $pdo->prepare("SELECT * FROM users WHERE client_id = ? ORDER BY id");
-$usersStmt->execute([$id]);
-$users = $usersStmt->fetchAll();
-
-$adminStmt = $pdo->prepare("SELECT username FROM users WHERE client_id = ? AND role = 'admin' LIMIT 1");
-$adminStmt->execute([$id]);
-$adminUsername = $adminStmt->fetchColumn() ?: '';
-?>
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ویرایش کلاینت | مدیر پلتفرم</title>
-<link rel="stylesheet" href="../assets/css/admin.css">
-</head>
-<body class="admin-body">
-<header class="admin-header">
-  <div class="container admin-header__inner">
-    <strong>دیجی پازل — مدیر پلتفرم</strong>
-    <nav>
-      <a href="dashboard.php">داشبورد</a>
-      <a href="clients.php">کلاینت‌ها</a>
-      <a href="plans.php">پلن‌ها</a>
-      <a href="themes.php">تم‌ها</a>
-      <a href="tickets.php">تیکت‌ها</a>
-      <a href="logout.php">خروج</a>
-    </nav>
   </div>
-</header>
 
-<main class="container admin-main">
-  <h1>ویرایش کلاینت: <?= htmlspecialchars($client['name']) ?></h1>
+  <!-- بخش رمز ادمین -->
+  <section class="sa-section" style="margin-top:24px;">
+    <h2>کاربر ادمین</h2>
+    <?php if ($adminUserRow): ?>
+      <p>نام کاربری: <code><?= htmlspecialchars($adminUserRow['username']) ?></code></p>
 
-  <?php if ($msg): ?><div class="alert alert-success"><?= htmlspecialchars($msg) ?></div><?php endif; ?>
-  <?php if ($err): ?><div class="alert alert-error"><?= htmlspecialchars($err) ?></div><?php endif; ?>
-
-  <section class="menu-category">
-    <h2>اطلاعات کلاینت</h2>
-    <form method="post" class="form-grid" enctype="multipart/form-data">
-      <label>نام
-        <input type="text" name="name" value="<?= htmlspecialchars($client['name']) ?>" required>
-      </label>
-
-      <label>اسلاگ
-        <input type="text" value="<?= htmlspecialchars($client['slug']) ?>" disabled>
-      </label>
-
-      <label>نام کاربری ادمین
-        <input type="text" name="admin_username" value="<?= htmlspecialchars($adminUsername) ?>" required>
-      </label>
-
-      <label>پلن
-        <select name="plan_id" required>
-          <?php foreach ($plans as $p): ?>
-            <option value="<?= (int)$p['id'] ?>" <?= $p['id'] == $client['plan_id'] ? 'selected' : '' ?>>
-              <?= htmlspecialchars($p['name']) ?> — <?= number_format((int)$p['price_monthly']) ?> تومان
-            </option>
-          <?php endforeach; ?>
-        </select>
-      </label>
-
-      <label>مدت پلن
-        <select name="plan_duration_days">
-          <option value="30" <?= (int)($client['plan_duration_days'] ?? 30) === 30 ? 'selected' : '' ?>>۱ ماه</option>
-          <option value="180" <?= (int)($client['plan_duration_days'] ?? 30) === 180 ? 'selected' : '' ?>>۶ ماه</option>
-          <option value="365" <?= (int)($client['plan_duration_days'] ?? 30) === 365 ? 'selected' : '' ?>>۱ سال</option>
-        </select>
-      </label>
-
-      <label>تاریخ شروع (میلادی)
-        <input type="text" name="start_date" placeholder="1405/01/01" value="<?= $client['start_date'] ? jalali_date($client['start_date']) : '' ?>">
-      </label>
-
-      <label>تم
-        <input type="text" name="theme" value="<?= htmlspecialchars($client['theme'] ?? 'default') ?>">
-      </label>
-
-      <label>وضعیت
-        <select name="status">
-          <option value="active" <?= $client['status'] === 'active' ? 'selected' : '' ?>>فعال</option>
-          <option value="suspended" <?= $client['status'] === 'suspended' ? 'selected' : '' ?>>معلق</option>
-        </select>
-      </label>
-
-      <label>لوگوی کلاینت (اختیاری)
-        <input type="file" name="logo" accept="image/*">
-      </label>
-
-      <?php if (!empty($client['logo'])): ?>
-        <div class="logo-preview">
-          <img src="../<?= htmlspecialchars($client['logo']) ?>" alt="لوگوی فعلی">
-          <span>لوگوی فعلی</span>
+      <h3>تغییر رمز</h3>
+      <form method="post" class="form-grid" style="max-width:400px;">
+        <input type="hidden" name="action" value="change_password">
+        <input type="hidden" name="admin_user_id" value="<?= (int)$adminUserRow['id'] ?>">
+        <label>رمز جدید
+          <input type="password" name="new_password" minlength="6" required placeholder="حداقل ۶ کاراکتر">
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">تغییر رمز</button>
         </div>
-      <?php endif; ?>
+      </form>
 
-      <div class="form-actions">
-        <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
-        <a href="clients.php" class="btn btn-secondary">بازگشت</a>
-      </div>
-    </form>
-  </section>
-
-  <section class="menu-category">
-    <h2>کاربران این کلاینت (<?= count($users) ?>)</h2>
-    <?php if (empty($users)): ?>
-      <p class="muted">کاربری ثبت نشده.</p>
+      <h3 style="margin-top:24px;">کد بازیابی</h3>
+      <p>کد بازیابی فعلی: <code><?= htmlspecialchars($adminUserRow['recovery_code'] ?: '—') ?></code></p>
+      <form method="post" class="form-grid" style="max-width:400px;">
+        <input type="hidden" name="action" value="change_recovery">
+        <input type="hidden" name="admin_user_id" value="<?= (int)$adminUserRow['id'] ?>">
+        <label>کد بازیابی جدید (۶ رقم)
+          <input type="text" name="new_recovery_code" maxlength="6" pattern="[0-9]{6}" placeholder="خالی بگذارید = تصادفی">
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">تغییر کد بازیابی</button>
+        </div>
+      </form>
     <?php else: ?>
-      <table class="items-table">
-        <thead><tr><th>نام کاربری</th><th>نقش</th><th>وضعیت</th><th>آخرین ورود</th></tr></thead>
-        <tbody>
-          <?php foreach ($users as $u): ?>
-            <tr>
-              <td><?= htmlspecialchars($u['username']) ?></td>
-              <td><?= htmlspecialchars($u['role']) ?></td>
-              <td><?= $u['is_active'] ? 'فعال' : 'غیرفعال' ?></td>
-              <td><?= htmlspecialchars($u['last_login'] ?? '-') ?></td>
-            </tr>
-          <?php endforeach; ?>
-        </tbody>
-      </table>
+      <p class="muted">کاربر ادمین یافت نشد.</p>
     <?php endif; ?>
   </section>
 </main>
+
+<?php render_superadmin_footer(); ?>
+
+<script>
+(function () {
+  var iframe = document.getElementById('menuFrame');
+  var fTheme = document.getElementById('fTheme');
+  var fInk = document.getElementById('fInk');
+  var fAmber = document.getElementById('fAmber');
+  var fSand = document.getElementById('fSand');
+  var fCream = document.getElementById('fCream');
+  var clientId = <?= (int)$client['id'] ?>;
+
+  // ===== آپدیت iframe ابزار ویرایش منو =====
+  function updateMenuFrame() {
+    if (!iframe) return;
+    var params = new URLSearchParams({
+      preview: '1',
+      id: clientId,
+      theme: fTheme.value || 'default',
+      c_ink: fInk.value || '#1F3123',
+      c_amber: fAmber.value || '#BE6C11',
+      c_sand: fSand.value || '#CFAC7F',
+      c_cream: fCream.value || '#F0DFC1',
+      t: Date.now()
+    });
+    iframe.src = '../admin/menu.php?' + params.toString();
+  }
+
+  [fTheme, fInk, fAmber, fSand, fCream].forEach(function (el) {
+    if (el) {
+      el.addEventListener('input', updateMenuFrame);
+      el.addEventListener('change', updateMenuFrame);
+    }
+  });
+
+  updateMenuFrame();
+
+  // ===== همگام‌سازی HEX / RGB / Color Picker =====
+  function hexToRgb(hex) {
+    hex = hex.replace('#', '');
+    if (hex.length === 3) hex = hex.split('').map(function(c){return c+c;}).join('');
+    var m = /^([0-9a-fA-F]{6})$/.exec(hex);
+    if (!m) return null;
+    var n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    return '#' + [r, g, b].map(function(x){
+      var s = Math.max(0, Math.min(255, x)).toString(16);
+      return s.length === 1 ? '0' + s : s;
+    }).join('').toUpperCase();
+  }
+  function syncColorGroup(colorId, hexId, rgbId) {
+    var color = document.getElementById(colorId);
+    var hex = document.getElementById(hexId);
+    var rgb = document.getElementById(rgbId);
+    if (!color || !hex || !rgb) return;
+
+    color.addEventListener('input', function () {
+      hex.value = color.value.toUpperCase();
+      var c = hexToRgb(color.value);
+      if (c) rgb.value = c.join(', ');
+      updateMenuFrame();
+    });
+
+    hex.addEventListener('input', function () {
+      var v = hex.value.trim();
+      if (!v.startsWith('#')) v = '#' + v;
+      var c = hexToRgb(v);
+      if (c) {
+        color.value = rgbToHex(c[0], c[1], c[2]).toLowerCase();
+        rgb.value = c.join(', ');
+        updateMenuFrame();
+      }
+    });
+
+    rgb.addEventListener('input', function () {
+      var parts = rgb.value.split(',').map(function(x){ return parseInt(x.trim(), 10); });
+      if (parts.length === 3 && parts.every(function(n){ return !isNaN(n) && n >= 0 && n <= 255; })) {
+        var hexVal = rgbToHex(parts[0], parts[1], parts[2]);
+        color.value = hexVal.toLowerCase();
+        hex.value = hexVal;
+        updateMenuFrame();
+      }
+    });
+  }
+
+  syncColorGroup('fInk', 'fInkHex', 'fInkRgb');
+  syncColorGroup('fAmber', 'fAmberHex', 'fAmberRgb');
+  syncColorGroup('fSand', 'fSandHex', 'fSandRgb');
+  syncColorGroup('fCream', 'fCreamHex', 'fCreamRgb');
+})();
+</script>
 </body>
 </html>

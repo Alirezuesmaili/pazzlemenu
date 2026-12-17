@@ -1,6 +1,6 @@
 <?php
 /**
- * layout.php — هدر و فوتر مشترک پنل ادمین
+ * admin/includes/layout.php — هدر و فوتر مشترک پنل ادمین
  */
 
 if (!function_exists('render_admin_header')) {
@@ -8,7 +8,7 @@ if (!function_exists('render_admin_header')) {
     {
         $name = $user['client_name'] ?? 'دیجی پازل';
         $logo = $user['client_logo'] ?? null;
-        $logoUrl = $logo ? '../' . htmlspecialchars($logo) : null;
+        $logoUrl = $logo ? '../' . htmlspecialchars($logo) : '../assets/img/logo.webp';
 
         $plan = plan_row(getDB(), $user['plan']);
 
@@ -18,17 +18,17 @@ if (!function_exists('render_admin_header')) {
             'users'     => ['label' => 'کاربران',  'href' => 'users.php',     'show' => $user['role'] === 'admin' && can_admin($plan)],
             'orders'    => ['label' => 'سفارش‌ها', 'href' => 'orders.php',    'show' => ($user['role'] === 'cashier') || ($user['role'] === 'admin' && can_cashier($plan))],
             'tickets'   => ['label' => 'تیکت‌ها',  'href' => 'tickets.php',   'show' => $user['role'] === 'admin'],
+            'security'  => ['label' => 'امنیت',    'href' => 'security.php',  'show' => true],
         ];
         ?>
         <header class="admin-header">
           <div class="container admin-header__inner">
             <a href="dashboard.php" class="brand">
-              <?php if ($logoUrl): ?>
-                <img src="<?= $logoUrl ?>" alt="<?= htmlspecialchars($name) ?>" class="brand__logo">
-              <?php else: ?>
-                <span class="brand__logo brand__logo--empty"><?= mb_substr($name, 0, 1) ?></span>
-              <?php endif; ?>
-              <strong><?= htmlspecialchars($name) ?></strong>
+              <img src="<?= $logoUrl ?>" alt="<?= htmlspecialchars($name) ?>" class="brand__logo">
+              <span class="brand__text">
+                <strong><?= htmlspecialchars($name) ?></strong>
+                <small>پنل مدیریت</small>
+              </span>
             </a>
             <nav>
               <?php foreach ($navItems as $key => $item): ?>
@@ -37,7 +37,7 @@ if (!function_exists('render_admin_header')) {
                   <?= $item['label'] ?>
                 </a>
               <?php endforeach; ?>
-              <a href="logout.php">خروج</a>
+              <a href="logout.php" onclick="return confirm('از حساب خارج می‌شوید؟');">خروج</a>
             </nav>
           </div>
         </header>
@@ -58,11 +58,10 @@ if (!function_exists('render_admin_footer')) {
               <span>·</span>
               <a href="tickets.php">درخواست تیکت</a>
             </div>
-            <div class="admin-footer__copy">
-              © ۱۴۰۴ دیجی پازل — تمامی حقوق محفوظ است.
-            </div>
+            <div class="admin-footer__copy">© ۱۴۰۴ دیجی پازل — تمامی حقوق محفوظ است.</div>
           </div>
         </footer>
+<script src="../assets/js/auto-logout.js"></script>
         <?php
     }
 }

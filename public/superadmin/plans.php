@@ -1,14 +1,13 @@
 <?php
 require __DIR__ . '/../db.php';
 require __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/layout.php';
 
 $admin = require_platform_admin();
 $pdo = getDB();
 
-$msg = '';
-$err = '';
+$msg = ''; $err = '';
 
-// پردازش ویرایش پلن
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'update_plan') {
     $id = (int)($_POST['id'] ?? 0);
     $name = trim($_POST['name'] ?? '');
@@ -46,19 +45,7 @@ $plans = $pdo->query("SELECT * FROM plans ORDER BY price_monthly")->fetchAll();
 <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <body class="admin-body">
-<header class="admin-header">
-  <div class="container admin-header__inner">
-    <strong>دیجی پازل — مدیر پلتفرم</strong>
-    <nav>
-      <a href="dashboard.php">داشبورد</a>
-      <a href="clients.php">کلاینت‌ها</a>
-      <a href="plans.php">پلن‌ها</a>
-      <a href="themes.php">تم‌ها</a>
-      <a href="tickets.php">تیکت‌ها</a>
-      <a href="logout.php">خروج</a>
-    </nav>
-  </div>
-</header>
+<?php render_superadmin_header('plans'); ?>
 
 <main class="container admin-main">
   <h1>مدیریت پلن‌ها</h1>
@@ -67,8 +54,8 @@ $plans = $pdo->query("SELECT * FROM plans ORDER BY price_monthly")->fetchAll();
   <?php if ($err): ?><div class="alert alert-error"><?= htmlspecialchars($err) ?></div><?php endif; ?>
 
   <?php foreach ($plans as $p): ?>
-    <section class="menu-category">
-      <div class="menu-category__header">
+    <section class="sa-section">
+      <div class="sa-section__head">
         <h2><?= htmlspecialchars($p['name']) ?> <small style="color:var(--muted);font-size:.8rem">(<?= htmlspecialchars($p['code']) ?>)</small></h2>
       </div>
       <form method="post" class="form-grid">
@@ -95,15 +82,20 @@ $plans = $pdo->query("SELECT * FROM plans ORDER BY price_monthly")->fetchAll();
           <input type="number" name="max_users" value="<?= $p['max_users'] === null ? '' : (int)$p['max_users'] ?>">
         </label>
 
-        <label class="checkbox">
-          <input type="checkbox" name="allow_images" <?= $p['allow_images'] ? 'checked' : '' ?>> اجازه‌ی تصویر
-        </label>
-        <label class="checkbox">
-          <input type="checkbox" name="allow_admin" <?= $p['allow_admin'] ? 'checked' : '' ?>> پنل ادمین
-        </label>
-        <label class="checkbox">
-          <input type="checkbox" name="allow_cashier" <?= $p['allow_cashier'] ? 'checked' : '' ?>> صندوقدار
-        </label>
+        <div class="form-actions" style="flex-direction:row; gap:16px;">
+          <label style="display:flex; align-items:center; gap:6px; font-size:.82rem;">
+            <input type="checkbox" name="allow_images" <?= $p['allow_images'] ? 'checked' : '' ?>>
+            اجازه‌ی تصویر
+          </label>
+          <label style="display:flex; align-items:center; gap:6px; font-size:.82rem;">
+            <input type="checkbox" name="allow_admin" <?= $p['allow_admin'] ? 'checked' : '' ?>>
+            پنل ادمین
+          </label>
+          <label style="display:flex; align-items:center; gap:6px; font-size:.82rem;">
+            <input type="checkbox" name="allow_cashier" <?= $p['allow_cashier'] ? 'checked' : '' ?>>
+            صندوقدار
+          </label>
+        </div>
 
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">ذخیره</button>
@@ -112,5 +104,7 @@ $plans = $pdo->query("SELECT * FROM plans ORDER BY price_monthly")->fetchAll();
     </section>
   <?php endforeach; ?>
 </main>
+
+<?php render_superadmin_footer(); ?>
 </body>
 </html>

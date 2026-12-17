@@ -1,0 +1,17 @@
+{
+    "code": "cafe3",
+    "name": "کافه لوچه",
+    "category": "cafe",
+    "capabilities": {
+        "logo": true,
+        "category_images": false,
+        "item_images": false,
+        "dark_mode": false
+    },
+    "colors": {
+        "ink": "#2D1B14",
+        "amber": "#8B3A3A",
+        "sand": "#C4A882",
+        "cream": "#F9F5F0"
+    }
+}

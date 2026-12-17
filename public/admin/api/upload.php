@@ -1,7 +1,15 @@
 <?php
 /**
- * admin/api/upload.php — آپلود و فشرده‌سازی تصویر دسته‌بندی
- * فقط برای پلن‌هایی که allow_images=1 دارند.
+ * admin/api/upload.php — آپلود و فشرده‌سازی تصویر
+ *
+ * ورودی:
+ *   - image: فایل تصویر
+ *   - type: product | category | logo
+ *
+ * کنترل دسترسی:
+ *   - product  → پلن (can_images) + قالب (supports_item_images)
+ *   - category → فقط قالب (supports_category_images)
+ *   - logo     → فقط قالب (supports_logo)
  */
 
 header('Content-Type: application/json; charset=utf-8');
@@ -10,25 +18,64 @@ require __DIR__ . '/../../db.php';
 require __DIR__ . '/../includes/auth.php';
 require __DIR__ . '/../includes/plan.php';
 require __DIR__ . '/../includes/plan_guard.php';
+require __DIR__ . '/../includes/theme.php';
 
-$user = current_user();
-if (!$user) {
-    http_response_code(401);
-    echo json_encode(['success' => false, 'message' => 'ابتدا وارد شوید.'], JSON_UNESCAPED_UNICODE);
+$isPreview = (($_GET['preview'] ?? '') === '1');
+$previewClientId = (int)($_GET['id'] ?? 0);
+
+if ($isPreview && $previewClientId > 0) {
+    require_once __DIR__ . '/../../superadmin/includes/auth.php';
+    require_platform_admin();
+    $pdo = getDB();
+    $plan = plan_row($pdo, 'vip');
+    $theme = $_GET['theme'] ?? 'default';
+    $user = ['client_id' => $previewClientId, 'plan' => 'vip', 'theme' => $theme];
+} else {
+    $user = current_user();
+    if (!$user) {
+        http_response_code(401);
+        echo json_encode(['success' => false, 'message' => 'ابتدا وارد شوید.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $pdo = getDB();
+    $plan = plan_row($pdo, $user['plan']);
+    $theme = $user['theme'] ?? 'default';
+}
+
+// ---------- نوع آپلود ----------
+$type = strtolower(trim((string)($_POST['type'] ?? 'category')));
+$allowedTypes = ['product', 'category', 'logo'];
+
+if (!in_array($type, $allowedTypes, true)) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'نوع آپلود نامعتبر است.'], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-$pdo = getDB();
-$plan = plan_row($pdo, $user['plan']);
+// ---------- کنترل دسترسی بر اساس نوع ----------
+switch ($type) {
+    case 'product':
+        guard_can_upload_product_image($plan, $theme);
+        $prefix = 'item-';
+        break;
+    case 'category':
+        guard_can_upload_category_image($theme);
+        $prefix = 'cat-';
+        break;
+    case 'logo':
+        guard_can_upload_logo($theme);
+        $prefix = 'logo-';
+        break;
+}
 
-guard_can_upload_image($plan, $user['theme'] ?? 'default');
-
+// ---------- متد ----------
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(['success' => false, 'message' => 'متد نامعتبر.'], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
+// ---------- فایل ----------
 if (empty($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
     http_response_code(400);
     echo json_encode(['success' => false, 'message' => 'فایلی ارسال نشده یا خطا در آپلود.'], JSON_UNESCAPED_UNICODE);
@@ -38,7 +85,7 @@ if (empty($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
 $tmp = $_FILES['image']['tmp_name'];
 $size = (int)$_FILES['image']['size'];
 
-if ($size > 8 * 1024 * 1024) { // 8MB
+if ($size > 8 * 1024 * 1024) {
     http_response_code(400);
     echo json_encode(['success' => false, 'message' => 'حجم فایل بیش از حد مجاز است (حداکثر ۸ مگابایت).'], JSON_UNESCAPED_UNICODE);
     exit;
@@ -73,10 +120,12 @@ if (!$src) {
     exit;
 }
 
-// فشرده‌سازی: حداکثر عرض 800px
+// فشرده‌سازی
 $w = imagesx($src);
 $h = imagesy($src);
-$maxW = 800;
+
+// لوگو حداکثر 400px، بقیه 800px
+$maxW = ($type === 'logo') ? 400 : 800;
 
 if ($w > $maxW) {
     $newW = $maxW;
@@ -87,22 +136,19 @@ if ($w > $maxW) {
 }
 
 $dst = imagecreatetruecolor($newW, $newH);
-
-// حفظ شفافیت PNG/GIF/WebP
 imagealphablending($dst, false);
 imagesavealpha($dst, true);
 $transparent = imagecolorallocatealpha($dst, 0, 0, 0, 127);
 imagefill($dst, 0, 0, $transparent);
-
 imagecopyresampled($dst, $src, 0, 0, 0, 0, $newW, $newH, $w, $h);
 
-// ذخیره در uploads/clients/<client_id>/
+// ذخیره
 $dir = __DIR__ . '/../../uploads/clients/' . (int)$user['client_id'];
 if (!is_dir($dir)) {
     @mkdir($dir, 0755, true);
 }
 
-$filename = 'cat-' . date('Ymd-His') . '-' . bin2hex(random_bytes(4)) . '.webp';
+$filename = $prefix . date('Ymd-His') . '-' . bin2hex(random_bytes(4)) . '.webp';
 $outPath = $dir . '/' . $filename;
 
 $saved = @imagewebp($dst, $outPath, 80);
@@ -118,7 +164,8 @@ if (!$saved) {
 
 echo json_encode([
     'success' => true,
-    'path' => 'uploads/clients/' . (int)$user['client_id'] . '/' . $filename,
-    'width' => $newW,
-    'height' => $newH
+    'type'    => $type,
+    'path'    => 'uploads/clients/' . (int)$user['client_id'] . '/' . $filename,
+    'width'   => $newW,
+    'height'  => $newH
 ], JSON_UNESCAPED_UNICODE);

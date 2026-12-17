@@ -1,5 +1,13 @@
-RewriteEngine On
+﻿RewriteEngine On
+
+# ===== Route برای menu.html (از template + CAPS) =====
+# هر درخواست /clients/<slug>/menu.html → index.php
+RewriteRule ^clients/[^/]+/menu\.html$ index.php [L]
+
+# ===== فایل‌ها و پوشه‌های واقعی → مستقیم =====
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
+
+# ===== بقیه → index.php =====
 RewriteRule ^ index.php [L]

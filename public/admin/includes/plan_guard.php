@@ -43,21 +43,52 @@ function guard_can_add_item(PDO $pdo, array $user, array $plan): void {
     }
 }
 
-function guard_can_upload_image(array $plan, string $theme = 'default'): void {
+/**
+ * تصویر محصول — هم پلن باید اجازه بده هم قالب پشتیبانی کنه
+ */
+function guard_can_upload_product_image(array $plan, string $theme): void {
     if (!can_images($plan)) {
         http_response_code(403);
         echo json_encode([
             'success' => false,
-            'message' => 'پلن فعلی شما اجازه‌ی آپلود تصویر ندارد.'
+            'message' => 'پلن فعلی شما اجازه‌ی آپلود تصویر محصول را ندارد.'
         ], JSON_UNESCAPED_UNICODE);
         exit;
     }
 
+    if (!theme_supports_item_images($theme)) {
+        http_response_code(403);
+        echo json_encode([
+            'success' => false,
+            'message' => 'تم فعلی شما از تصویر محصول پشتیبانی نمی‌کند.'
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
+
+/**
+ * تصویر دسته‌بندی — فقط قالب (ربطی به پلن ندارد)
+ */
+function guard_can_upload_category_image(string $theme): void {
     if (!theme_supports_category_images($theme)) {
         http_response_code(403);
         echo json_encode([
             'success' => false,
-            'message' => 'تم فعلی شما از عکس دسته‌بندی پشتیبانی نمی‌کند.'
+            'message' => 'تم فعلی شما از تصویر دسته‌بندی پشتیبانی نمی‌کند.'
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
+
+/**
+ * لوگو — فقط قالب (ربطی به پلن ندارد)
+ */
+function guard_can_upload_logo(string $theme): void {
+    if (!theme_supports_logo($theme)) {
+        http_response_code(403);
+        echo json_encode([
+            'success' => false,
+            'message' => 'تم فعلی شما از لوگو پشتیبانی نمی‌کند.'
         ], JSON_UNESCAPED_UNICODE);
         exit;
     }

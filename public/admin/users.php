@@ -22,30 +22,19 @@ if (!can_admin($plan)) {
 <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <body class="admin-body">
-<header class="admin-header">
-  <div class="container admin-header__inner">
-    <strong>دیجی پازل — پنل مدیریت</strong>
-    <nav>
-      <a href="dashboard.php">داشبورد</a>
-      <a href="menu.php">منو</a>
-      <a href="users.php">کاربران</a>
-      <?php if (can_cashier($plan) || $user['role'] === 'cashier'): ?><a href="orders.php">سفارش‌ها</a><?php endif; ?>
-      <a href="logout.php">خروج</a>
-    </nav>
-  </div>
-</header>
+<?php render_admin_header($user, 'users'); ?>
 
 <main class="container admin-main">
   <div class="menu-header">
     <h1>مدیریت کاربران</h1>
     <button id="btnAddUser" class="btn btn-primary btn-small">+ کاربر جدید</button>
   </div>
-
   <div id="usersContainer">
     <p class="muted">در حال بارگذاری...</p>
   </div>
-</main><?php render_admin_footer(); ?><?php render_admin_footer(); ?>
+</main>
 
+<?php render_admin_footer(); ?>
 <script src="../assets/js/admin-users.js"></script>
 </body>
 </html>

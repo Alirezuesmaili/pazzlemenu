@@ -24,7 +24,6 @@ $plan = plan_row($pdo, $user['plan']);
     <h1>تیکت‌های پشتیبانی</h1>
     <button id="btnNewTicket" class="btn btn-primary btn-small">+ تیکت جدید</button>
   </div>
-
   <div id="ticketsContainer">
     <p class="muted">در حال بارگذاری...</p>
   </div>

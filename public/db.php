@@ -1,41 +1,31 @@
 <?php
-/**
- * db.php — اتصال مرکزی به دیتابیس MySQL هوش گراف
- * از متغیرهای محیطی (DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD) می‌خواند.
- */
-
-function getDB(): PDO
-{
+function getDB(): PDO {
     static $pdo = null;
+    if ($pdo !== null) return $pdo;
 
-    if ($pdo !== null) {
-        return $pdo;
+    if (getenv('DB_HOST')) {
+        $host = getenv('DB_HOST');
+        $port = getenv('DB_PORT') ?: '3306';
+        $name = getenv('DB_DATABASE') ?: 'app';
+        $user = getenv('DB_USERNAME') ?: 'app';
+        $pass = getenv('DB_PASSWORD') ?: '';
+    } else {
+        $host = 'localhost';
+        $port = '3306';
+        $name = 'pazzlemenu';
+        $user = 'root';
+        $pass = '';
     }
-
-    $host = getenv('DB_HOST') ?: 'mysql';
-    $port = getenv('DB_PORT') ?: '3306';
-    $name = getenv('DB_DATABASE') ?: 'app';
-    $user = getenv('DB_USERNAME') ?: 'app';
-    $pass = getenv('DB_PASSWORD') ?: '';
 
     $dsn = "mysql:host=$host;port=$port;dbname=$name;charset=utf8mb4";
-
-    try {
-        $pdo = new PDO($dsn, $user, $pass, [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
-        ]);
-        return $pdo;
-    } catch (PDOException $e) {
-        // در محیط production خطا را نمایش نده
-        error_log('DB connection failed: ' . $e->getMessage());
-        throw new RuntimeException('اتصال به دیتابیس برقرار نشد.');
-    }
+    $pdo = new PDO($dsn, $user, $pass, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+    ]);
+    return $pdo;
 }
-/**
- * بررسی یکتایی نام کاربری در کل سیستم (users + platform_admins)
- */
+
 function username_exists(PDO $pdo, string $username): bool {
     $st1 = $pdo->prepare("SELECT id FROM users WHERE username = ? LIMIT 1");
     $st1->execute([$username]);
@@ -48,9 +38,6 @@ function username_exists(PDO $pdo, string $username): bool {
     return false;
 }
 
-/**
- * تبدیل تاریخ میلادی به شمسی (بدون نیاز به افزونه intl)
- */
 function gregorian_to_jalali(int $gy, int $gm, int $gd): array {
     $g_d_m = [0,31,59,90,120,151,181,212,243,273,304,334];
     if ($gm > 2) $gy -= 1;
@@ -82,9 +69,6 @@ function jalali_date(?string $isoDate): string {
     return sprintf('%04d/%02d/%02d', $jy, $jm, $jd);
 }
 
-/**
- * تبدیل تاریخ شمسی به میلادی
- */
 function jalali_to_gregorian(int $jy, int $jm, int $jd): string {
     $jy += 1595;
     $days = -355668 + (365 * $jy) + ((int)($jy / 33) * 8) + ((int)((($jy % 33) + 3) / 4)) + $jd + (($jm < 7) ? ($jm - 1) * 31 : (($jm - 7) * 30) + 186);

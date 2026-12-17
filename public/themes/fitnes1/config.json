@@ -1,0 +1,17 @@
+{
+    "code": "fitnes1",
+    "name": "باشگاه ۱",
+    "category": "fitnes",
+    "capabilities": {
+        "logo": true,
+        "category_images": true,
+        "item_images": false,
+        "dark_mode": false
+    },
+    "colors": {
+        "ink": "#4a3a2e",
+        "amber": "#b8925a",
+        "sand": "#e5bf89",
+        "cream": "#faf6ec"
+    }
+}

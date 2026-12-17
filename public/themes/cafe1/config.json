@@ -1,0 +1,17 @@
+{
+    "code": "cafe1",
+    "name": "کافه گرم ۱",
+    "category": "cafe",
+    "capabilities": {
+        "logo": true,
+        "category_images": true,
+        "item_images": false,
+        "dark_mode": false
+    },
+    "colors": {
+        "ink": "#1F3123",
+        "amber": "#BE6C11",
+        "sand": "#CFAC7F",
+        "cream": "#F0DFC1"
+    }
+}

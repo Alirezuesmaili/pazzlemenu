@@ -8,7 +8,16 @@ function current_user(): ?array {
         'client_id' => $_SESSION['client_id'] ?? null,
         'username' => $_SESSION['username'] ?? '',
         'role' => $_SESSION['role'] ?? 'admin',
-        'plan' => $_SESSION['plan'] ?? 'economy',
+        'slug' => $_SESSION['slug'] ?? '',
+        'plan' => (function() {
+            if (empty($_SESSION['client_id'])) return 'economy';
+            try {
+                $pdo = getDB();
+                $st = $pdo->prepare("SELECT p.code FROM clients c JOIN plans p ON p.id = c.plan_id WHERE c.id = ?");
+                $st->execute([$_SESSION['client_id']]);
+                return $st->fetchColumn() ?: 'economy';
+            } catch (Exception $e) { return 'economy'; }
+        })(),
     ];
 }
 

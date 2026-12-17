@@ -1,0 +1,17 @@
+{
+    "code": "pizza1",
+    "name": "پیتزا ۱",
+    "category": "pizza",
+    "capabilities": {
+        "logo": true,
+        "category_images": true,
+        "item_images": false,
+        "dark_mode": false
+    },
+    "colors": {
+        "ink": "#22394a",
+        "amber": "#7AAACE",
+        "sand": "#9CD5FF",
+        "cream": "#F7F8F0"
+    }
+}
