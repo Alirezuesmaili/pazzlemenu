@@ -61,8 +61,14 @@ if ($IS_PREVIEW && $previewClientId > 0) {
 $adminBase  = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/');
 $publicBase = dirname($adminBase);
 
-// ===== menuUrl با تشخیص خودکار http/https =====
-$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+// ===== تشخیص خودکار http/https (شامل X-Forwarded-Proto برای آروان) =====
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+    || (($_SERVER['REQUEST_SCHEME'] ?? '') === 'https')
+    || (($_SERVER['SERVER_PORT'] ?? '') == '443');
+$scheme = $isHttps ? 'https' : 'http';
+
+// ===== تشخیص خودکار http/https =====
 $menuUrl = $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $publicBase . '/clients/' . rawurlencode($slug) . '/menu.html';
 
 // ===== قابلیت‌ها =====
