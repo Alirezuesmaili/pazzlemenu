@@ -1,9 +1,260 @@
+/* ============================================================
+   CAFE3 — Minimal Cards (Cafe Luce)
+   Palette: cream #F7F1E8 · brown #9A7B5F · wine #7A3B3F · dark #2B2422
+   ============================================================ */
+
 :root {
-  --c-ink: #3D2B1F;
-  --c-ink-elev: #4A3628;
-  --c-ink-deep: #2A1D14;
-  --c-amber: #8B3A3A;
-  --c-amber-hi: #A84A4A;
-  --c-sand: #C4A882;
-  --c-cream: #FAF6F0;
+  --c-cream: #F7F1E8;
+  --c-brown: #9A7B5F;
+  --c-wine:  #7A3B3F;
+  --c-dark:  #2B2422;
+}
+
+/* ---------- Base ---------- */
+html, body {
+  background: var(--c-cream) !important;
+  color: var(--c-dark) !important;
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+}
+
+body { background-image: none !important; }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(43, 36, 34, 0.08) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.brand__name {
+  color: var(--c-dark) !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Section header ---------- */
+.section__header {
+  text-align: center;
+  margin-bottom: 2.5rem !important;
+}
+
+.section__title {
+  color: var(--c-dark) !important;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 4vw, 2rem) !important;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.35rem !important;
+}
+
+.section__subtitle {
+  color: var(--c-brown) !important;
+  font-size: 0.85rem !important;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Category card (white, rounded) ---------- */
+.category-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(43, 36, 34, 0.06) !important;
+  border-radius: 20px !important;
+  padding: 1.5rem 1.75rem 1rem 1.75rem !important;
+  margin-bottom: 1.5rem !important;
+  box-shadow: 0 2px 12px rgba(43, 36, 34, 0.04) !important;
+  position: relative !important;
+  transition: box-shadow .25s ease !important;
+}
+
+.category-card:hover {
+  box-shadow: 0 4px 18px rgba(43, 36, 34, 0.08) !important;
+}
+
+.category-card::after {
+  display: none !important;
+}
+
+.category-card__title {
+  font-size: 1.05rem !important;
+  font-weight: 700;
+  color: var(--c-wine) !important;
+  margin: 0 0 0.75rem 0 !important;
+  text-align: right;
+  letter-spacing: -0.005em;
+  padding: 0 0 0.75rem 0 !important;
+  border-bottom: 1px solid rgba(43, 36, 34, 0.08);
+}
+
+.category-card__subtitle {
+  font-size: 0.78rem !important;
+  color: var(--c-brown) !important;
+  margin: 0 0 1rem 0 !important;
+  text-align: right;
+  opacity: 0.85;
+}
+
+.category-card__items {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-top: none !important;
+}
+
+/* ---------- Item row ---------- */
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0 !important;
+  border-bottom: 1px dashed rgba(43, 36, 34, 0.10) !important;
+}
+
+.item-row:last-child {
+  border-bottom: none !important;
+}
+
+.item-row__info {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+}
+
+.item-row__name {
+  font-weight: 600 !important;
+  color: var(--c-dark) !important;
+  font-size: 0.92rem !important;
+  margin-bottom: 0.15rem;
+}
+
+.item-row__desc {
+  font-size: 0.75rem !important;
+  color: var(--c-brown) !important;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+.item-row__price {
+  font-weight: 700 !important;
+  color: var(--c-wine) !important;
+  font-size: 0.85rem !important;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: transparent !important;
+  color: var(--c-brown) !important;
+  border-top: 1px solid rgba(43, 36, 34, 0.08) !important;
+  padding: 2.5rem 0 2rem 0 !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.08em;
+  text-align: center;
+  opacity: 0.75;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .category-card {
+    padding: 1.25rem 1.1rem 0.75rem 1.1rem !important;
+    border-radius: 16px !important;
+  }
+  .section__header { margin-bottom: 1.75rem !important; }
+}
+
+/* اگه لوگو خیلی کوچیک یا بزرگه، سایز رو ثابت کن */
+.brand img,
+#brandLogo {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+}
+/* ============================================================
+   Logo — full display, no cropping, no background
+   ============================================================ */
+#brandLogo,
+.brand img {
+  width: auto !important;
+  height: 42px !important;
+  max-width: 120px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  object-fit: contain !important;
+  box-shadow: none !important;
+  border: none !important;
+  display: block !important;
+}
+
+/* ---------- Header — fixed background, stable ---------- */
+.site-header {
+  background: #F7F1E8 !important;
+  border-bottom: 1px solid rgba(43, 36, 34, 0.08) !important;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem;
+}
+
+.brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.6rem !important;
+  text-decoration: none !important;
+}
+
+.brand__name {
+  color: #2B2422 !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+/* ============================================================
+   Item Badge
+   ============================================================ */
+.item-row__badge {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 2px 8px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: #7A3B3F;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  line-height: 1.6;
+}
+/* ============================================================
+   Item Badge — near product name with spacing
+   ============================================================ */
+.item-row__name {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.item-row__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #7A3B3F;
+  background: rgba(122, 59, 63, 0.10);
+  border: 1px solid rgba(122, 59, 63, 0.25);
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  white-space: nowrap;
 }
