@@ -1,15 +1,17 @@
+# ============================================
+#  .htaccess — PazzleMenu Production
+# ============================================
+
 RewriteEngine On
 
-# ===== Route برای menu.html (از template + CAPS) =====
-# هر درخواست /clients/<slug>/menu.html → index.php
-RewriteRule ^clients/[^/]+/menu\.html$ index.php [L]
+# ===== ۱. /clients/cafe-luce/menu.html → themes/cafe3/menu.html =====
+# (serve مستقیم تم cafe3 برای cafe-luce)
+RewriteRule ^clients/cafe-luce/menu\.html$ themes/cafe3/menu.html [L]
 
-# ===== فایل‌ها و پوشه‌های واقعی → مستقیم =====
+# ===== ۲. فایل‌ها و پوشه‌های واقعی → مستقیم =====
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# ===== بقیه → index.php =====
+# ===== ۳. بقیه → index.php =====
 RewriteRule ^ index.php [L]
-# ===== Route برای menu-cafe-luce.php =====
-RewriteRule ^clients/cafe-luce/menu\.html$ menu-cafe-luce.php [L]
