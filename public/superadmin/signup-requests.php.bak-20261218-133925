@@ -1,0 +1,425 @@
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/../db.php';
+require __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/layout.php';
+
+$admin = require_platform_admin();
+$pdo = getDB();
+
+// ===== فیلتر status =====
+$filter = $_GET['status'] ?? 'all';
+$allowedFilters = ['all', 'pending', 'approved', 'rejected'];
+if (!in_array($filter, $allowedFilters, true)) {
+    $filter = 'all';
+}
+
+// ===== آمار =====
+$stats = $pdo->query("
+    SELECT
+        COUNT(*) AS total,
+        SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) AS pending,
+        SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END) AS approved,
+        SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END) AS rejected
+    FROM signup_requests
+")->fetch();
+
+// ===== لیست درخواست‌ها =====
+$sql = "SELECT * FROM signup_requests";
+$params = [];
+if ($filter !== 'all') {
+    $sql .= " WHERE status = ?";
+    $params[] = $filter;
+}
+$sql .= " ORDER BY created_at DESC";
+
+$st = $pdo->prepare($sql);
+$st->execute($params);
+$requests = $st->fetchAll();
+?>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درخواست‌های مشاوره | مدیر پلتفرم</title>
+<link rel="stylesheet" href="../assets/css/admin.css">
+<style>
+  /* ============================================================
+     صفحه درخواست‌های مشاوره — تم هماهنگ با لندینگ
+     ============================================================ */
+
+  /* کارت‌های آمار */
+  .sr-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .sr-stat {
+    position: relative;
+    background: #fff;
+    border: 1px solid #e5e5ea;
+    border-radius: 18px;
+    padding: 22px 18px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    transition: all .3s cubic-bezier(.4,0,.2,1);
+    overflow: hidden;
+  }
+
+  .sr-stat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 4px;
+    background: #e5e5ea;
+    transition: var(--transition);
+  }
+
+  .sr-stat:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.10);
+    border-color: #0071e3;
+  }
+
+  .sr-stat__num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1d1d1f;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .sr-stat__label {
+    font-size: .78rem;
+    color: #6e6e73;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  /* رنگ‌های هر کارت */
+  .sr-stat--pending::before  { background: #f59e0b; }
+  .sr-stat--pending .sr-stat__num  { color: #b45309; }
+
+  .sr-stat--approved::before { background: #22c55e; }
+  .sr-stat--approved .sr-stat__num { color: #166534; }
+
+  .sr-stat--rejected::before { background: #ef4444; }
+  .sr-stat--rejected .sr-stat__num { color: #b91c1c; }
+
+  /* فیلترها */
+  .sr-filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .sr-filter {
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #6e6e73;
+    background: #f5f5f7;
+    border: 1.5px solid transparent;
+    transition: all .25s cubic-bezier(.4,0,.2,1);
+  }
+
+  .sr-filter:hover {
+    color: #1d1d1f;
+    background: #e5e5ea;
+  }
+
+  .sr-filter.is-active {
+    color: #fff;
+    background: #0071e3;
+    border-color: #0071e3;
+    box-shadow: 0 4px 14px rgba(0,113,227,.28);
+  }
+
+  /* جدول */
+  .items-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,.06);
+    border: 1px solid #e5e5ea;
+  }
+
+  .items-table thead th {
+    background: #f5f5f7;
+    color: #6e6e73;
+    font-size: .78rem;
+    font-weight: 700;
+    text-align: right;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5e5ea;
+    white-space: nowrap;
+  }
+
+  .items-table tbody td {
+    padding: 14px 16px;
+    font-size: .85rem;
+    color: #1d1d1f;
+    border-bottom: 1px solid #f0f0f3;
+    vertical-align: middle;
+  }
+
+  .items-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .items-table tbody tr {
+    transition: background .2s;
+  }
+
+  .items-table tbody tr:hover {
+    background: #fafbfc;
+  }
+
+  /* شماره تماس */
+  .sr-phone {
+    direction: ltr;
+    display: inline-block;
+    font-family: 'SF Mono', Menlo, monospace;
+    font-size: .85rem;
+    color: #0071e3;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #e8f0fe;
+    transition: all .2s;
+  }
+
+  .sr-phone:hover {
+    background: #0071e3;
+    color: #fff;
+  }
+
+  /* Badge وضعیت */
+  .sr-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: .74rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .sr-status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .sr-status--pending  {
+    background: #fef3c7;
+    color: #b45309;
+  }
+  .sr-status--approved {
+    background: #dcfce7;
+    color: #166534;
+  }
+  .sr-status--rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  /* تاریخ + ساعت */
+  .sr-date {
+    font-size: .78rem;
+    color: #1d1d1f;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  /* توضیحات */
+  .sr-notes {
+    font-size: .78rem;
+    color: #6e6e73;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+  }
+
+  /* عنوان صفحه */
+  .admin-main h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    color: #1d1d1f;
+  }
+
+  /* ریسپانسیو */
+  @media (max-width: 900px) {
+    .sr-stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .sr-stat { padding: 18px 14px; }
+    .sr-stat__num { font-size: 1.6rem; }
+  }
+
+  @media (max-width: 640px) {
+    .sr-stats { grid-template-columns: 1fr 1fr; }
+    .sr-filters { gap: 6px; }
+    .sr-filter { padding: 7px 14px; font-size: .76rem; }
+
+    /* جدول → کارت در موبایل */
+    .items-table,
+    .items-table thead,
+    .items-table tbody,
+    .items-table th,
+    .items-table td,
+    .items-table tr {
+      display: block;
+    }
+
+    .items-table thead {
+      display: none;
+    }
+
+    .items-table tbody tr {
+      margin-bottom: 14px;
+      border: 1px solid #e5e5ea;
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+
+    .items-table tbody td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 4px;
+      border-bottom: 1px solid #f0f0f3;
+      text-align: left;
+      font-size: .82rem;
+    }
+
+    .items-table tbody td:last-child {
+      border-bottom: none;
+    }
+
+    .items-table tbody td::before {
+      content: attr(data-label);
+      font-weight: 700;
+      color: #6e6e73;
+      font-size: .74rem;
+      flex-shrink: 0;
+    }
+
+    .sr-notes {
+      max-width: 180px;
+    }
+  }
+</style>
+</head>
+<body class="admin-body">
+<?php render_superadmin_header('signup-requests'); ?>
+
+<main class="container admin-main">
+  <h1>درخواست‌های مشاوره</h1>
+
+  <!-- آمار -->
+  <div class="sr-stats">
+    <div class="sr-stat">
+      <div class="sr-stat__num"><?= (int)$stats['total'] ?></div>
+      <div class="sr-stat__label">کل</div>
+    </div>
+    <div class="sr-stat sr-stat--pending">
+      <div class="sr-stat__num"><?= (int)$stats['pending'] ?></div>
+      <div class="sr-stat__label">در انتظار</div>
+    </div>
+    <div class="sr-stat sr-stat--approved">
+      <div class="sr-stat__num"><?= (int)$stats['approved'] ?></div>
+      <div class="sr-stat__label">تأیید شده</div>
+    </div>
+    <div class="sr-stat sr-stat--rejected">
+      <div class="sr-stat__num"><?= (int)$stats['rejected'] ?></div>
+      <div class="sr-stat__label">رد شده</div>
+    </div>
+  </div>
+
+  <!-- فیلترها -->
+  <div class="sr-filters">
+    <a href="?status=all" class="sr-filter <?= $filter === 'all' ? 'is-active' : '' ?>">همه</a>
+    <a href="?status=pending" class="sr-filter <?= $filter === 'pending' ? 'is-active' : '' ?>">در انتظار</a>
+    <a href="?status=approved" class="sr-filter <?= $filter === 'approved' ? 'is-active' : '' ?>">تأیید شده</a>
+    <a href="?status=rejected" class="sr-filter <?= $filter === 'rejected' ? 'is-active' : '' ?>">رد شده</a>
+  </div>
+
+  <!-- لیست -->
+  <?php if (empty($requests)): ?>
+    <p class="muted">درخواستی با این فیلتر یافت نشد.</p>
+  <?php else: ?>
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>کسب‌وکار</th>
+          <th>مسئول</th>
+          <th>دسته</th>
+          <th>تماس</th>
+          <th>توضیحات</th>
+          <th>وضعیت</th>
+          <th>تاریخ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($requests as $r): ?>
+          <tr>
+            <td data-label="#"><?= (int)$r['id'] ?></td>
+            <td data-label="کسب‌وکار"><?= htmlspecialchars($r['business_name']) ?></td>
+            <td data-label="مسئول"><?= htmlspecialchars($r['contact_name']) ?></td>
+            <td data-label="دسته"><?= htmlspecialchars($r['category']) ?></td>
+            <td data-label="تماس">
+              <a href="tel:<?= htmlspecialchars($r['phone']) ?>" class="sr-phone"><?= htmlspecialchars($r['phone']) ?></a>
+            </td>
+            <td data-label="توضیحات">
+              <?php if (!empty($r['notes'])): ?>
+                <span class="sr-notes" title="<?= htmlspecialchars($r['notes']) ?>"><?= htmlspecialchars($r['notes']) ?></span>
+              <?php else: ?>
+                <span class="muted">—</span>
+              <?php endif; ?>
+            </td>
+            <td data-label="وضعیت">
+              <?php
+                $statusMap = [
+                  'pending'  => ['label' => 'در انتظار',  'class' => 'sr-status--pending'],
+                  'approved' => ['label' => 'تأیید شده', 'class' => 'sr-status--approved'],
+                  'rejected' => ['label' => 'رد شده',    'class' => 'sr-status--rejected'],
+                ];
+                $s = $statusMap[$r['status']] ?? ['label' => $r['status'], 'class' => ''];
+              ?>
+              <span class="sr-status <?= $s['class'] ?>"><?= htmlspecialchars($s['label']) ?></span>
+            </td>
+            <td data-label="تاریخ">
+              <span class="sr-date"><?= htmlspecialchars(jalali_date($r['created_at'])) ?> <span style="color:#86868b;font-size:.72rem;"><?= date('H:i', strtotime($r['created_at'])) ?></span></span>
+            </td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  <?php endif; ?>
+</main>
+
+<?php render_superadmin_footer(); ?>
+</body>
+</html>
