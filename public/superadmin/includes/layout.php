@@ -5,6 +5,7 @@ if (!function_exists('render_superadmin_header')) {
         $navItems = [
             'dashboard' => ['label' => 'داشبورد',   'href' => 'dashboard.php'],
             'clients'   => ['label' => 'کلاینت‌ها', 'href' => 'clients.php'],
+            'signup-requests' => ['label' => 'درخواست‌ها', 'href' => 'signup-requests.php'],
             'plans'     => ['label' => 'پلن‌ها',    'href' => 'plans.php'],
             'themes'    => ['label' => 'تم‌ها',     'href' => 'themes.php'],
             'tickets'   => ['label' => 'تیکت‌ها',   'href' => 'tickets.php'],

@@ -1583,3 +1583,608 @@ img { height:auto; }
     opacity: 1;
   }
 }
+
+/* ============================================================
+   HEADER ACTIONS — دکمه‌های ورود و مشاوره در هدر
+   ============================================================ */
+.site-header__inner {
+  grid-template-columns: auto 1fr auto auto !important;
+  gap: 12px !important;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+}
+
+.btn--sm {
+  padding: 8px 16px;
+  font-size: .78rem;
+}
+
+.nav__item--mobile-only {
+  display: none;
+}
+
+/* تبلت و موبایل: دکمه ورود می‌ره داخل منو، مشاوره کنار تاگل می‌مونه */
+@media (max-width: 900px) {
+  .site-header__inner {
+    grid-template-columns: auto 1fr auto auto !important;
+  }
+
+  .header-actions__login {
+    display: none;
+  }
+
+  .header-actions__consult {
+    order: 2;
+  }
+
+  .nav__toggle {
+    order: 3;
+  }
+
+  .nav__item--mobile-only {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-actions .btn--sm {
+    padding: 7px 12px;
+    font-size: .72rem;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+}
+
+
+/* ============================================================
+   HEADER ACTIONS — دکمه‌های ورود و مشاوره در هدر
+   ============================================================ */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+}
+
+.btn--sm {
+  padding: 8px 16px;
+  font-size: .78rem;
+}
+
+.nav__item--mobile-only {
+  display: none;
+}
+
+/* دسکتاپ: ۴ ستون — برند | ناو | actions | (تاگل مخفی) */
+@media (min-width: 901px) {
+  .site-header__inner {
+    grid-template-columns: auto 1fr auto auto;
+    gap: 12px;
+  }
+}
+
+/* تبلت و موبایل (≤ ۹۰۰px) */
+@media (max-width: 900px) {
+  .site-header__inner {
+    grid-template-columns: auto 1fr auto;  /* برند | فضا | actions */
+    gap: 8px;
+    direction: rtl;
+  }
+
+  /* ناو از جریان گرید خارج می‌شه (position:fixed) — پس ستون جدا نمی‌خواد */
+  .nav {
+    position: static;
+    justify-self: end;
+  }
+
+  /* actions سمت چپ، کنار تاگل */
+  .header-actions {
+    justify-self: end;
+    gap: 6px;
+  }
+
+  .header-actions__login {
+    display: none;   /* ورود می‌ره داخل منو */
+  }
+
+  /* تاگل همیشه آخرین عنصر سمت چپ */
+  .nav__toggle {
+    display: flex;
+    justify-self: end;
+  }
+
+  .nav__item--mobile-only {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-actions .btn--sm {
+    padding: 7px 12px;
+    font-size: .72rem;
+  }
+}
+
+/* ============================================================
+   HEADER ACTIONS — دکمه‌های ورود و مشاوره (نسخه شکیل)
+   ============================================================ */
+
+/* لینک «ورود» داخل منو — فقط موبایل */
+.nav__item--mobile-only {
+  display: none;
+}
+
+/* کانتینر دکمه‌های سمت چپ هدر */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: end;
+  padding-inline-start: 16px;
+  position: relative;
+}
+
+/* خط جداکننده ظریف بین منو و دکمه‌ها (فقط دسکتاپ) */
+.header-actions::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 22px;
+  background: var(--border-light);
+}
+
+/* دکمه کوچک‌تر و ظریف‌تر */
+.btn--sm {
+  padding: 8px 18px;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* دکمه «ورود» — ghost ظریف‌تر (بدون border ضخیم) */
+.header-actions__login {
+  border-width: 1px;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.header-actions__login:hover {
+  background: var(--bg-alt);
+  border-color: var(--text-muted);
+  color: var(--text);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+/* دکمه «مشاوره رایگان» — primary با سایه ملایم */
+.header-actions__consult {
+  box-shadow: 0 4px 14px rgba(0,113,227,.28);
+}
+
+.header-actions__consult:hover {
+  box-shadow: 0 6px 20px rgba(0,113,227,.4);
+}
+
+/* ===== دسکتاپ (≥ 901px) ===== */
+@media (min-width: 901px) {
+  .site-header__inner {
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+  }
+
+  .nav {
+    justify-self: center;
+  }
+}
+
+/* ===== تبلت و موبایل (≤ 900px) ===== */
+@media (max-width: 900px) {
+  .site-header__inner {
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    direction: rtl;
+  }
+
+  .nav {
+    position: static;
+    justify-self: end;
+  }
+
+  .header-actions {
+    justify-self: end;
+    gap: 6px;
+    padding-inline-start: 0;
+  }
+
+  .header-actions::before {
+    display: none;  /* خط جداکننده در موبایل لازم نیست */
+  }
+
+  .header-actions__login {
+    display: none;  /* ورود می‌ره داخل منو */
+  }
+
+  .nav__toggle {
+    display: flex;
+    justify-self: end;
+  }
+
+  .nav__item--mobile-only {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-actions .btn--sm {
+    padding: 7px 12px;
+    font-size: .72rem;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+}
+
+/* ============================================================
+   NAV LINKS — استایل شکیل برای منوی هدر
+   ============================================================ */
+.nav__list {
+  gap: 4px;  /* فاصله کمتر چون خود لینک‌ها padding دارن */
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all .25s cubic-bezier(.4,0,.2,1);
+  position: relative;
+}
+
+/* حذف خط زیرین قبلی */
+.nav__link::after {
+  display: none;
+}
+
+/* hover — پس‌زمینه خاکستری ملایم */
+.nav__link:hover {
+  color: var(--text);
+  background: var(--bg-alt);
+}
+
+/* لینک فعال (با اسکرول) — پس‌زمینه آبی ملایم */
+.nav__link.is-active {
+  color: var(--accent);
+  background: var(--accent-light);
+  font-weight: 600;
+}
+
+.nav__link.is-active:hover {
+  background: var(--accent-light);
+}
+
+/* در موبایل داخل منوی کشویی، لینک‌ها تمام‌عرض و راست‌چین */
+@media (max-width: 900px) {
+  .nav__list {
+    gap: 6px;
+  }
+
+  .nav__link {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 12px 18px;
+    font-size: .95rem;
+    border-radius: 12px;
+  }
+
+  .nav__link.is-active {
+    background: var(--accent-light);
+  }
+}
+
+/* ============================================================
+   MOBILE NAV — نسخه نهایی (مشاوره در هدر + منوی کشویی)
+   ============================================================ */
+@media (max-width: 900px) {
+
+  /* هدر سایت در موبایل:
+     [تاگل] [مشاوره]  ...  [برند]
+  */
+  .site-header__inner {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    direction: rtl;
+  }
+
+  .brand {
+    order: 1;
+    justify-self: auto;
+  }
+
+  .nav {
+    order: 0;
+    position: static;
+  }
+
+  /* header-actions حالا فقط دکمه مشاوره رو نشون می‌ده */
+  .header-actions {
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+    order: 2;
+    margin-inline-start: auto;
+    padding-inline-start: 0;
+  }
+
+  .header-actions::before {
+    display: none;
+  }
+
+  /* ورود در موبایل مخفی — داخل منو هست */
+  .header-actions__login {
+    display: none !important;
+  }
+
+  /* دکمه مشاوره در هدر موبایل — کوچک و ظریف */
+  .header-actions__consult {
+    display: inline-flex !important;
+    padding: 7px 14px;
+    font-size: .74rem;
+    font-weight: 600;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,113,227,.28);
+  }
+
+  /* تاگل سمت چپ‌ترین عنصر */
+  .nav__toggle {
+    display: flex;
+    order: 3;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--bg-alt);
+    color: var(--text);
+    align-items: center;
+    justify-content: center;
+    z-index: 120;
+    transition: var(--transition);
+  }
+
+  .nav__toggle:hover { background: var(--border-light); }
+
+  /* منوی کشویی — از سمت راست باز می‌شه */
+  .nav__list {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    width: min(85vw, 340px);
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 0;
+    background: #ffffff !important;
+    border-inline-start: none;
+    border-left: 1px solid var(--border-light);
+    transform: translateX(100%);
+    transition: transform .3s cubic-bezier(.4,0,.2,1);
+    z-index: 110;
+    overflow-y: auto;
+    box-shadow: -8px 0 30px rgba(0,0,0,.10);
+    list-style: none;
+  }
+
+  .nav__list.is-open { transform: translateX(0); }
+
+  .nav__list > li {
+    width: 100%;
+    list-style: none;
+  }
+
+  /* هدر منو */
+  .nav__mobile-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .nav__mobile-header img { height: 36px; width: auto; object-fit: contain; }
+  .nav__mobile-header span { font-size: .95rem; font-weight: 700; color: var(--text); }
+
+  /* دکمه ورود بالای منو */
+  .nav__mobile-cta { padding: 16px 20px 8px; }
+  .nav__mobile-cta .btn {
+    width: 100%;
+    padding: 12px 18px;
+    font-size: .88rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,113,227,.25);
+  }
+
+  /* لینک‌های منو */
+  .nav__link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 0;
+    font-size: .92rem;
+    font-weight: 500;
+    color: var(--text);
+    background: #ffffff;
+    text-align: right;
+    border-bottom: 1px solid var(--border-light);
+    transition: var(--transition);
+  }
+
+  .nav__link:hover {
+    background: var(--bg-alt);
+    padding-inline-start: 26px;
+  }
+
+  .nav__link.is-active {
+    color: var(--accent);
+    background: var(--accent-light);
+    font-weight: 600;
+    position: relative;
+  }
+
+  .nav__link.is-active::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 22px;
+    background: var(--accent);
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* دکمه مشاوره پایین منو (اختیاری — الان در هدر هست) */
+  .nav__mobile-footer {
+    padding: 18px 20px 24px;
+    border-bottom: none !important;
+    margin-top: auto;
+    display: none;   /* ← چون دکمه مشاوره رفت هدر، این مخفی می‌شه */
+  }
+
+  .nav__mobile-footer .btn {
+    width: 100%;
+    padding: 12px 18px;
+    font-size: .88rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,113,227,.25);
+  }
+}
+
+/* ============================================================
+   DESKTOP HEADER — مخفی کردن عناصر موبایل در دسکتاپ
+   ============================================================ */
+@media (min-width: 901px) {
+
+  /* عناصر مخصوص منوی موبایل در دسکتاپ مخفی */
+  .nav__mobile-header,
+  .nav__mobile-cta,
+  .nav__mobile-footer,
+  .nav__item--mobile-only {
+    display: none !important;
+  }
+
+  /* nav__list در دسکتاپ — افقی و تمیز */
+  .nav__list {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  .nav__list > li {
+    width: auto !important;
+    list-style: none;
+  }
+
+  /* لینک‌های منو در دسکتاپ — pill نرم (طبق طراحی قبلی) */
+  .nav__link {
+    display: inline-flex !important;
+    align-items: center;
+    padding: 8px 14px !important;
+    border-radius: 999px !important;
+    font-size: .85rem !important;
+    font-weight: 500 !important;
+    color: var(--text-muted) !important;
+    background: transparent !important;
+    border-bottom: none !important;
+    text-align: center !important;
+    transition: var(--transition) !important;
+  }
+
+  .nav__link:hover {
+    color: var(--text) !important;
+    background: var(--bg-alt) !important;
+    padding-inline-start: 14px !important;  /* لغو شیفت موبایل */
+  }
+
+  .nav__link.is-active {
+    color: var(--accent) !important;
+    background: var(--accent-light) !important;
+    font-weight: 600 !important;
+  }
+
+  .nav__link.is-active::before {
+    display: none !important;  /* نوار عمودی آبی فقط در موبایل */
+  }
+
+  /* header-actions در دسکتاپ — نمایش دکمه‌های ورود + مشاوره */
+  .header-actions {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    justify-self: end;
+    padding-inline-start: 16px;
+    position: relative;
+  }
+
+  .header-actions::before {
+    content: '';
+    display: block;
+    position: absolute;
+    inset-inline-start: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 22px;
+    background: var(--border-light);
+  }
+
+  .header-actions__login {
+    display: inline-flex !important;
+  }
+
+  .header-actions__consult {
+    display: inline-flex !important;
+  }
+
+  /* گرید هدر در دسکتاپ */
+  .site-header__inner {
+    grid-template-columns: auto 1fr auto !important;
+    gap: 20px !important;
+    align-items: center;
+  }
+
+  .brand { justify-self: start; }
+  .nav { justify-self: center; }
+}

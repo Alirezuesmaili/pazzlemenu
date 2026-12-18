@@ -51,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/admin.css">
+<link rel="stylesheet" href="../assets/css/auth.css">
 </head>
 <body class="auth-body">
   <div class="auth-shell">
@@ -78,8 +79,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit" class="btn btn-primary" style="width:100%;">ورود</button>
       </form>
 
-      <div style="margin-top:12px; text-align:center; font-size:.8rem;">
-        <a href="forgot_password.php" style="color:#0071e3; text-decoration:none; font-weight:600;">فراموشی رمز عبور</a>
+      <div class="auth-links">
+        <a href="forgot_password.php" class="auth-forgot">فراموشی رمز عبور</a>
+        <a href="../index.html" class="auth-back">→ بازگشت به سایت</a>
       </div>
 
       <div style="margin-top:16px; text-align:center; font-size:.72rem; color:#9ca3af;">
