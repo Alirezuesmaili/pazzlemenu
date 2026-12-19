@@ -1,6 +1,13 @@
-:root {
-  --c-ink: #1a1a1a;
-  --c-amber: #2b2b2b;
-  --c-sand: #ebebe8;
-  --c-cream: #f5f5f3;
+:root{
+  --bg:#faf8f5;
+  --surface:#ffffff;
+  --ink:#1f1b16;
+  --ink-soft:#5c5246;
+  --ink-mute:#9a8f82;
+  --rule:#eee6db;
+  --rule-soft:#f5efe7;
+  --accent:#b7791f;
+  --radius-lg:14px;
+  --radius-pill:999px;
+  --ease:cubic-bezier(.4,0,.2,1);
 }

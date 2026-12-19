@@ -430,3 +430,70 @@ AI must act like a professional software engineer:
 4. با «تأیید» → مودال باز می‌شود → انتخاب پلن، قالب، یوزرنیم/رمز، رنگ‌ها
 5. `create_client_full()` کلاینت + کاربر ادمین + پوشه + theme.css + menu.json را می‌سازد
 6. وضعیت درخواست به `approved` تغییر می‌کند
+
+---
+
+## 14 - Theme Authoring Workflow (short version)
+
+### 14.1 Build/Rewrite Procedure (5 steps)
+
+| Step | Output | Tool |
+|------|--------|------|
+| 1 | config.json and sample menu.json | PowerShell |
+| 2 | menu.html skeleton, CSS, glass navbar, capsule hero | PowerShell |
+| 3 | Dynamic menu, tabs, cards, data-edit | PowerShell |
+| 4 | Cart: FAB, product modal, cart modal, orders.php | PowerShell |
+| 5 | Three-icon footer, address modal, theme-editor-hooks.js | PowerShell |
+
+Optional add-ons after the 5 steps:
+- Live search (.menu-search) synced with tabs.
+- Card quantity badges (.item-card__qty-badge).
+- Mobile responsive (@media (max-width: 767px)).
+- Final rewrite into one clean single file.
+
+### 14.2 Golden Rules (12 items)
+1. Always PowerShell, never raw PHP or HTML.
+2. Step by step; one script per step.
+3. Backup before each step: themes/_backups/<code>-menu-<step>-<ts>.html.
+4. No BOM; always UTF8Encoding($false).
+5. Relative paths: ./menu.json, ./logo.webp, ../../uploads/..., ../../assets/..., ../../api/....
+6. Theme independent of themes/; copied to clients/<slug>/ on client creation.
+7. No external JS libraries; Vanilla JS only (ES5, var).
+8. All dynamic output escaped via escapeHtml().
+9. Events via Event Delegation: one document.addEventListener('click') and closest().
+10. theme-editor-hooks.js loaded only in iframe.
+11. No changes outside the target theme folder.
+12. Correct isEditor detection; cart disabled in iframe.
+
+### 14.3 PowerShell Replace Pattern
+Wrong: using -replace with multi-line strings that contain special characters.
+
+Right: using IndexOf and Substring to insert blocks.
+
+### 14.4 Idempotency
+Check if the feature already exists before adding it.
+
+### 14.5 Automated Verification After Each Step
+Read the file back and check markers; print OK or FAIL per check.
+
+### 14.6 Reference Standard Theme
+- themes/fitnes1/ is the first fully standard theme after 5 steps, search, card badges, responsive, and final rewrite.
+- Files: config.json, menu.json, menu.html (about 75 KB).
+- Features: glass navbar, capsule hero without logo capsule, dynamic menu, tabs, search, cart, card quantity badges, three-icon footer, address modal, full responsive, iframe editor.
+
+### 14.7 Final Theme Checklist (summary)
+Full details in THEME-STANDARD.md section 21.
+
+- config.json valid.
+- menu.json valid.
+- Glass navbar and is-scrolled.
+- Hero 100vh with separate title and tagline pills, CTA, hero__fade.
+- Dynamic menu, tabs, search, real data-edit ids.
+- Full cart: FAB, product modal, cart modal, orders.php.
+- Card quantity badges.
+- Three-icon footer in one horizontal row, address, modal, DigiPuzzle link.
+- Conditional theme-editor-hooks.js only in iframe.
+- Complete @media (max-width: 767px) block.
+- No BOM, no inline onclick, no external libraries.
+- Global Event Delegation.
+- Automated checks pass.

@@ -1,17 +1,18 @@
 {
-    "code": "fitnes2",
-    "name": "باشگاه ۲",
-    "category": "fitnes",
-    "capabilities": {
-        "logo": true,
-        "category_images": true,
-        "item_images": false,
-        "dark_mode": false
-    },
-    "colors": {
-        "ink": "#1a1a1a",
-        "amber": "#2b2b2b",
-        "sand": "#ebebe8",
-        "cream": "#f5f5f3"
-    }
+  "code": "fitnes2",
+  "name": "باشگاه پازل - مینیمال",
+  "category": "fitnes",
+  "capabilities": {
+    "logo": true,
+    "category_images": false,
+    "item_images": true,
+    "dark_mode": false
+  },
+  "colors": {
+    "ink": "#1a1a1a",
+    "accent": "#2b2b2b",
+    "bg": "#f5f5f3",
+    "surface": "#ffffff",
+    "ink_soft": "#1a1a1a"
+  }
 }

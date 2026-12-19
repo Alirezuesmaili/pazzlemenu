@@ -1,0 +1,19 @@
+{
+  "code": "cafe4",
+  "name": "Cafe 4 (Dark Editorial)",
+  "category": "cafe",
+  "capabilities": {
+    "logo": true,
+    "category_images": false,
+    "item_images": true,
+    "dark_mode": true
+  },
+  "colors": {
+    "bg": "#1a1614",
+    "surface": "#231e1b",
+    "ink": "#f0e8dc",
+    "copper": "#c8a27a",
+    "caramel": "#8b5a3c",
+    "muted": "#7a6e64"
+  }
+}

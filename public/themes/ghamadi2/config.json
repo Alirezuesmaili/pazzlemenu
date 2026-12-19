@@ -1,17 +1,19 @@
 {
-    "code": "ghamadi2",
-    "name": "قنادی ۲",
-    "category": "ghamadi",
-    "capabilities": {
-        "logo": true,
-        "category_images": true,
-        "item_images": false,
-        "dark_mode": false
-    },
-    "colors": {
-        "ink": "#5a3a3a",
-        "amber": "#D8A2A2",
-        "sand": "#8EA66B",
-        "cream": "#FFF9D6"
-    }
+  "code": "ghamadi2",
+  "name": "Ghamadi 2",
+  "category": "ghamadi",
+  "capabilities": {
+    "logo": true,
+    "category_images": false,
+    "item_images": true,
+    "dark_mode": false
+  },
+  "colors": {
+    "ink": "#2E2A26",
+    "primary": "#6AB0AF",
+    "secondary": "#F5A89A",
+    "accent": "#FFF2A5",
+    "cream": "#FFEFD2",
+    "bg": "#FBF6EA"
+  }
 }

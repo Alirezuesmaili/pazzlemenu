@@ -1,52 +1,28 @@
 <?php
-/**
- * public/superadmin/api/check-username.php
- * چک زنده یکتا بودن نام کاربری (برای مودال تأیید درخواست)
- */
-
 declare(strict_types=1);
+
+/**
+ * superadmin/api/check-username.php
+ * بررسی زنده یکتایی نام کاربری (در users و platform_admins)
+ * خروجی: { "available": true|false, "reason": "..." }
+ */
 
 require __DIR__ . '/../../db.php';
 require __DIR__ . '/../includes/auth.php';
+require_platform_admin();
 
-// فقط superadmin لاگین‌شده
 header('Content-Type: application/json; charset=utf-8');
 
-if (empty($_SESSION['platform_admin_id'])) {
-    http_response_code(401);
-    echo json_encode(['ok' => false, 'error' => 'unauthorized'], JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
 $username = trim((string)($_GET['username'] ?? ''));
-
-if ($username === '') {
-    echo json_encode(['ok' => false, 'error' => 'empty'], JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
-// اعتبارسنجی کاراکترها
-if (!preg_match('/^[a-zA-Z0-9._-]{3,50}$/', $username)) {
-    echo json_encode(['ok' => false, 'error' => 'invalid', 'message' => 'فقط حروف، اعداد، نقطه، خط تیره و آندرلاین (۳ تا ۵۰ کاراکتر)'], JSON_UNESCAPED_UNICODE);
+if ($username === '' || !preg_match('/^[A-Za-z0-9_.\-]{3,}$/', $username)) {
+    echo json_encode(['available' => false, 'reason' => 'invalid'], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
 $pdo = getDB();
+$exists = username_exists($pdo, $username);
 
-$inUsers = $pdo->prepare("SELECT id FROM users WHERE username = ? LIMIT 1");
-$inUsers->execute([$username]);
-
-$inAdmins = $pdo->prepare("SELECT id FROM platform_admins WHERE username = ? LIMIT 1");
-$inAdmins->execute([$username]);
-
-if ($inUsers->fetch()) {
-    echo json_encode(['ok' => false, 'error' => 'taken', 'message' => 'این نام کاربری قبلاً استفاده شده است.'], JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
-if ($inAdmins->fetch()) {
-    echo json_encode(['ok' => false, 'error' => 'taken', 'message' => 'این نام کاربری با مدیر پلتفرم تداخل دارد.'], JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
-echo json_encode(['ok' => true, 'message' => 'این نام کاربری آزاد است.'], JSON_UNESCAPED_UNICODE);
+echo json_encode([
+    'available' => !$exists,
+    'reason'    => $exists ? 'taken' : 'ok'
+], JSON_UNESCAPED_UNICODE);

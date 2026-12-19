@@ -1,0 +1,120 @@
+{
+    "brand":  {
+                  "title":  "باشگاه پازل",
+                  "tagline":  "قدرت در سکوت",
+                  "logo":  "logo.webp",
+                  "hero_image":  ""
+              },
+    "contact":  {
+                    "address":  "تهران، سعادت‌آباد، بلوار دریا، پلاک ۱۲",
+                    "phone":  "02112345678",
+                    "instagram":  "puzzleclub",
+                    "location_url":  "https://maps.google.com/?q=Saadat+Abad+Tehran"
+                },
+    "categories":  [
+                       {
+                           "id":  1,
+                           "title":  "اشتراک‌ها",
+                           "subtitle":  "دسترسی به باشگاه",
+                           "image":  "",
+                           "items":  [
+                                         {
+                                             "id":  501,
+                                             "name":  "اشتراک ماهانه",
+                                             "price":  450000,
+                                             "desc":  "دسترسی نامحدود به سالن، کلاس‌های گروهی و رختکن VIP",
+                                             "badge":  "پرفروش",
+                                             "image":  "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=300\u0026auto=format\u0026fit=crop\u0026q=70"
+                                         },
+                                         {
+                                             "id":  502,
+                                             "name":  "بسته VIP پازل",
+                                             "price":  1850000,
+                                             "desc":  "مربی خصوصی، برنامه غذایی اختصاصی، تحلیل ترکیب بدن و جلسه ریکاوری هفتگی",
+                                             "badge":  "ویژه",
+                                             "image":  "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300\u0026auto=format\u0026fit=crop\u0026q=70"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  2,
+                           "title":  "تمرین",
+                           "subtitle":  "با مربی حرفه‌ای",
+                           "image":  "",
+                           "items":  [
+                                         {
+                                             "id":  503,
+                                             "name":  "مربی خصوصی",
+                                             "price":  300000,
+                                             "desc":  "جلسه ۶۰ دقیقه‌ای تمرین اختصاصی زیر نظر مربی حرفه‌ای",
+                                             "badge":  "",
+                                             "image":  "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=300\u0026auto=format\u0026fit=crop\u0026q=70"
+                                         },
+                                         {
+                                             "id":  504,
+                                             "name":  "کلاس گروهی",
+                                             "price":  120000,
+                                             "desc":  "کلاس‌های هوازی، یوگا و TRX با ظرفیت محدود",
+                                             "badge":  "",
+                                             "image":  "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=300\u0026auto=format\u0026fit=crop\u0026q=70"
+                                         },
+                                         {
+                                             "id":  505,
+                                             "name":  "بوت‌کمپ",
+                                             "price":  350000,
+                                             "desc":  "دوره ۴ هفته‌ای تمرین فشرده با تمرکز بر چربی‌سوزی",
+                                             "badge":  "",
+                                             "image":  "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=300\u0026auto=format\u0026fit=crop\u0026q=70"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  3,
+                           "title":  "ریکاوری",
+                           "subtitle":  "بازسازی و آرامش",
+                           "image":  "",
+                           "items":  [
+                                         {
+                                             "id":  506,
+                                             "name":  "سونا بخار",
+                                             "price":  95000,
+                                             "desc":  "جلسه ۳۰ دقیقه‌ای سونا بخار با حوله و دمپایی رایگان",
+                                             "badge":  "",
+                                             "image":  "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=300\u0026auto=format\u0026fit=crop\u0026q=70"
+                                         },
+                                         {
+                                             "id":  507,
+                                             "name":  "ماساژ ورزشی",
+                                             "price":  220000,
+                                             "desc":  "ماساژ تخصصی عضلات با تمرکز بر نقاط پرتنش",
+                                             "badge":  "",
+                                             "image":  "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=300\u0026auto=format\u0026fit=crop\u0026q=70"
+                                         }
+                                     ]
+                       },
+                       {
+                           "id":  4,
+                           "title":  "تغذیه و آنالیز",
+                           "subtitle":  "علمی و دقیق",
+                           "image":  "",
+                           "items":  [
+                                         {
+                                             "id":  508,
+                                             "name":  "تحلیل ترکیب بدن",
+                                             "price":  110000,
+                                             "desc":  "اندازه‌گیری دقیق چربی، عضله و آب بدن با دستگاه InBody",
+                                             "badge":  "",
+                                             "image":  "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300\u0026auto=format\u0026fit=crop\u0026q=70"
+                                         },
+                                         {
+                                             "id":  509,
+                                             "name":  "برنامه غذایی",
+                                             "price":  180000,
+                                             "desc":  "برنامه غذایی شخصی‌سازی‌شده توسط کارشناس تغذیه",
+                                             "badge":  "",
+                                             "image":  "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=300\u0026auto=format\u0026fit=crop\u0026q=70"
+                                         }
+                                     ]
+                       }
+                   ]
+}

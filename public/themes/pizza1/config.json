@@ -1,17 +1,18 @@
 {
-    "code": "pizza1",
-    "name": "پیتزا ۱",
-    "category": "pizza",
-    "capabilities": {
-        "logo": true,
-        "category_images": true,
-        "item_images": false,
-        "dark_mode": false
-    },
-    "colors": {
-        "ink": "#22394a",
-        "amber": "#7AAACE",
-        "sand": "#9CD5FF",
-        "cream": "#F7F8F0"
-    }
+  "code": "pizza1",
+  "name": "Pizza 1",
+  "category": "pizza",
+  "capabilities": {
+    "logo": true,
+    "category_images": false,
+    "item_images": true,
+    "dark_mode": false
+  },
+  "colors": {
+    "ink": "#22394a",
+    "navy": "#355872",
+    "blue": "#7AAACE",
+    "sky": "#9CD5FF",
+    "cream": "#F7F8F0"
+  }
 }

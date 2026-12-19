@@ -1,17 +1,18 @@
 {
-    "code": "fastfood1",
-    "name": "فست‌فود ۱",
-    "category": "fastfood",
-    "capabilities": {
-        "logo": true,
-        "category_images": true,
-        "item_images": false,
-        "dark_mode": false
-    },
-    "colors": {
-        "ink": "#0d625e",
-        "amber": "#66d37e",
-        "sand": "#c6e872",
-        "cream": "#fafcf7"
-    }
+  "code": "fastfood1",
+  "name": "Fastfood 1",
+  "category": "fastfood",
+  "capabilities": {
+    "logo": true,
+    "category_images": false,
+    "item_images": true,
+    "dark_mode": false
+  },
+  "colors": {
+    "ink": "#0d625e",
+    "lime": "#c6e872",
+    "green": "#66d37e",
+    "light": "#fbffa3",
+    "bg": "#fafcf7"
+  }
 }

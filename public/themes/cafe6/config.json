@@ -1,0 +1,20 @@
+{
+  "code": "cafe6",
+  "name": "Cafe 6 (Moss Green)",
+  "category": "cafe",
+  "capabilities": {
+    "logo": true,
+    "category_images": false,
+    "item_images": true,
+    "dark_mode": false
+  },
+  "colors": {
+    "bg": "#f4f1e8",
+    "surface": "#ffffff",
+    "ink": "#1f2a1c",
+    "moss": "#2d3b2a",
+    "moss-mid": "#4a5d43",
+    "moss-light": "#8ba888",
+    "cream": "#d4c9a8"
+  }
+}

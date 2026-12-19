@@ -2,922 +2,893 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1F3123">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>منوی دیجیتال</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+:root{
+  --c-primary:#6AB0AF; --c-primary-deep:#4A8B8A;
+  --c-secondary:#F5A89A; --c-secondary-deep:#E58B7C;
+  --c-accent:#FFF2A5; --c-accent-deep:#E8D97A;
+  --c-cream:#FFEFD2;
+  --c-bg:#FBF6EA; --c-surface:#FFFDF7; --c-surface-alt:#F7F1E3;
+  --c-ink:#2E2A26; --c-ink-soft:#4E4842; --c-ink-mute:#8A8078;
+  --c-hairline:rgba(46,42,38,.10); --c-hairline-strong:rgba(46,42,38,.18);
+  --shadow-xs:0 1px 2px rgba(46,42,38,.04); --shadow-sm:0 2px 8px rgba(46,42,38,.06);
+  --shadow-md:0 8px 24px rgba(46,42,38,.08); --shadow-lg:0 20px 48px rgba(46,42,38,.10);
+  --radius-xs:4px; --radius-sm:8px; --radius-md:14px; --radius-lg:20px; --radius-pill:999px;
+  --ease:cubic-bezier(.22,1,.36,1); --ease-soft:cubic-bezier(.4,0,.2,1);
+  --dur-fast:180ms; --dur-base:320ms; --dur-slow:700ms;
+  --font-body:'Vazirmatn',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:'Playfair Display','Vazirmatn',serif;
+  --container:1240px; --gutter:clamp(1rem,4vw,2.5rem);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;font-size:16px}
+body{font-family:var(--font-body);font-weight:400;line-height:1.7;color:var(--c-ink);background-color:var(--c-bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;min-height:100vh}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.ico{display:inline-block;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+/* ===== Navbar ===== */
+.navbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:14px;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);box-shadow:0 10px 34px rgba(0,0,0,.18);transition:all .3s var(--ease);width:calc(100% - 32px);max-width:640px;justify-content:space-between}
+.navbar.is-scrolled{background:rgba(251,246,234,.96);border-color:var(--c-hairline-strong);box-shadow:0 8px 24px rgba(46,42,38,.12)}
+.navbar__brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:1rem;text-shadow:0 2px 8px rgba(0,0,0,.35);letter-spacing:-.01em}
+.navbar.is-scrolled .navbar__brand{color:var(--c-ink);text-shadow:none}
+.navbar__logo{width:34px;height:34px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--c-primary) 0%,var(--c-primary-deep) 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.navbar__logo img{width:100%;height:100%;object-fit:contain}
+.navbar__logo .ico{width:18px;height:18px;stroke:var(--c-cream)}
+.navbar__links{display:flex;gap:6px}
+.navbar__links a{color:#fff;font-size:.85rem;font-weight:500;padding:6px 14px;border-radius:999px;transition:background .2s;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.navbar.is-scrolled .navbar__links a{color:var(--c-ink-soft);text-shadow:none}
+.navbar__links a:hover{background:rgba(255,255,255,.22)}
+.navbar.is-scrolled .navbar__links a:hover{background:rgba(46,42,38,.06);color:var(--c-ink)}
 
-  :root {
-    --peach: #D8A2A2;
-    --pink: #FFDCDC;
-    --cream: #FFF9D6;
-    --sage: #8EA66B;
-    --dark: #5a3a3a;
-    --text: #6b5a4a;
-  }
+/* ===== Hero ===== */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px;background:linear-gradient(135deg,var(--c-primary) 0%,var(--c-primary-deep) 55%,#3b6d6c 100%);color:#fff;overflow:hidden}
+.hero__bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28;z-index:0}
+.hero__overlay{position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(245,168,154,.35),transparent 55%),radial-gradient(circle at 85% 80%,rgba(255,242,165,.3),transparent 50%);z-index:1}
+.hero__content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.9rem;max-width:720px}
+.hero__eyebrow{display:inline-flex;align-items:center;gap:8px;padding:.45rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);backdrop-filter:blur(10px);font-family:var(--font-display);font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.hero__eyebrow .ico{width:12px;height:12px;stroke:var(--c-accent)}
+.hero__title{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(12px) saturate(160%);border-radius:999px;padding:.7rem 1.8rem;font-size:clamp(1.6rem,5vw,2.6rem);font-weight:800;letter-spacing:-1px;box-shadow:0 8px 28px rgba(0,0,0,.32);text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hero__title em{font-family:var(--font-display);font-style:italic;font-weight:500;color:var(--c-accent)}
+.hero__tagline{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(12px) saturate(160%);border-radius:999px;padding:.6rem 1.6rem;font-size:clamp(.85rem,2.5vw,1.05rem);font-weight:300;box-shadow:0 8px 28px rgba(0,0,0,.32);text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hero__cta{margin-top:1rem;display:inline-flex;align-items:center;gap:8px;background:var(--c-accent);color:var(--c-ink);font-weight:800;font-size:.95rem;padding:.85rem 2rem;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.28);transition:transform .25s,box-shadow .25s;cursor:pointer;border:none;font-family:inherit}
+.hero__cta:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.38)}
+.hero__cta .ico{width:18px;height:18px}
+.hero__fade{position:absolute;bottom:-1px;left:0;right:0;height:120px;background:linear-gradient(to bottom,rgba(251,246,234,0) 0%,rgba(251,246,234,.35) 40%,rgba(251,246,234,.85) 80%,var(--c-bg) 100%);z-index:3;opacity:0;transition:opacity .08s linear;pointer-events:none}
 
-  body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: var(--pink);
-    color: var(--text);
-    line-height: 1.7;
-  }
+/* ===== Menu Section ===== */
+.menu-section{max-width:var(--container);margin:0 auto;padding:40px var(--gutter) 80px}
+.menu-search{position:relative;max-width:520px;margin:0 auto 20px}
+.menu-search input{width:100%;font-family:inherit;font-size:.92rem;padding:12px 44px 12px 18px;border-radius:999px;border:1.5px solid var(--c-hairline-strong);background:var(--c-surface);color:var(--c-ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.menu-search input:focus{border-color:var(--c-primary);box-shadow:0 0 0 4px rgba(106,176,175,.15)}
+.menu-search .ico{position:absolute;top:50%;right:16px;transform:translateY(-50%);width:18px;height:18px;stroke:var(--c-ink-mute);pointer-events:none}
+.menu-search-empty{display:none;text-align:center;color:var(--c-ink-mute);font-size:.9rem;padding:30px 0}
+.menu-tabs{display:flex;gap:.4rem;overflow-x:auto;padding:0 4px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-bottom:6px}
+.menu-tabs::-webkit-scrollbar{display:none}
+.menu-tab{flex:0 0 auto;font-family:inherit;font-size:.82rem;font-weight:500;padding:.5rem 1.1rem;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--c-ink-soft);cursor:pointer;transition:all .25s var(--ease);white-space:nowrap}
+.menu-tab:hover{background:rgba(106,176,175,.12);color:var(--c-primary-deep)}
+.menu-tab.active{background:var(--c-primary);border-color:var(--c-primary);color:var(--c-cream);box-shadow:0 6px 16px rgba(106,176,175,.3)}
 
-  /* ============ هدر ============ */
-  header {
-    background: linear-gradient(135deg, var(--peach), var(--pink));
-    padding: 18px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 4px 18px rgba(216,162,162,.35);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
+.menu-category{margin-bottom:48px}
+.menu-category__head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--c-hairline);flex-wrap:wrap}
+.menu-category__title{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:700;color:var(--c-ink);letter-spacing:-.01em}
+.menu-category__subtitle{font-family:var(--font-display);font-style:italic;font-weight:500;font-size:.82rem;color:var(--c-secondary-deep);letter-spacing:.02em}
 
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--dark);
-  }
+.menu-grid{display:grid;grid-template-columns:1fr;gap:1.4rem}
+@media (min-width:560px){.menu-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+@media (min-width:1024px){.menu-grid{gap:1.6rem}}
 
-  .logo svg { width: 44px; height: 44px; }
+/* ===== Item Card ===== */
+.item-card{display:flex;flex-direction:column;background:var(--c-surface);border:1px solid var(--c-hairline);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-xs);transition:transform var(--dur-base) var(--ease),box-shadow var(--dur-base) var(--ease),border-color var(--dur-base) var(--ease);cursor:pointer}
+.item-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--c-hairline-strong)}
+.item-card__media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--c-surface-alt);display:flex;align-items:center;justify-content:center}
+.item-card__media img{width:100%;height:100%;object-fit:cover;transition:transform var(--dur-slow) var(--ease)}
+.item-card:hover .item-card__media img{transform:scale(1.06)}
+.item-card__media-placeholder{width:44px;height:44px;stroke:var(--c-ink-mute);stroke-width:1.2}
+.item-card__media::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(46,42,38,.35) 0%,rgba(46,42,38,0) 40%);pointer-events:none}
+.item-card__badge{position:absolute;top:.75rem;right:.75rem;z-index:2;padding:.28rem .65rem;border-radius:999px;background:rgba(255,253,247,.88);backdrop-filter:blur(8px);font-family:var(--font-display);font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--c-primary-deep);border:1px solid rgba(255,255,255,.6);white-space:nowrap}
+.item-card__badge--accent{color:var(--c-ink);background:rgba(255,242,165,.92)}
+.item-card__badge--hot{color:#fff;background:rgba(184,58,46,.9)}
+.item-card__badge--new{color:#fff;background:rgba(47,107,74,.9)}
+.item-card__qty-badge{position:absolute;bottom:.75rem;left:.75rem;min-width:24px;height:24px;border-radius:999px;background:var(--c-primary);color:var(--c-cream);font-size:.72rem;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 6px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:2}
+.item-card__qty-badge.is-visible{display:flex}
+.item-card__body{display:flex;flex-direction:column;gap:.75rem;padding:1.25rem;flex:1}
+.item-card__head{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
+.item-card__name{font-weight:600;font-size:1.05rem;line-height:1.35;color:var(--c-ink)}
+.item-card__desc{font-size:.85rem;line-height:1.75;font-weight:300;color:var(--c-ink-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.item-card__price{font-family:var(--font-display);font-weight:600;font-size:1.05rem;color:var(--c-primary-deep);font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap;flex-shrink:0}
+.item-card__price small{font-family:var(--font-body);font-size:.7rem;font-weight:400;color:var(--c-ink-mute);margin-right:4px}
 
-  nav { display: flex; gap: 28px; }
+/* ===== Cart FAB ===== */
+.cart-fab{position:fixed;bottom:24px;left:24px;z-index:200;width:58px;height:58px;border-radius:50%;background:var(--c-primary-deep);color:var(--c-cream);border:none;cursor:pointer;box-shadow:0 10px 30px rgba(74,139,138,.45);display:flex;align-items:center;justify-content:center;transition:transform .25s,box-shadow .25s}
+.cart-fab:hover{transform:scale(1.08);box-shadow:0 14px 38px rgba(74,139,138,.55)}
+.cart-fab .ico{width:26px;height:26px;stroke:var(--c-cream)}
+.cart-fab__badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:999px;background:var(--c-secondary-deep);color:#fff;font-size:.72rem;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 6px;border:2px solid var(--c-bg)}
+.cart-fab__badge.is-visible{display:flex}
 
-  nav a {
-    text-decoration: none;
-    color: var(--dark);
-    font-weight: 600;
-    font-size: 15px;
-    padding: 6px 0;
-    border-bottom: 2px solid transparent;
-    transition: .3s;
-  }
-  nav a:hover { color: var(--sage); border-bottom-color: var(--sage); }
+/* ===== Modals ===== */
+.modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(46,42,38,.55);backdrop-filter:blur(4px)}
+.modal.is-open{display:flex}
+.modal__panel{background:var(--c-surface);border-radius:var(--radius-lg);width:100%;max-width:460px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);position:relative;animation:modalIn .25s var(--ease)}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal__close{position:absolute;top:14px;left:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,253,247,.92);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:var(--shadow-sm)}
+.modal__close .ico{width:18px;height:18px;stroke:var(--c-ink)}
+.product-modal__media{position:relative;aspect-ratio:16/10;background:var(--c-surface-alt);display:flex;align-items:center;justify-content:center;border-radius:var(--radius-lg) var(--radius-lg) 0 0;overflow:hidden}
+.product-modal__media img{width:100%;height:100%;object-fit:cover}
+.product-modal__body{padding:22px}
+.product-modal__name{font-size:1.2rem;font-weight:700;margin-bottom:6px}
+.product-modal__desc{font-size:.86rem;color:var(--c-ink-soft);line-height:1.75;margin-bottom:16px}
+.product-modal__qty{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px}
+.qty-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--c-hairline-strong);background:var(--c-surface);color:var(--c-ink);font-size:1.2rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;font-family:inherit}
+.qty-btn:hover{background:var(--c-primary);color:var(--c-cream);border-color:var(--c-primary)}
+.qty-value{font-size:1.2rem;font-weight:700;min-width:40px;text-align:center}
+.product-modal__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px dashed var(--c-hairline-strong);flex-wrap:wrap}
+.product-modal__price{font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--c-primary-deep);direction:ltr;font-variant-numeric:tabular-nums}
+.btn{font-family:inherit;font-size:.88rem;font-weight:600;padding:11px 22px;border-radius:999px;border:none;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn--primary{background:var(--c-primary-deep);color:var(--c-cream)}
+.btn--primary:hover{background:var(--c-ink);transform:translateY(-2px)}
+.btn--primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn--block{width:100%}
+.cart-modal__list{padding:18px 22px 0;display:flex;flex-direction:column;gap:14px}
+.cart-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--c-hairline)}
+.cart-item__thumb{width:52px;height:52px;border-radius:var(--radius-sm);background:var(--c-surface-alt);overflow:hidden;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.cart-item__thumb img{width:100%;height:100%;object-fit:cover}
+.cart-item__info{flex:1;min-width:0}
+.cart-item__name{font-size:.92rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item__price{font-size:.78rem;color:var(--c-ink-mute);direction:ltr;text-align:right}
+.cart-item__qty{display:flex;align-items:center;gap:8px}
+.cart-item__qty-btn{width:28px;height:28px;border-radius:50%;border:1px solid var(--c-hairline-strong);background:var(--c-surface);color:var(--c-ink);font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.cart-item__qty-btn:hover{background:var(--c-primary);color:var(--c-cream)}
+.cart-item__qty-val{font-weight:700;min-width:22px;text-align:center;font-size:.9rem}
+.cart-modal__foot{padding:18px 22px 22px}
+.cart-modal__total{display:flex;justify-content:space-between;align-items:center;font-size:1.05rem;font-weight:700;margin-bottom:14px;padding-bottom:14px;border-bottom:1px dashed var(--c-hairline-strong)}
+.cart-modal__table{margin-bottom:14px}
+.cart-modal__table label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:var(--c-ink)}
+.cart-modal__table input{width:100%;font-family:inherit;font-size:.95rem;padding:11px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--c-hairline-strong);background:var(--c-bg);color:var(--c-ink);outline:none}
+.cart-modal__table input:focus{border-color:var(--c-primary)}
+.cart-modal__empty{text-align:center;padding:40px 20px;color:var(--c-ink-mute);font-size:.92rem}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);z-index:400;background:var(--c-ink);color:var(--c-cream);padding:12px 24px;border-radius:999px;font-size:.86rem;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.is-visible{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  /* ============ Hero ============ */
-  .hero {
-    background: var(--cream);
-    padding: 70px 40px 60px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
+/* ===== Footer ===== */
+.site-footer{background:var(--c-surface-alt);border-top:1px solid var(--c-hairline);color:var(--c-ink);text-align:center;padding:44px 20px 34px;margin-top:20px}
+.site-footer__contact{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:center;gap:22px;margin-bottom:22px}
+.site-footer__item{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:var(--c-surface);border:1.5px solid var(--c-hairline-strong);color:var(--c-primary-deep);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;text-decoration:none;box-shadow:var(--shadow-xs)}
+.site-footer__item:hover{background:var(--c-primary);color:var(--c-cream);border-color:var(--c-primary);transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.site-footer__item .ico{width:22px;height:22px}
+.site-footer__item[data-kind="instagram"]:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:transparent;color:#fff}
+.site-footer__address{font-size:.86rem;color:var(--c-ink-soft);font-weight:300;line-height:1.8;margin-bottom:20px;cursor:pointer}
+.site-footer__copy{font-size:.78rem;color:var(--c-ink-mute);font-weight:300}
+.site-footer__copy a{color:var(--c-primary-deep);text-decoration:none;font-weight:600}
+.site-footer__copy a:hover{text-decoration:underline}
+.address-modal__body{padding:24px}
+.address-modal__title{font-family:var(--font-display);font-style:italic;font-size:1.1rem;font-weight:600;margin-bottom:12px;text-align:center;color:var(--c-primary-deep)}
+.address-modal__text{font-size:.9rem;color:var(--c-ink-soft);line-height:1.9;text-align:center;margin-bottom:20px;padding:14px;background:var(--c-bg);border-radius:var(--radius-sm)}
+.address-modal__actions{display:flex;flex-direction:column;gap:10px}
 
-  .hero::before {
-    content: '';
-    position: absolute;
-    width: 320px; height: 320px;
-    background: var(--pink);
-    border-radius: 50%;
-    top: -140px; left: -100px;
-    opacity: .6;
-  }
-
-  .hero::after {
-    content: '';
-    position: absolute;
-    width: 220px; height: 220px;
-    background: var(--peach);
-    border-radius: 50%;
-    bottom: -110px; right: -70px;
-    opacity: .4;
-  }
-
-  .hero-content { position: relative; z-index: 2; }
-
-  .hero h1 {
-    font-size: 44px;
-    color: var(--dark);
-    margin-bottom: 14px;
-  }
-
-  .hero h1 span { color: var(--sage); }
-
-  .hero p {
-    font-size: 18px;
-    max-width: 620px;
-    margin: 0 auto 30px;
-  }
-
-  .btn {
-    display: inline-block;
-    background: var(--sage);
-    color: #fff;
-    padding: 14px 38px;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 16px;
-    box-shadow: 0 8px 20px rgba(142,166,107,.4);
-    transition: .3s;
-  }
-  .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(142,166,107,.55); }
-
-  .hero-features {
-    display: flex;
-    justify-content: center;
-    gap: 50px;
-    flex-wrap: wrap;
-    margin-top: 55px;
-    position: relative;
-    z-index: 2;
-  }
-
-  .feature {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    width: 150px;
-  }
-
-  .feature svg { width: 64px; height: 64px; }
-
-  .feature span { font-size: 14px; font-weight: 600; color: var(--dark); }
-
-  /* ============ عنوان بخش‌ها ============ */
-  .section-title {
-    text-align: center;
-    font-size: 32px;
-    color: var(--dark);
-    margin-bottom: 45px;
-    position: relative;
-    padding-bottom: 14px;
-  }
-
-  .section-title::after {
-    content: '';
-    position: absolute;
-    bottom: 0; right: 50%;
-    transform: translateX(50%);
-    width: 70px; height: 4px;
-    background: var(--sage);
-    border-radius: 2px;
-  }
-
-  /* ============ منو ============ */
-  .menu-section {
-    padding: 70px 40px;
-    background: var(--pink);
-  }
-
-  .menu-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 26px;
-    max-width: 1150px;
-    margin: 0 auto;
-  }
-
-  .menu-card {
-    background: var(--cream);
-    border-radius: 22px;
-    padding: 28px 20px 24px;
-    text-align: center;
-    box-shadow: 0 6px 18px rgba(216,162,162,.25);
-    transition: .35s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .menu-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 16px 32px rgba(142,166,107,.35);
-  }
-
-  .menu-card .badge {
-    position: absolute;
-    top: 14px; left: 14px;
-    background: var(--sage);
-    color: #fff;
-    font-size: 11px;
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-weight: 700;
-  }
-
-  .menu-card svg { width: 70px; height: 70px; margin-bottom: 14px; }
-
-  .menu-card h3 {
-    font-size: 19px;
-    color: var(--dark);
-    margin-bottom: 6px;
-  }
-
-  .menu-card p {
-    font-size: 13.5px;
-    color: var(--text);
-    margin-bottom: 12px;
-    min-height: 42px;
-  }
-
-  .price {
-    font-size: 17px;
-    font-weight: 800;
-    color: var(--peach);
-  }
-
-  /* ============ نظرات مشتریان ============ */
-  .reviews {
-    padding: 70px 40px;
-    background: var(--cream);
-  }
-
-  .reviews-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 26px;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .review-card {
-    background: #fff;
-    border-radius: 20px;
-    padding: 28px 24px;
-    box-shadow: 0 6px 18px rgba(216,162,162,.2);
-    border-right: 5px solid var(--peach);
-  }
-
-  .review-card .stars { display: flex; gap: 3px; margin-bottom: 10px; }
-  .review-card .stars svg { width: 18px; height: 18px; }
-
-  .review-card p {
-    font-size: 14.5px;
-    color: var(--text);
-    margin-bottom: 14px;
-    font-style: italic;
-  }
-
-  .reviewer {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .reviewer svg { width: 38px; height: 38px; }
-
-  .reviewer .name { font-weight: 700; color: var(--dark); font-size: 14px; }
-  .reviewer .role { font-size: 12px; color: #999; }
-
-  /* ============ تماس با ما ============ */
-  .contact-section {
-    padding: 70px 40px;
-    background: var(--peach);
-    color: #fff;
-  }
-
-  .contact-section .section-title { color: #fff; }
-  .contact-section .section-title::after { background: var(--cream); }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 24px;
-    max-width: 1050px;
-    margin: 0 auto;
-  }
-
-  .contact-item {
-    background: rgba(255,255,255,.16);
-    border-radius: 18px;
-    padding: 26px 22px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    backdrop-filter: blur(6px);
-    transition: .3s;
-  }
-  .contact-item:hover { background: rgba(255,255,255,.28); transform: translateY(-5px); }
-
-  .contact-item svg { width: 42px; height: 42px; flex-shrink: 0; }
-
-  .contact-item .label { font-size: 12.5px; opacity: .9; margin-bottom: 2px; }
-  .contact-item .value {
-    font-size: 15.5px;
-    font-weight: 700;
-    direction: ltr;
-    text-align: left;
-  }
-
-  /* ============ فوتر ============ */
-  footer {
-    background: var(--dark);
-    color: var(--pink);
-    padding: 34px 40px 22px;
-  }
-
-  .footer-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 30px;
-    max-width: 1100px;
-    margin: 0 auto 26px;
-  }
-
-  .footer-col h4 {
-    color: var(--cream);
-    font-size: 16px;
-    margin-bottom: 12px;
-  }
-
-  .footer-col a, .footer-col p {
-    display: block;
-    color: var(--pink);
-    text-decoration: none;
-    font-size: 14px;
-    margin-bottom: 6px;
-    transition: .25s;
-  }
-  .footer-col a:hover { color: var(--sage); }
-
-  .footer-social { display: flex; gap: 12px; margin-top: 8px; }
-  .footer-social svg { width: 34px; height: 34px; transition: .25s; }
-  .footer-social svg:hover { transform: scale(1.15); }
-
-  .footer-bottom {
-    text-align: center;
-    font-size: 13px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(255,220,220,.25);
-  }
-
-  /* ============ ریسپانسیو ============ */
-  @media (max-width: 768px) {
-    header { flex-direction: column; gap: 14px; padding: 14px 20px; }
-    nav { gap: 18px; }
-    .hero { padding: 45px 20px; }
-    .hero h1 { font-size: 30px; }
-    .hero-features { gap: 26px; }
-    .menu-section, .reviews, .contact-section { padding: 45px 20px; }
-    .section-title { font-size: 26px; }
-  }
-
+/* ===== Responsive ===== */
+@media (max-width:767px){
+  .navbar{padding:8px 14px;top:10px;width:calc(100% - 20px)}
+  .navbar__brand{font-size:.9rem;gap:8px}
+  .navbar__logo{width:30px;height:30px}
+  .navbar__links a{font-size:.78rem;padding:5px 10px}
+  .hero{padding:90px 16px 50px}
+  .hero__title{padding:.55rem 1.3rem;font-size:1.45rem}
+  .hero__tagline{padding:.45rem 1.1rem;font-size:.8rem}
+  .hero__cta{padding:.7rem 1.6rem;font-size:.86rem}
+  .hero__fade{height:90px}
+  .menu-section{padding:30px var(--gutter) 60px}
+  .menu-tab{font-size:.74rem;padding:.45rem .85rem}
+  .menu-grid{grid-template-columns:1fr;gap:1rem}
+  .item-card__body{padding:1rem}
+  .item-card__name{font-size:.98rem}
+  .item-card__desc{font-size:.8rem}
+  .item-card__price{font-size:.95rem}
+  .cart-fab{width:52px;height:52px;bottom:18px;left:18px}
+  .cart-fab .ico{width:23px;height:23px}
+  .modal{padding:0;align-items:flex-end}
+  .modal__panel{border-radius:20px 20px 0 0;max-width:100%;max-height:88vh;animation:modalUp .3s var(--ease)}
+  @keyframes modalUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  .product-modal__media{border-radius:20px 20px 0 0}
+  .site-footer__contact{gap:16px}
+  .site-footer__item{width:46px;height:46px}
+  .site-footer__item .ico{width:19px;height:19px}
+  .site-footer__address{font-size:.8rem}
+  input,textarea,select{font-size:16px !important}
+}
+@media (max-width:480px){
+  .item-card__body{padding:1rem}
+}
+@media (max-width:380px){
+  .navbar__links a{padding:4px 8px;font-size:.74rem}
+  .hero__title{font-size:1.25rem}
+  .site-footer__contact{gap:14px}
+}
+@media (min-width:1440px){
+  :root{--container:1320px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+  .item-card:hover .item-card__media img{transform:none}
+}
+body.is-editor [data-edit]:hover{outline:2px dashed var(--c-accent);outline-offset:3px;cursor:pointer}
+body.is-editor .cart-fab{display:none}
 </style>
-<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M14 3a2 2 0 0 1 2 2v1h2a2 2 0 0 1 2 2v2h-1a2 2 0 0 0 0 4h1v2a2 2 0 0 1-2 2h-2v-1a2 2 0 0 0-4 0v1h-2a2 2 0 0 1-2-2v-2h1a2 2 0 0 0 0-4H7V8a2 2 0 0 1 2-2h2V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></symbol>
-  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
-</svg>
+<!-- ===== Navbar ===== -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="navbar__brand">
+    <span class="navbar__logo" id="navLogo">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 2c0 4-4 6-4 10a4 4 0 0 0 8 0c0-4-4-6-4-10Z"/><path d="M9 20h6"/></svg>
+    </span>
+    <span data-edit="brand.title" id="navTitle">قنادی پازل</span>
+  </a>
+  <div class="navbar__links">
+    <a href="#menu">منو</a>
+    <a href="#contact">تماس</a>
+  </div>
+</nav>
 
-<header class="masthead">
-  <span class="masthead__mark" aria-hidden="true"><svg><use href="#i-puzzle"/></svg></span>
-  <h1 class="masthead__title" data-edit="brand.title"></h1>
-  <hr class="masthead__rule" aria-hidden="true">
-  <p class="masthead__tagline" data-edit="brand.tagline"></p>
+<!-- ===== Hero ===== -->
+<header class="hero" id="hero">
+  <div class="hero__bg" id="heroBg"></div>
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <span class="hero__eyebrow">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 2 15 9l7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z"/></svg>
+      دست‌ساز · تازه · هر روز
+    </span>
+    <h1 class="hero__title" data-edit="brand.title">قنادی <em>پازل</em></h1>
+    <p class="hero__tagline" data-edit="brand.tagline">طعم‌هایی که به‌یاد می‌مانند</p>
+    <button class="hero__cta" id="heroCta">
+      <span>مشاهده منو</span>
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </button>
+  </div>
+  <div class="hero__fade" id="heroFade"></div>
 </header>
 
-<main class="menu" id="menuRoot" aria-label="منو"></main>
+<!-- ===== Menu Section ===== -->
+<main class="menu-section" id="menu">
+  <div class="menu-search">
+    <input type="text" id="searchInput" placeholder="جستجو در منو..." autocomplete="off">
+    <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+  </div>
+  <div class="menu-search-empty" id="searchEmpty">نتیجه‌ای یافت نشد</div>
+  <div class="menu-tabs" id="menuTabs"></div>
+  <div id="menuContainer"></div>
+</main>
 
-<footer class="colophon" aria-label="اطلاعات تماس">
-  <div class="colophon__grid">
-    <div class="contact">
-      <svg class="contact__icon" aria-hidden="true"><use href="#i-pin"/></svg>
-      <span class="contact__label">آدرس</span>
-      <span data-edit="contact.address"></span>
-    </div>
-    <div class="contact">
-      <svg class="contact__icon" aria-hidden="true"><use href="#i-phone"/></svg>
-      <span class="contact__label">تماس</span>
-      <a data-edit="contact.phone" href="#" dir="ltr"></a>
-    </div>
-    <div class="contact">
-      <svg class="contact__icon" aria-hidden="true"><use href="#i-instagram"/></svg>
-      <span class="contact__label">اینستاگرام</span>
-      <a data-edit="contact.instagram" href="#" target="_blank" rel="noopener noreferrer" dir="ltr"></a>
+<!-- ===== Cart FAB ===== -->
+<button class="cart-fab" id="cartFab" aria-label="سبد خرید">
+  <svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+  <span class="cart-fab__badge" id="cartBadge">۰</span>
+</button>
+
+<!-- ===== Product Modal ===== -->
+<div class="modal" id="productModal">
+  <div class="modal__panel">
+    <button class="modal__close" id="productModalClose" aria-label="بستن">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="product-modal__media" id="pmMedia"></div>
+    <div class="product-modal__body">
+      <h3 class="product-modal__name" id="pmName"></h3>
+      <p class="product-modal__desc" id="pmDesc"></p>
+      <div class="product-modal__qty">
+        <button class="qty-btn" id="pmMinus">−</button>
+        <span class="qty-value" id="pmQtyValue">۱</span>
+        <button class="qty-btn" id="pmPlus">+</button>
+      </div>
+      <div class="product-modal__foot">
+        <span class="product-modal__price" id="pmPrice"></span>
+        <button class="btn btn--primary" id="pmAddToCart">افزودن به سبد</button>
+      </div>
     </div>
   </div>
-  <p class="colophon__signature">CAFE PUZZLE · EST. 2024</p>
+</div>
+
+<!-- ===== Cart Modal ===== -->
+<div class="modal" id="cartModal">
+  <div class="modal__panel">
+    <button class="modal__close" id="cartModalClose" aria-label="بستن">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div style="padding:22px 22px 0">
+      <h3 style="font-size:1.1rem;font-weight:700">سبد خرید</h3>
+    </div>
+    <div class="cart-modal__list" id="cartList"></div>
+    <div class="cart-modal__foot" id="cartFoot">
+      <div class="cart-modal__total">
+        <span>مجموع</span>
+        <span id="cartTotal">۰ تومان</span>
+      </div>
+      <div class="cart-modal__table">
+        <label for="tableNumber">شماره میز (اختیاری)</label>
+        <input type="text" id="tableNumber" placeholder="مثلاً ۵" inputmode="numeric">
+      </div>
+      <button class="btn btn--primary btn--block" id="cartSubmit">ثبت سفارش</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Address Modal ===== -->
+<div class="modal" id="addressModal">
+  <div class="modal__panel">
+    <button class="modal__close" id="addressModalClose" aria-label="بستن">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="address-modal__body">
+      <h3 class="address-modal__title">موقعیت ما</h3>
+      <div class="address-modal__text" id="addressModalText" data-edit="contact.address"></div>
+      <div class="address-modal__actions">
+        <a class="btn btn--primary btn--block" id="addressMapLink" target="_blank" rel="noopener">مشاهده در گوگل مپ</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Toast ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer" id="contact">
+  <div class="site-footer__contact">
+    <button class="site-footer__item" data-kind="instagram" data-target="contact.instagram" aria-label="اینستاگرام" title="اینستاگرام">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <button class="site-footer__item" data-kind="phone" data-target="contact.phone" aria-label="تماس" title="تماس">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+    </button>
+    <button class="site-footer__item" data-kind="address" data-target="contact.address" aria-label="لوکیشن" title="لوکیشن">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    </button>
+  </div>
+  <p class="site-footer__address" id="footerAddress" data-edit="contact.address"></p>
+  <p class="site-footer__copy">© برنامه‌نویسی شده توسط <a href="https://pazzelmenu.ir" target="_blank" rel="noopener">دیجی پازل</a></p>
 </footer>
 
 <script>
-(function () {
+(function(){
   'use strict';
 
-  var MENU_URL = window.location.pathname.replace(/menu\.html$/, '') + 'menu.json';
-  var IS_EDITOR = (window.parent !== window);
-  if (IS_EDITOR) {
-    document.body.classList.add('is-editor');
-  }
+  var isEditor = (window.parent && window.parent !== window);
+  if (isEditor) document.body.classList.add('is-editor');
 
-  // ---------- قابلیت‌های قالب از window.__CAPS__ (تزریق‌شده توسط PHP) ----------
-  var CAPS = {};
-  (function () {
-    // ۱. اول از window.__CAPS__ (تزریق PHP)
-    if (Array.isArray(window.__CAPS__)) {
-      window.__CAPS__.forEach(function (c) {
-        if (c) CAPS[c] = true;
-      });
-    }
-    // ۲. اگه نبود، از query string (fallback)
-    if (Object.keys(CAPS).length === 0) {
-      var params = new URLSearchParams(window.location.search);
-      var capsStr = params.get('caps') || '';
-      if (capsStr) {
-        capsStr.split(',').forEach(function (c) {
-          if (c) CAPS[c.trim()] = true;
-        });
-      }
-    }
-    // ۳. اگه هنوز خالی بود، پیش‌فرض: فقط logo
-    if (Object.keys(CAPS).length === 0) {
-      CAPS.logo = true;
-    }
+  var CART_TTL_MS = 10 * 60 * 1000;
+  var SLUG = (function(){
+    var qs = new URLSearchParams(location.search);
+    var s = qs.get('slug');
+    if (s) return s;
+    var m = location.pathname.match(/\/clients\/([^\/]+)\//);
+    return m ? m[1] : 'ghamadi2';
   })();
+  var CART_KEY = 'cart_' + SLUG;
 
+  var DATA = null;
+  var activeTab = 'all';
+  var searchTerm = '';
+  var currentItem = null;
+  var currentQty = 1;
+  var cart = { items: [], updatedAt: 0 };
 
-  // ---------- تبدیل مسیر نسبی تصویر به مطلق ----------
-  function resolveImageUrl(path) {
-    if (!path) return '';
-    // اگه از قبل مطلق بود (http یا /)، همون رو برگردون
-    if (/^(https?:)?\/\//.test(path) || path.startsWith('/')) {
-      return path;
-    }
-    // مسیر نسبی: از /public/ شروع کن
-    // menu.html توی /public/clients/<slug>/ هست
-    var base = window.location.pathname;
-    // /pazzlemenu/public/clients/test/menu.html → /pazzlemenu/public/
-    var publicBase = base.replace(/\/clients\/[^/]+\/.*$/, '/');
-    return publicBase + path;
+  function escapeHtml(s){
+    if (s == null) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
-  // ---------- رندر ----------
-  function renderMenu(data) {
-    // برند
-    var brandTitle = document.querySelector('[data-edit="brand.title"]');
-    var brandTag = document.querySelector('[data-edit="brand.tagline"]');
-    if (brandTitle) brandTitle.textContent = data.brand.title;
-    if (brandTag) brandTag.textContent = data.brand.tagline;
+  function toPersianDigits(s){
+    return String(s).replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+  }
+  function formatPrice(n){
+    var num = Number(n) || 0;
+    var s = num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return toPersianDigits(s) + ' تومان';
+  }
+  function formatPriceShort(n){
+    var num = Number(n) || 0;
+    var s = num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return toPersianDigits(s);
+  }
+  function resolveImg(src){
+    if (!src) return '';
+    if (/^(https?:)?\/\//.test(src) || /^data:/.test(src)) return src;
+    if (src.indexOf('uploads/') === 0) return '../../' + src;
+    return './' + src;
+  }
+  function normalizeSearch(s){
+    if (!s) return '';
+    s = String(s).toLowerCase();
+    s = s.replace(/[\u200c\u200e\u200f]/g, '');
+    s = s.replace(/[ي]/g,'ی').replace(/[ك]/g,'ک').replace(/[ۀة]/g,'ه');
+    s = s.replace(/[\u064B-\u0652]/g, '');
+    s = s.replace(/\s+/g, ' ').trim();
+    return s;
+  }
+  function matchesSearch(item, catTitle){
+    if (!searchTerm) return true;
+    var t = normalizeSearch(searchTerm);
+    var hay = normalizeSearch((item.name||'') + ' ' + (item.desc||'') + ' ' + (item.badge||'') + ' ' + (catTitle||''));
+    return hay.indexOf(t) !== -1;
+  }
+  function showToast(msg){
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('is-visible');
+    setTimeout(function(){ el.classList.remove('is-visible'); }, 2000);
+  }
 
-    // لوگو — فقط اگه قالب پشتیبانی کنه
-    var mastheadMark = document.querySelector('.masthead__mark');
-    var existingLogo = document.querySelector('.masthead__logo');
-    var existingPlaceholder = document.querySelector('.masthead__logo-placeholder');
+  function loadMenu(){
+    fetch('./menu.json').then(function(r){ return r.json(); }).then(function(data){
+      DATA = data;
+      renderBrand(data);
+      renderFooter(data);
+      renderTabs();
+      renderMenu();
+      updateBadge();
+      updateCardQtyBadges();
+    }).catch(function(err){
+      console.error('menu load error', err);
+    });
+  }
 
-    if (mastheadMark) mastheadMark.remove();
-    if (existingLogo) existingLogo.remove();
-    if (existingPlaceholder) existingPlaceholder.remove();
-
-    if (CAPS.logo || data.brand.logo) {
-      var logoEl;
-      if (data.brand.logo) {
-        logoEl = document.createElement('div');
-        logoEl.className = 'masthead__logo';
-        var logoImg = document.createElement('img');
-        logoImg.src = resolveImageUrl(data.brand.logo);
-        logoImg.alt = data.brand.title || 'لوگو';
-        logoImg.setAttribute('data-edit', 'brand.logo');
-        logoEl.appendChild(logoImg);
+  function renderBrand(data){
+    var b = data.brand || {};
+    var navTitle = document.getElementById('navTitle');
+    navTitle.textContent = b.title || '';
+    document.querySelectorAll('[data-edit="brand.title"]').forEach(function(el){
+      if (el.tagName === 'H1' && el.classList.contains('hero__title')) {
+        el.innerHTML = '';
+        el.appendChild(document.createTextNode(b.title || ''));
       } else {
-        logoEl = document.createElement('div');
-        logoEl.className = 'masthead__logo-placeholder';
-        logoEl.setAttribute('data-edit', 'brand.logo');
-        logoEl.textContent = 'لوگو';
+        el.textContent = b.title || '';
       }
-      var masthead = document.querySelector('.masthead');
-      if (masthead) masthead.insertBefore(logoEl, masthead.firstChild);
-    } else {
-      // اگه قالب لوگو نداره، آیکون SVG پیش‌فرض رو برگردون
-      var mark = document.createElement('span');
-      mark.className = 'masthead__mark';
-      mark.setAttribute('aria-hidden', 'true');
-      mark.innerHTML = '<svg><use href="#i-puzzle"/></svg>';
-      var masthead2 = document.querySelector('.masthead');
-      if (masthead2) masthead2.insertBefore(mark, masthead2.firstChild);
+    });
+    document.querySelectorAll('[data-edit="brand.tagline"]').forEach(function(el){ el.textContent = b.tagline || ''; });
+    // Nav logo
+    var navLogo = document.getElementById('navLogo');
+    if (b.logo) {
+      var img = new Image();
+      img.onload = function(){ navLogo.innerHTML = '<img src="' + resolveImg(b.logo) + '" alt="">'; };
+      img.src = resolveImg(b.logo);
     }
+    // Hero background: hero_image or logo fallback
+    var heroSrcBg = b.hero_image || b.logo;
+    if (heroSrcBg) {
+      document.getElementById('heroBg').style.backgroundImage = 'url(' + resolveImg(heroSrcBg) + ')';
+    }
+    document.title = (b.title || 'منو') + ' | منوی دیجیتال';
+  }
 
-    // تماس
-    var addr = document.querySelector('[data-edit="contact.address"]');
-    var phone = document.querySelector('[data-edit="contact.phone"]');
-    var insta = document.querySelector('[data-edit="contact.instagram"]');
-    if (addr) addr.textContent = data.contact.address;
-    if (phone) { phone.textContent = data.contact.phone; phone.href = 'tel:' + data.contact.phone; }
-    if (insta) { insta.textContent = data.contact.instagram; insta.href = 'https://instagram.com/' + data.contact.instagram.replace('@',''); }
+  function renderFooter(data){
+    var c = data.contact || {};
+    document.getElementById('footerAddress').textContent = c.address || '';
+    document.getElementById('addressModalText').textContent = c.address || '';
+    var mapLink = document.getElementById('addressMapLink');
+    if (c.location_url) {
+      mapLink.href = c.location_url;
+      mapLink.style.display = 'inline-flex';
+    } else {
+      mapLink.style.display = 'none';
+    }
+  }
 
-    // دسته‌ها
-    var root = document.getElementById('menuRoot');
-    root.innerHTML = '';
+  function renderTabs(){
+    var tabsEl = document.getElementById('menuTabs');
+    tabsEl.innerHTML = '';
+    var all = document.createElement('button');
+    all.className = 'menu-tab active';
+    all.textContent = 'همه';
+    all.setAttribute('data-tab','all');
+    tabsEl.appendChild(all);
+    (DATA.categories || []).forEach(function(c){
+      var btn = document.createElement('button');
+      btn.className = 'menu-tab';
+      btn.textContent = c.title || '';
+      btn.setAttribute('data-tab', c.id);
+      btn.setAttribute('data-edit', 'category.' + c.id + '.title');
+      tabsEl.appendChild(btn);
+    });
+  }
 
-    data.categories.forEach(function (cat, ci) {
+  function renderMenu(){
+    var container = document.getElementById('menuContainer');
+    container.innerHTML = '';
+    var anyVisible = false;
+    (DATA.categories || []).forEach(function(cat){
+      if (activeTab !== 'all' && String(cat.id) !== String(activeTab)) return;
+      var items = (cat.items || []).filter(function(it){ return matchesSearch(it, cat.title); });
+      if (!items.length) return;
+      anyVisible = true;
+
       var section = document.createElement('section');
-      section.className = 'category';
-      section.setAttribute('data-category-index', ci);
-      section.setAttribute('data-category-index', ci);
+      section.className = 'menu-category';
+      section.setAttribute('data-cat-id', cat.id);
 
       var head = document.createElement('div');
-      head.className = 'category__head';
-
-      // drag handle (فقط در حالت ویرایشگر)
-      if (IS_EDITOR) {
-        var handle = document.createElement('span');
-        handle.className = 'drag-handle';
-        handle.setAttribute('draggable', 'true');
-        handle.setAttribute('data-drag-type', 'category');
-        handle.setAttribute('data-category-index', ci);
-        handle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg>';
-        head.appendChild(handle);
-      }
-
-      // تصویر دسته — فقط اگه قالب پشتیبانی کنه
-      if (CAPS.category || cat.image) {
-        var catImgEl;
-        if (cat.image) {
-          catImgEl = document.createElement('img');
-          catImgEl.className = 'category__image';
-          catImgEl.src = resolveImageUrl(cat.image);
-          catImgEl.alt = cat.title || '';
-          catImgEl.loading = 'lazy';
-          catImgEl.setAttribute('data-edit', 'categories.' + ci + '.image');
-        } else {
-          catImgEl = document.createElement('div');
-          catImgEl.className = 'category__image-placeholder';
-          catImgEl.setAttribute('data-edit', 'categories.' + ci + '.image');
-          catImgEl.textContent = 'تصویر';
-        }
-        head.appendChild(catImgEl);
-      }
-
-      var marker = document.createElement('span');
-      marker.className = 'category__marker';
-      marker.setAttribute('aria-hidden', 'true');
-      head.appendChild(marker);
-
+      head.className = 'menu-category__head';
       var titleEl = document.createElement('h2');
-      titleEl.className = 'category__title';
-      titleEl.setAttribute('data-edit', 'categories.' + ci + '.title');
+      titleEl.className = 'menu-category__title';
       titleEl.textContent = cat.title || '';
+      titleEl.setAttribute('data-edit','category.' + cat.id + '.title');
       head.appendChild(titleEl);
-
-      var subEl = document.createElement('span');
-      subEl.className = 'category__subtitle';
-      subEl.setAttribute('data-edit', 'categories.' + ci + '.subtitle');
-      subEl.textContent = cat.subtitle || '';
-      head.appendChild(subEl);
-
+      if (cat.subtitle) {
+        var subEl = document.createElement('span');
+        subEl.className = 'menu-category__subtitle';
+        subEl.textContent = cat.subtitle;
+        subEl.setAttribute('data-edit','category.' + cat.id + '.subtitle');
+        head.appendChild(subEl);
+      }
       section.appendChild(head);
 
-      var ul = document.createElement('ul');
-      ul.className = 'category__list';
+      var grid = document.createElement('div');
+      grid.className = 'menu-grid';
 
-      cat.items.forEach(function (item, ii) {
-        var li = document.createElement('li');
-        li.className = 'item';
-        li.setAttribute('data-category-index', ci);
-        li.setAttribute('data-item-index', ii);
-        li.setAttribute('data-category-index', ci);
-        li.setAttribute('data-item-index', ii);
+      items.forEach(function(it){
+        var card = document.createElement('article');
+        card.className = 'item-card';
+        card.setAttribute('data-item-id', it.id);
+        card.setAttribute('data-action', 'open-product');
+        card.setAttribute('data-id', it.id);
 
-        // drag handle (فقط در حالت ویرایشگر)
-        if (IS_EDITOR) {
-          var itemHandle = document.createElement('span');
-          itemHandle.className = 'drag-handle';
-          itemHandle.setAttribute('draggable', 'true');
-          itemHandle.setAttribute('data-drag-type', 'item');
-          itemHandle.setAttribute('data-category-index', ci);
-          itemHandle.setAttribute('data-item-index', ii);
-          itemHandle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg>';
-          li.appendChild(itemHandle);
+        var media = document.createElement('div');
+        media.className = 'item-card__media';
+        if (it.image) {
+          var im = document.createElement('img');
+          im.src = resolveImg(it.image);
+          im.alt = it.name || '';
+          im.loading = 'lazy';
+          im.setAttribute('data-edit','item.' + it.id + '.image');
+          media.appendChild(im);
+        } else {
+          media.innerHTML = '<svg class="ico item-card__media-placeholder" viewBox="0 0 24 24"><path d="M12 2c0 4-4 6-4 10a4 4 0 0 0 8 0c0-4-4-6-4-10Z"/><path d="M9 20h6"/></svg>';
         }
-
-        // تصویر محصول — فقط اگه قالب پشتیبانی کنه
-        if (CAPS.product || item.image) {
-          li.classList.add('item--with-image');
-          var itemImgEl;
-          if (item.image) {
-            itemImgEl = document.createElement('img');
-            itemImgEl.className = 'item__image';
-            itemImgEl.src = resolveImageUrl(item.image);
-            itemImgEl.alt = item.name || '';
-            itemImgEl.loading = 'lazy';
-            itemImgEl.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.image');
-          } else {
-            itemImgEl = document.createElement('div');
-            itemImgEl.className = 'item__image-placeholder';
-            itemImgEl.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.image');
-            itemImgEl.textContent = 'عکس';
-          }
-          li.appendChild(itemImgEl);
+        if (it.badge) {
+          var bdg = document.createElement('span');
+          bdg.className = 'item-card__badge' +
+            (it.badge.indexOf('پیشنهاد') !== -1 || it.badge.indexOf('ویژه') !== -1 ? ' item-card__badge--accent' : '') +
+            (it.badge.indexOf('پرفروش') !== -1 || it.badge.indexOf('محبوب') !== -1 ? ' item-card__badge--hot' : '') +
+            (it.badge.indexOf('جدید') !== -1 ? ' item-card__badge--new' : '');
+          bdg.textContent = it.badge;
+          bdg.setAttribute('data-edit','item.' + it.id + '.badge');
+          media.appendChild(bdg);
         }
+        var qb = document.createElement('span');
+        qb.className = 'item-card__qty-badge';
+        qb.setAttribute('data-qty-for', it.id);
+        media.appendChild(qb);
+        card.appendChild(media);
 
-        var nameSpan = document.createElement('span');
-        nameSpan.className = 'item__name';
-        nameSpan.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.name');
-        nameSpan.textContent = item.name;
+        var body = document.createElement('div');
+        body.className = 'item-card__body';
 
-        if (item.badge) {
-          var badge = document.createElement('span');
-          badge.className = 'item__badge';
-          badge.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.badge');
-          badge.textContent = item.badge;
-          nameSpan.appendChild(document.createTextNode(' '));
-          nameSpan.appendChild(badge);
-        }
+        var headRow = document.createElement('div');
+        headRow.className = 'item-card__head';
 
-        var priceSpan = document.createElement('span');
-        priceSpan.className = 'item__price';
-        priceSpan.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.price');
-        priceSpan.textContent = item.price;
+        var nm = document.createElement('h3');
+        nm.className = 'item-card__name';
+        nm.textContent = it.name || '';
+        nm.setAttribute('data-edit','item.' + it.id + '.name');
+        headRow.appendChild(nm);
 
-        var descSpan = document.createElement('span');
-        descSpan.className = 'item__desc';
-        descSpan.setAttribute('data-edit', 'categories.' + ci + '.items.' + ii + '.desc');
-        descSpan.textContent = item.desc;
+        var pr = document.createElement('span');
+        pr.className = 'item-card__price';
+        pr.setAttribute('data-edit','item.' + it.id + '.price');
+        pr.textContent = formatPriceShort(it.price);
+        headRow.appendChild(pr);
 
-        li.appendChild(nameSpan);
-        li.appendChild(priceSpan);
-        li.appendChild(descSpan);
-        ul.appendChild(li);
+        body.appendChild(headRow);
+
+        var desc = document.createElement('p');
+        desc.className = 'item-card__desc';
+        desc.textContent = it.desc || '';
+        desc.setAttribute('data-edit','item.' + it.id + '.desc');
+        body.appendChild(desc);
+
+        card.appendChild(body);
+        grid.appendChild(card);
       });
 
-      section.appendChild(ul);
-      root.appendChild(section);
+      section.appendChild(grid);
+      container.appendChild(section);
     });
 
-    // فعال‌سازی ویرایشگر
-    if (IS_EDITOR) {
-      bindEditor();
+    document.getElementById('searchEmpty').style.display = anyVisible ? 'none' : 'block';
+    updateCardQtyBadges();
+  }
+
+  function loadCart(){
+    try {
+      var raw = localStorage.getItem(CART_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.items || !parsed.updatedAt) return;
+      if (Date.now() - parsed.updatedAt > CART_TTL_MS) {
+        localStorage.removeItem(CART_KEY);
+        return;
+      }
+      cart = parsed;
+    } catch(e){}
+  }
+  function saveCart(){
+    cart.updatedAt = Date.now();
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch(e){}
+  }
+  function cartTotalQty(){
+    return cart.items.reduce(function(s,it){ return s + (it.quantity||0); }, 0);
+  }
+  function cartTotalPrice(){
+    return cart.items.reduce(function(s,it){ return s + (it.price||0)*(it.quantity||0); }, 0);
+  }
+  function updateBadge(){
+    var b = document.getElementById('cartBadge');
+    var q = cartTotalQty();
+    if (q > 0) {
+      b.textContent = toPersianDigits(q);
+      b.classList.add('is-visible');
+    } else {
+      b.classList.remove('is-visible');
+    }
+  }
+  function updateCardQtyBadges(){
+    document.querySelectorAll('.item-card__qty-badge').forEach(function(el){
+      var id = Number(el.getAttribute('data-qty-for'));
+      var found = cart.items.filter(function(it){ return it.id === id; });
+      var qty = found.length ? found[0].quantity : 0;
+      if (qty > 0) {
+        el.textContent = toPersianDigits(qty);
+        el.classList.add('is-visible');
+      } else {
+        el.classList.remove('is-visible');
+      }
+    });
+  }
+  function addToCart(item, qty){
+    if (isEditor) return;
+    var existing = cart.items.filter(function(it){ return it.id === item.id; });
+    if (existing.length) {
+      existing[0].quantity += qty;
+    } else {
+      cart.items.push({ id: item.id, name: item.name, price: item.price, image: item.image || '', quantity: qty });
+    }
+    saveCart();
+    updateBadge();
+    updateCardQtyBadges();
+    showToast('به سبد اضافه شد');
+  }
+  function updateCartItemQty(id, delta){
+    var idx = -1;
+    for (var i=0;i<cart.items.length;i++){ if (cart.items[i].id === id){ idx = i; break; } }
+    if (idx === -1) return;
+    cart.items[idx].quantity += delta;
+    if (cart.items[idx].quantity <= 0) cart.items.splice(idx,1);
+    saveCart();
+    updateBadge();
+    updateCardQtyBadges();
+    renderCartModal();
+  }
+  function renderCartModal(){
+    var listEl = document.getElementById('cartList');
+    var footEl = document.getElementById('cartFoot');
+    if (!cart.items.length) {
+      listEl.innerHTML = '<div class="cart-modal__empty">سبد خرید خالی است</div>';
+      footEl.style.display = 'none';
+      return;
+    }
+    footEl.style.display = 'block';
+    listEl.innerHTML = '';
+    cart.items.forEach(function(it){
+      var row = document.createElement('div');
+      row.className = 'cart-item';
+      row.innerHTML =
+        '<div class="cart-item__thumb">' + (it.image ? '<img src="' + escapeHtml(resolveImg(it.image)) + '" alt="">' : '') + '</div>' +
+        '<div class="cart-item__info">' +
+          '<div class="cart-item__name">' + escapeHtml(it.name) + '</div>' +
+          '<div class="cart-item__price">' + escapeHtml(formatPrice(it.price)) + '</div>' +
+        '</div>' +
+        '<div class="cart-item__qty">' +
+          '<button class="cart-item__qty-btn" data-action="cart-dec" data-id="' + it.id + '">−</button>' +
+          '<span class="cart-item__qty-val">' + escapeHtml(toPersianDigits(it.quantity)) + '</span>' +
+          '<button class="cart-item__qty-btn" data-action="cart-inc" data-id="' + it.id + '">+</button>' +
+        '</div>';
+      listEl.appendChild(row);
+    });
+    document.getElementById('cartTotal').textContent = formatPrice(cartTotalPrice());
+  }
+
+  function openModal(id){ document.getElementById(id).classList.add('is-open'); }
+  function closeModal(id){ document.getElementById(id).classList.remove('is-open'); }
+
+  function updateProductModalPrice(){
+    if (!currentItem) return;
+    var total = (Number(currentItem.price) || 0) * currentQty;
+    document.getElementById('pmPrice').textContent = formatPrice(total);
+  }
+
+  function openProductModal(id){
+    var item = null;
+    (DATA.categories || []).forEach(function(c){
+      (c.items || []).forEach(function(it){ if (it.id === id) item = it; });
+    });
+    if (!item) return;
+    currentItem = item;
+    currentQty = 1;
+    var media = document.getElementById('pmMedia');
+    media.innerHTML = item.image ? '<img src="' + escapeHtml(resolveImg(item.image)) + '" alt="">' : '';
+    document.getElementById('pmName').textContent = item.name || '';
+    document.getElementById('pmDesc').textContent = item.desc || '';
+    document.getElementById('pmQtyValue').textContent = toPersianDigits(1);
+    updateProductModalPrice();
+    openModal('productModal');
+  }
+
+  function submitOrder(){
+    if (!cart.items.length) return;
+    var btn = document.getElementById('cartSubmit');
+    btn.disabled = true;
+    btn.textContent = 'در حال ثبت...';
+    var table = document.getElementById('tableNumber').value.trim();
+    var payload = {
+      table_number: table,
+      items: cart.items.map(function(it){ return { id: it.id, quantity: it.quantity }; })
+    };
+    fetch('../../api/orders.php?slug=' + encodeURIComponent(SLUG), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if (res && res.success) {
+        showToast('سفارش با موفقیت ثبت شد');
+        cart = { items: [], updatedAt: Date.now() };
+        saveCart();
+        updateBadge();
+        updateCardQtyBadges();
+        renderCartModal();
+        closeModal('cartModal');
+      } else {
+        showToast((res && res.message) || 'خطا در ثبت سفارش');
+      }
+    }).catch(function(){
+      showToast('خطا در ارتباط با سرور');
+    }).finally(function(){
+      btn.disabled = false;
+      btn.textContent = 'ثبت سفارش';
+    });
+  }
+
+  function handleFooterAction(kind, target){
+    if (isEditor) {
+      window.parent.postMessage({ type: 'edit-start', editId: target }, '*');
+      return;
+    }
+    var c = (DATA && DATA.contact) || {};
+    if (kind === 'instagram') {
+      var u = (c.instagram || '').replace(/^@/, '');
+      if (u) window.open('https://instagram.com/' + encodeURIComponent(u), '_blank');
+    } else if (kind === 'phone') {
+      var digits = (c.phone || '').replace(/[^\d+]/g, '');
+      if (digits) window.location.href = 'tel:' + digits;
+    } else if (kind === 'address') {
+      openModal('addressModal');
     }
   }
 
-  // ---------- ویرایشگر ----------
-  function bindEditor() {
-    document.querySelectorAll('[data-edit]').forEach(function (el) {
-      el.style.cursor = 'pointer';
-      el.title = 'برای ویرایش کلیک کنید';
+  document.addEventListener('click', function(e){
+    var t = e.target;
 
-      el.addEventListener('mouseenter', function () {
-        el.style.outline = '2px dashed #0071e3';
-        el.style.outlineOffset = '4px';
-        el.style.borderRadius = '4px';
-      });
-
-      el.addEventListener('mouseleave', function () {
-        el.style.outline = '';
-      });
-
-      el.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-
-        var editId = el.getAttribute('data-edit');
-        var text = el.textContent.trim();
-
-        var badge = el.querySelector('.item__badge');
-        if (badge) {
-          text = el.textContent.replace(badge.textContent, '').trim();
-        }
-
-        document.querySelectorAll('[data-edit]').forEach(function (x) {
-          x.style.outline = '';
-        });
-        el.style.outline = '2px solid #0071e3';
-        el.style.outlineOffset = '4px';
-
-        var menu = window.__menuData;
-        if (!menu) return;
-
-        // تشخیص کلیک روی تصویر (لوگو، تصویر دسته، تصویر محصول)
-        if (editId === 'brand.logo' || /\.image$/.test(editId)) {
-          window.parent.postMessage({
-            type: 'edit-image',
-            target: editId
-          }, '*');
-          return;
-        }
-
-        // item
-        var m = editId.match(/^categories\.(\d+)\.items\.(\d+)/);
-        if (m) {
-          var ci = parseInt(m[1], 10);
-          var ii = parseInt(m[2], 10);
-          var item = menu.categories[ci] && menu.categories[ci].items[ii];
-          if (!item) return;
-          window.parent.postMessage({
-            type: 'edit-item',
-            editId: editId,
-            categoryIndex: ci,
-            itemIndex: ii,
-            item: {
-              name: item.name || '',
-              price: item.price || '',
-              desc: item.desc || '',
-              badge: item.badge || '',
-              image: item.image || ''
-            }
-          }, '*');
-          return;
-        }
-
-        // category
-        var mc = editId.match(/^categories\.(\d+)\.(title|subtitle|image)$/);
-        if (mc) {
-          var ci2 = parseInt(mc[1], 10);
-          var cat = menu.categories[ci2];
-          if (!cat) return;
-          window.parent.postMessage({
-            type: 'edit-category',
-            editId: editId,
-            categoryIndex: ci2,
-            category: {
-              title: cat.title || '',
-              subtitle: cat.subtitle || '',
-              image: cat.image || ''
-            }
-          }, '*');
-          return;
-        }
-
-        // brand / contact
-        window.parent.postMessage({
-          type: 'edit-field',
-          editId: editId,
-          text: text
-        }, '*');
-      });
-    });
-  }
-
-
-  // ---------- Reveal on scroll (IntersectionObserver) ----------
-  function initReveal() {
-    var sections = document.querySelectorAll('.category');
-    if (!sections.length) return;
-
-    if (!('IntersectionObserver' in window)) {
-      // fallback: همه رو visible کن
-      sections.forEach(function (s) { s.classList.add('is-visible'); });
+    var tab = t.closest ? t.closest('.menu-tab') : null;
+    if (tab) {
+      activeTab = tab.getAttribute('data-tab');
+      document.querySelectorAll('.menu-tab').forEach(function(b){ b.classList.remove('active'); });
+      tab.classList.add('active');
+      renderMenu();
       return;
     }
 
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      rootMargin: '0px 0px -10% 0px',
-      threshold: 0.05
-    });
-
-    sections.forEach(function (s) { observer.observe(s); });
-  }
-
-// ---------- بارگذاری ----------
-
-
-  // ---------- Drag & Drop با Pointer Events (ماوس + تاچ) ----------
-  function initDragDrop() {
-    if (!IS_EDITOR) return;
-    if (window.__dragDropInitialized) return;
-    window.__dragDropInitialized = true;
-
-    var dragState = null;
-
-    // pointerdown — از handle شروع می‌شه
-    document.addEventListener('pointerdown', function (e) {
-      var handle = e.target.closest('.drag-handle');
-      if (!handle) return;
-      if (e.button !== 0 && e.pointerType === 'mouse') return; // فقط کلیک چپ
-
-      // preventDefault فقط برای ماوس (تاچ با touch-action: none مدیریت می‌شه)
-      if (e.pointerType === 'mouse') {
-        e.preventDefault();
-      }
-      var type = handle.getAttribute('data-drag-type');
-      var ci = parseInt(handle.getAttribute('data-category-index'), 10);
-      var ii = handle.getAttribute('data-item-index');
-      var target = type === 'category' ? handle.closest('.category') : handle.closest('.item');
-      if (!target) return;
-
-      dragState = {
-        type: type,
-        categoryIndex: ci,
-        itemIndex: ii !== null ? parseInt(ii, 10) : null,
-        target: target,
-        startX: e.clientX,
-        startY: e.clientY
-      };
-
-      target.classList.add('dragging');
-      handle.setPointerCapture(e.pointerId);
-    });
-
-    // pointermove — پیدا کردن drop target
-    document.addEventListener('pointermove', function (e) {
-      if (!dragState) return;
-      // preventDefault فقط برای ماوس
-      if (e.pointerType === 'mouse') {
-        e.preventDefault();
-      }
-
-      // ==== Auto-Scroll ====
-      var EDGE = 80;       // فاصله از لبه (px)
-      var MAX_SPEED = 15;  // حداکثر سرعت (px/frame)
-      var y = e.clientY;
-      var h = window.innerHeight;
-
-      if (y < EDGE) {
-        // نزدیک بالا → اسکرول به بالا
-        var ratio = (EDGE - y) / EDGE;
-        window.scrollBy(0, -Math.max(1, Math.round(MAX_SPEED * ratio)));
-      } else if (y > h - EDGE) {
-        // نزدیک پایین → اسکرول به پایین
-        var ratio2 = (y - (h - EDGE)) / EDGE;
-        window.scrollBy(0, Math.max(1, Math.round(MAX_SPEED * ratio2)));
-      }
-
-      // ==== پیدا کردن drop target ====
-      var el = document.elementFromPoint(e.clientX, e.clientY);
-      if (!el) return;
-
-      var dropEl = dragState.type === 'category' ? el.closest('.category') : el.closest('.item');
-      if (!dropEl) return;
-      if (dropEl === dragState.target) return;
-
-      document.querySelectorAll('.drag-over').forEach(function (x) { x.classList.remove('drag-over'); });
-      dropEl.classList.add('drag-over');
-      dragState.dropEl = dropEl;
-    });
-
-    // pointerup — اجرای drop
-    document.addEventListener('pointerup', function (e) {
-      if (!dragState) return;
-      if (e.pointerType === 'mouse') {
-        e.preventDefault();
-      }
-
-      var dropEl = dragState.dropEl;
-      if (dropEl && dropEl !== dragState.target) {
-        var allCats = Array.from(document.querySelectorAll('.category'));
-        if (dragState.type === 'category') {
-          var toIndex = allCats.indexOf(dropEl);
-          if (toIndex >= 0 && toIndex !== dragState.categoryIndex) {
-            window.parent.postMessage({ type: 'reorder-categories', from: dragState.categoryIndex, to: toIndex }, '*');
-          }
-        } else {
-          var cat = dropEl.closest('.category');
-          var toCat = allCats.indexOf(cat);
-          var items = Array.from(cat.querySelectorAll('.item'));
-          var toItem = items.indexOf(dropEl);
-          if (dragState.categoryIndex === toCat && dragState.itemIndex !== toItem) {
-            window.parent.postMessage({ type: 'reorder-items', categoryIndex: dragState.categoryIndex, from: dragState.itemIndex, to: toItem }, '*');
-          }
+    var card = t.closest ? t.closest('.item-card') : null;
+    if (card) {
+      if (!isEditor) {
+        openProductModal(Number(card.getAttribute('data-id')));
+      } else {
+        var nameEl = t.closest('.item-card__name');
+        if (nameEl) {
+          window.parent.postMessage({ type: 'edit-start', editId: nameEl.getAttribute('data-edit') }, '*');
         }
       }
+      return;
+    }
 
-      // پاک کردن
-      document.querySelectorAll('.dragging').forEach(function (x) { x.classList.remove('dragging'); });
-      document.querySelectorAll('.drag-over').forEach(function (x) { x.classList.remove('drag-over'); });
-      dragState = null;
-    });
+    var footerBtn = t.closest ? t.closest('.site-footer__item') : null;
+    if (footerBtn) {
+      handleFooterAction(footerBtn.getAttribute('data-kind'), footerBtn.getAttribute('data-target'));
+      return;
+    }
 
-    // pointercancel
-    document.addEventListener('pointercancel', function () {
-      document.querySelectorAll('.dragging').forEach(function (x) { x.classList.remove('dragging'); });
-      document.querySelectorAll('.drag-over').forEach(function (x) { x.classList.remove('drag-over'); });
-      dragState = null;
-    });
-  }
+    var addr = t.closest ? t.closest('.site-footer__address') : null;
+    if (addr) {
+      if (isEditor) window.parent.postMessage({ type: 'edit-start', editId: 'contact.address' }, '*');
+      else openModal('addressModal');
+      return;
+    }
 
-  fetch(MENU_URL + (MENU_URL.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now())
-    .then(function (r) { return r.json(); })
-    .then(function (data) {
-      window.__menuData = data;
-      renderMenu(data);
-      initReveal();
-      initDragDrop();
-    })
-    .catch(function (err) {
-      console.error('خطا در بارگذاری منو:', err);
-      document.getElementById('menuRoot').innerHTML =
-        '<p style="text-align:center;color:#f00;">خطا در بارگذاری منو</p>';
-    });
+    var cartDec = t.closest ? t.closest('[data-action="cart-dec"]') : null;
+    if (cartDec) { updateCartItemQty(Number(cartDec.getAttribute('data-id')), -1); return; }
+    var cartInc = t.closest ? t.closest('[data-action="cart-inc"]') : null;
+    if (cartInc) { updateCartItemQty(Number(cartInc.getAttribute('data-id')), 1); return; }
 
-  // گوش دادن به پیام ذخیره
-  window.addEventListener('message', function (e) {
-    if (e.data && e.data.type === 'saved') {
-      location.reload();
+    if (t.classList && t.classList.contains('modal') && t.classList.contains('is-open')) {
+      t.classList.remove('is-open');
     }
   });
+
+  document.getElementById('cartFab').addEventListener('click', function(){
+    if (isEditor) return;
+    renderCartModal();
+    openModal('cartModal');
+  });
+  document.getElementById('productModalClose').addEventListener('click', function(){ closeModal('productModal'); });
+  document.getElementById('cartModalClose').addEventListener('click', function(){ closeModal('cartModal'); });
+  document.getElementById('addressModalClose').addEventListener('click', function(){ closeModal('addressModal'); });
+
+  document.getElementById('pmMinus').addEventListener('click', function(){
+    if (currentQty > 1) {
+      currentQty--;
+      document.getElementById('pmQtyValue').textContent = toPersianDigits(currentQty);
+      updateProductModalPrice();
+    }
+  });
+  document.getElementById('pmPlus').addEventListener('click', function(){
+    currentQty++;
+    document.getElementById('pmQtyValue').textContent = toPersianDigits(currentQty);
+    updateProductModalPrice();
+  });
+  document.getElementById('pmAddToCart').addEventListener('click', function(){
+    if (currentItem) { addToCart(currentItem, currentQty); closeModal('productModal'); }
+  });
+  document.getElementById('cartSubmit').addEventListener('click', submitOrder);
+
+  var searchTimer = null;
+  document.getElementById('searchInput').addEventListener('input', function(e){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){
+      searchTerm = e.target.value || '';
+      renderMenu();
+    }, 250);
+  });
+
+  document.getElementById('heroCta').addEventListener('click', function(e){
+    e.preventDefault();
+    var target = document.getElementById('menu');
+    if (!target) return;
+    var y = target.getBoundingClientRect().top + window.pageYOffset - 40;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+
+  var navbar = document.getElementById('navbar');
+  var heroFade = document.getElementById('heroFade');
+  var hero = document.getElementById('hero');
+  window.addEventListener('scroll', function(){
+    var sy = window.pageYOffset || document.documentElement.scrollTop;
+    if (sy > 80) navbar.classList.add('is-scrolled');
+    else navbar.classList.remove('is-scrolled');
+    var hh = hero.offsetHeight || 600;
+    var op = Math.min(1, sy / (hh * 0.5));
+    heroFade.style.opacity = op;
+  }, { passive: true });
+
+  loadCart();
+  loadMenu();
 })();
 </script>
+
+<script src="../../assets/js/theme-editor-hooks.js"></script>
 </body>
 </html>

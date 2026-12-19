@@ -213,43 +213,34 @@ document.addEventListener('DOMContentLoaded', function () {
     cafe: {
       title: 'کافه',
       items: [
-        { name: 'دمو ۱', file: 'demo/cafe1.html' },
-        { name: 'دمو ۲', file: 'demo/cafe2.html' }
+        { name: 'دمو ۱', file: 'clients/_demo_cafe3/menu.html' }
       ]
     },
     restoran: {
       title: 'رستوران',
       items: [
-        { name: 'دمو ۱', file: 'demo/restoran1.html' }
+        { name: 'دمو ۱', file: 'clients/_demo_restoran1/menu.html' }
       ]
     },
     fastfood: {
       title: 'فست‌فود',
       items: [
-        { name: 'دمو ۱', file: 'demo/fastfood1.html' },
-        { name: 'دمو ۲', file: 'demo/fastfood2.html' },
-        { name: 'دمو ۳', file: 'demo/pizza1.html' }
+        { name: 'دمو ۱', file: 'clients/_demo_fastfood1/menu.html' },
+        { name: 'دمو ۲', file: 'clients/_demo_fastfood2/menu.html' },
+        { name: 'دمو ۳', file: 'clients/_demo_pizza1/menu.html' }
       ]
     },
     fitnes: {
       title: 'باشگاه',
       items: [
-        { name: 'دمو ۱', file: 'demo/fitnes1.html' },
-        { name: 'دمو ۲', file: 'demo/fitnes2.html' }
+        { name: 'دمو ۱', file: 'clients/_demo_fitnes2/menu.html' }
       ]
     },
     ghamadi: {
       title: 'قنادی',
       items: [
-        { name: 'دمو ۱', file: 'demo/ghamadi1.html' },
-        { name: 'دمو ۲', file: 'demo/ghamadi2.html' }
-      ]
-    },
-    hotel: {
-      title: 'هتل',
-      items: [
-        { name: 'دمو ۱', file: 'demo/hotel1.html' },
-        { name: 'دمو ۲', file: 'demo/hotel2.html' }
+        { name: 'دمو ۱', file: 'clients/_demo_ghamadi1/menu.html' },
+        { name: 'دمو ۲', file: 'clients/_demo_ghamadi2/menu.html' }
       ]
     }
   };

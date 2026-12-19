@@ -1,17 +1,19 @@
 {
-    "code": "fitnes1",
-    "name": "باشگاه ۱",
-    "category": "fitnes",
-    "capabilities": {
-        "logo": true,
-        "category_images": true,
-        "item_images": false,
-        "dark_mode": false
-    },
-    "colors": {
-        "ink": "#4a3a2e",
-        "amber": "#b8925a",
-        "sand": "#e5bf89",
-        "cream": "#faf6ec"
-    }
+  "code": "fitnes1",
+  "name": "باشگاه پازل (Fitnes 1)",
+  "category": "fitnes",
+  "capabilities": {
+    "logo": true,
+    "category_images": false,
+    "item_images": true,
+    "dark_mode": false
+  },
+  "colors": {
+    "ink": "#4a3a2e",
+    "deep": "#6f5849",
+    "tan": "#a78b71",
+    "gold": "#e5bf89",
+    "cream": "#f6ebce",
+    "bg": "#faf6ec"
+  }
 }

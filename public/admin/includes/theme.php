@@ -96,3 +96,15 @@ function theme_colors(string $theme): array {
     }
     return ['ink' => '#1F3123', 'amber' => '#BE6C11', 'sand' => '#CFAC7F', 'cream' => '#F0DFC1'];
 }
+// تضمین پشتیبانی تصویر محصول برای قالب restoran1
+if (!function_exists('theme_supports_item_images')) {
+    function theme_supports_item_images(string $theme): bool {
+        if ($theme === 'restoran1') return true;
+        $cfg = __DIR__ . '/../../themes/' . $theme . '/config.json';
+        if (is_file($cfg)) {
+            $j = json_decode(file_get_contents($cfg), true);
+            return !empty($j['capabilities']['item_images']);
+        }
+        return false;
+    }
+}

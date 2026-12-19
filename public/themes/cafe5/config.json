@@ -1,0 +1,19 @@
+{
+  "code": "cafe5",
+  "name": "Cafe 5 (Japandi)",
+  "category": "cafe",
+  "capabilities": {
+    "logo": true,
+    "category_images": false,
+    "item_images": true,
+    "dark_mode": false
+  },
+  "colors": {
+    "bg": "#faf8f5",
+    "surface": "#ffffff",
+    "ink": "#2b2b2b",
+    "moss": "#5a6b4a",
+    "mustard": "#c8a85a",
+    "sand": "#e8e2d8"
+  }
+}

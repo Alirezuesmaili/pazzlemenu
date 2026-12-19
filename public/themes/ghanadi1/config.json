@@ -1,0 +1,17 @@
+{
+  "code": "ghanadi1",
+  "name": "قنادی ۱",
+  "category": "ghamadi",
+  "capabilities": {
+    "logo": true,
+    "category_images": false,
+    "item_images": true,
+    "dark_mode": false
+  },
+  "colors": {
+    "ink": "#5A3A3A",
+    "amber": "#D8A2A2",
+    "sand": "#FFF9D6",
+    "cream": "#FFDCDC"
+  }
+}

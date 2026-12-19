@@ -1,0 +1,64 @@
+{
+    "brand": {
+        "title": "قنادی 123",
+        "tagline": "",
+        "logo": "uploads/clients/10/logo-20261219-145449-f0afb9d6.webp",
+        "hero_image": "uploads/clients/10/logo-20261219-145707-e3438aca.webp"
+    },
+    "contact": {
+        "address": "شسیشسسیشی2123123یسش",
+        "phone": "123213213",
+        "instagram": "0993",
+        "location_url": ""
+    },
+    "categories": [
+        {
+            "id": 24,
+            "title": "کیک و شیرینی",
+            "subtitle": "",
+            "image": "",
+            "items": [
+                {
+                    "id": 33,
+                    "name": "کیک شکلاتی",
+                    "price": 250000,
+                    "desc": "کیک نرم و لطیف با شکلات تلخ",
+                    "badge": "",
+                    "image": ""
+                },
+                {
+                    "id": 34,
+                    "name": "شیرینی خشک",
+                    "price": 180000,
+                    "desc": "ترکیبی از بهترین مغزها",
+                    "badge": "",
+                    "image": ""
+                }
+            ]
+        },
+        {
+            "id": 25,
+            "title": "دسر",
+            "subtitle": "",
+            "image": "",
+            "items": [
+                {
+                    "id": 35,
+                    "name": "تارت میوه",
+                    "price": 210000,
+                    "desc": "پایه ترد با کرم پاتیسیر",
+                    "badge": "",
+                    "image": ""
+                },
+                {
+                    "id": 36,
+                    "name": "ماکارون",
+                    "price": 45000,
+                    "desc": "رنگارنگ و لطیف",
+                    "badge": "",
+                    "image": ""
+                }
+            ]
+        }
+    ]
+}

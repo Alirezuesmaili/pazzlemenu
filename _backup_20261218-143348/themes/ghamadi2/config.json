@@ -1,0 +1,17 @@
+{
+    "code": "ghamadi2",
+    "name": "قنادی ۲",
+    "category": "ghamadi",
+    "capabilities": {
+        "logo": true,
+        "category_images": true,
+        "item_images": false,
+        "dark_mode": false
+    },
+    "colors": {
+        "ink": "#5a3a3a",
+        "amber": "#D8A2A2",
+        "sand": "#8EA66B",
+        "cream": "#FFF9D6"
+    }
+}

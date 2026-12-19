@@ -1,23 +1,30 @@
-# ===== بکاپ‌های موقت =====
-_backup_extra_*/
+# ===== بکاپ‌ها و فایل‌های موقت =====
 *.bak
+*.bak-*
+*.backup
+*.backup-*
 *.sql
-*.log
+backups/
+public/db-migrate-*.php
+
+# ===== کلاینت‌های تستی =====
+public/clients/m/
+public/clients/mm/
+
+# ===== مستندات بکاپ =====
+docs/PAZZLEMENU-DOCS-backup-*.md
+docs/PAZZLEMENU-DOCS-2*.md
 
 # ===== فایل‌های سیستمی =====
 .DS_Store
 Thumbs.db
-*.swp
-*.tmp
-
-# ===== وابستگی‌ها =====
-node_modules/
-vendor/
-
-# ===== تنظیمات محلی =====
-.env
-settings.json
-
-# ===== IDE =====
-.vscode/
+*.log
 .idea/
+.vscode/
+node_modules/
+
+# ===== فایل‌های حساس (اگه وجود دارن) =====
+.env
+.env.local
+*.pem
+*.key

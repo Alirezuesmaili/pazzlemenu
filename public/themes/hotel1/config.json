@@ -1,17 +1,20 @@
 {
-    "code": "hotel1",
-    "name": "هتل ۱",
-    "category": "hotel",
-    "capabilities": {
-        "logo": true,
-        "category_images": true,
-        "item_images": false,
-        "dark_mode": false
-    },
-    "colors": {
-        "ink": "#4a3a2e",
-        "amber": "#b8925a",
-        "sand": "#e5bf89",
-        "cream": "#faf6ec"
-    }
+  "code": "hotel1",
+  "name": "Hotel 1 (Luxury)",
+  "category": "hotel",
+  "capabilities": {
+    "logo": true,
+    "category_images": true,
+    "item_images": true,
+    "dark_mode": false
+  },
+  "colors": {
+    "bg": "#f7f3ec",
+    "surface": "#ffffff",
+    "ink": "#1a1613",
+    "gold": "#b8935a",
+    "gold-deep": "#8a6b3d",
+    "charcoal": "#2a2520",
+    "cream": "#ebe3d2"
+  }
 }

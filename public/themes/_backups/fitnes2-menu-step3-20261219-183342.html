@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="باشگاه پازل — خدمات و سانس‌ها">
+<title>باشگاه پازل — منوی دیجیتال</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   PAZZLEMENU THEME: fitnes2 (minimal cold)
+   Palette: #1a1a1a #2b2b2b #f5f5f3 #ffffff
+   ═══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 300;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+ul, ol { list-style: none; }
+
+/* ── VARIABLES ── */
+:root {
+  --bg:         #f5f5f3;
+  --bg-deep:    #ebebe8;
+  --surface:    #ffffff;
+  --ink:        #1a1a1a;
+  --ink-soft:   rgba(26, 26, 26, 0.65);
+  --ink-mute:   rgba(26, 26, 26, 0.42);
+  --ink-faint:  rgba(26, 26, 26, 0.22);
+
+  --accent:     #2b2b2b;
+  --accent-soft: rgba(43, 43, 43, 0.06);
+
+  --rule:       rgba(26, 26, 26, 0.12);
+  --rule-soft:  rgba(26, 26, 26, 0.06);
+
+  --glass-bg:     rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-blur:   20px;
+
+  --font: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --container: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* ── CONTAINER ── */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NAVBAR — glass capsule
+   ═══════════════════════════════════════════════════════════════ */
+.navbar {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: calc(100% - 2rem);
+  max-width: 980px;
+  padding: 0.7rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.22);
+  transition: background 0.4s var(--ease), border-color 0.4s var(--ease),
+              box-shadow 0.4s var(--ease);
+  color: #fff;
+}
+
+.navbar.is-scrolled {
+  background: rgba(245, 245, 243, 0.92);
+  border-color: var(--rule);
+  box-shadow: 0 6px 24px rgba(26, 26, 26, 0.10);
+  color: var(--ink);
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.navbar__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.navbar__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.navbar.is-scrolled .navbar__logo {
+  background: var(--accent-soft);
+  border-color: var(--rule);
+}
+
+.navbar__name {
+  font-size: 1.05rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  letter-spacing: 0.02em;
+}
+
+.navbar.is-scrolled .navbar__name { text-shadow: none; }
+
+.navbar__links {
+  display: none;
+  align-items: center;
+  gap: 1.4rem;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.navbar__links a {
+  position: relative;
+  padding: 0.3rem 0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: color 0.3s;
+  opacity: 0.9;
+}
+
+.navbar.is-scrolled .navbar__links a { text-shadow: none; color: var(--ink-soft); }
+.navbar.is-scrolled .navbar__links a:hover { color: var(--ink); }
+
+.navbar__links a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.3s var(--ease);
+}
+
+.navbar__links a:hover::after { width: 100%; }
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO — full viewport with glass pills
+   ═══════════════════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 7rem 1rem 3rem;
+  overflow: hidden;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.hero__banner {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 15, 15, 0.78) 0%,
+    rgba(15, 15, 15, 0.42) 45%,
+    rgba(15, 15, 15, 0.15) 100%
+  );
+  z-index: 1;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 720px;
+}
+
+.hero__title-pill {
+  padding: 0.75rem 1.8rem;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 300;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.hero__tagline-pill {
+  padding: 0.55rem 1.6rem;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  font-style: italic;
+  font-weight: 300;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.01em;
+}
+
+.hero__cta {
+  margin-top: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.9rem;
+  background: #fff;
+  color: var(--accent);
+  border-radius: var(--radius-pill);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.28);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  cursor: pointer;
+  border: none;
+}
+
+.hero__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.36);
+}
+
+.hero__cta svg { width: 18px; height: 18px; transition: transform 0.3s var(--ease); }
+.hero__cta:hover svg { transform: translateY(3px); }
+
+.hero__fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 90px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    rgba(245, 245, 243, 0) 0%,
+    rgba(245, 245, 243, 0.35) 40%,
+    rgba(245, 245, 243, 0.85) 80%,
+    var(--bg) 100%);
+  opacity: 0;
+  transition: opacity 0.08s linear;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   REVEAL + FOCUS + MOTION
+   ═══════════════════════════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+@media (min-width: 768px) {
+  .navbar__links { display: flex; }
+}
+
+@media (max-width: 767px) {
+  .navbar {
+    top: 0.6rem;
+    width: calc(100% - 1.2rem);
+    padding: 0.55rem 0.85rem;
+    gap: 0.5rem;
+  }
+  .navbar__logo { width: 34px; height: 34px; border-radius: 8px; }
+  .navbar__name { font-size: 0.92rem; max-width: 150px; }
+
+  .hero { padding: 5.5rem 1rem 2.5rem; min-height: 100svh; }
+  .hero__content { gap: 0.65rem; max-width: 100%; }
+  .hero__title-pill { padding: 0.6rem 1.2rem; font-size: clamp(1.35rem, 6vw, 1.75rem); max-width: 100%; word-break: break-word; }
+  .hero__tagline-pill { padding: 0.45rem 1.1rem; font-size: 0.85rem; max-width: 100%; }
+  .hero__cta { padding: 0.75rem 1.5rem; font-size: 0.85rem; }
+  .hero__fade { height: 60px; }
+}
+
+@media (max-width: 360px) {
+  .navbar__name { max-width: 110px; font-size: 0.85rem; }
+  .hero__title-pill { font-size: 1.2rem; padding: 0.5rem 0.95rem; }
+}
+
+@media (min-width: 1024px) {
+  :root { --container: 1280px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MENU SECTION (minimal list style)
+   ═══════════════════════════════════════════════════════════════ */
+.menu-section {
+  padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(4rem, 8vw, 6rem);
+  position: relative;
+}
+
+.menu-section__header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.menu-section__eyebrow {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+
+.menu-section__title {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 200;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+.menu-section__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.menu-section__subtitle {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  font-weight: 300;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ── SEARCH ── */
+.menu-search {
+  position: relative;
+  margin-bottom: 1.25rem;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.menu-search__input {
+  width: 100%;
+  padding: 0.85rem 3rem 0.85rem 2.75rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  font-family: var(--font);
+  font-size: 0.88rem;
+  color: var(--ink);
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+  font-weight: 300;
+}
+
+.menu-search__input::placeholder { color: var(--ink-mute); }
+
+.menu-search__input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(43, 43, 43, 0.08);
+}
+
+.menu-search__icon {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--ink-mute);
+  pointer-events: none;
+}
+
+.menu-search__clear {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  border: none;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.menu-search__clear.is-visible { display: inline-flex; }
+.menu-search__clear:hover { background: var(--accent); color: #fff; }
+.menu-search__clear svg { width: 14px; height: 14px; }
+
+.menu-search-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--ink-mute);
+  font-size: 0.88rem;
+  display: none;
+}
+
+.menu-search-empty.is-visible { display: block; }
+.menu-search-empty strong { color: var(--ink); font-weight: 500; }
+
+/* ── TABS ── */
+.menu-tabs {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+  margin-bottom: 2rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  justify-content: center;
+}
+
+.menu-tabs::-webkit-scrollbar { display: none; }
+
+.menu-tab {
+  flex: 0 0 auto;
+  padding: 0.6rem 1.25rem;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.3s var(--ease);
+  white-space: nowrap;
+  scroll-snap-align: start;
+  letter-spacing: 0.02em;
+}
+
+.menu-tab:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.menu-tab.is-active {
+  background: var(--accent);
+  color: var(--surface);
+  border-color: var(--accent);
+}
+
+/* ── CATEGORY BLOCK ── */
+.menu-category {
+  margin-bottom: 3rem;
+}
+
+.menu-category:last-child { margin-bottom: 0; }
+
+.menu-category__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+
+.menu-category__head::before {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: 0;
+  width: 48px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.menu-category__title {
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  font-weight: 300;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.menu-category__subtitle {
+  font-size: 0.76rem;
+  color: var(--ink-mute);
+  font-weight: 300;
+  margin-top: 0.15rem;
+}
+
+.menu-category__count {
+  font-size: 0.68rem;
+  color: var(--ink-mute);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+/* ── LIST (minimal rows, not cards) ── */
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.item-row {
+  background: var(--surface);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.35rem 1.5rem;
+  position: relative;
+  transition: background 0.35s var(--ease);
+  overflow: hidden;
+}
+
+.item-row::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.4s var(--ease);
+}
+
+.item-row:hover { background: var(--accent-soft); }
+.item-row:hover::before { transform: scaleY(1); }
+
+.item-row__info { min-width: 0; }
+
+.item-row__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.item-row__title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.item-row__badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--surface);
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+  vertical-align: middle;
+}
+
+.item-row__desc {
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  max-width: 56ch;
+}
+
+.item-row__price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--rule);
+  flex-shrink: 0;
+}
+
+.item-row__price-value {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--accent);
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.item-row__price-unit {
+  font-size: 0.6rem;
+  font-weight: 300;
+  color: var(--ink-mute);
+  letter-spacing: 0.05em;
+}
+
+/* ── ADD BUTTON (minimal, integrated) ── */
+.item-row__add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  background: var(--accent);
+  color: var(--surface);
+  border-radius: var(--radius-pill);
+  font-family: var(--font);
+  font-size: 0.68rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s var(--ease);
+  border: none;
+  letter-spacing: 0.02em;
+}
+
+.item-row__add:hover { background: #1a1a1a; transform: translateY(-1px); }
+.item-row__add svg { width: 11px; height: 11px; }
+
+/* ── EMPTY ── */
+.menu-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--ink-mute);
+  font-size: 0.85rem;
+  font-weight: 300;
+}
+
+/* ── EDITOR MODE ── */
+body.is-editor [data-edit] {
+  cursor: pointer;
+  outline: 1px dashed transparent;
+  outline-offset: 4px;
+  transition: outline-color 0.2s;
+}
+
+body.is-editor [data-edit]:hover {
+  outline-color: var(--accent);
+  outline-style: dashed;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .menu-section { padding: 2.25rem 0 3.5rem; }
+  .menu-section__header { margin-bottom: 1.5rem; }
+  .menu-section__title { font-size: 1.65rem; }
+  .menu-section__subtitle { font-size: 0.8rem; padding: 0 0.5rem; }
+
+  .menu-search { margin-bottom: 1rem; }
+  .menu-search__input { padding: 0.75rem 2.6rem 0.75rem 2.4rem; font-size: 0.82rem; }
+
+  .menu-tabs { justify-content: flex-start; gap: 0.35rem; margin-bottom: 1.5rem; }
+  .menu-tab { padding: 0.5rem 0.95rem; font-size: 0.72rem; }
+
+  .menu-category { margin-bottom: 2.25rem; }
+  .menu-category__head { margin-bottom: 0.85rem; }
+  .menu-category__title { font-size: 1.15rem; }
+  .menu-category__count { font-size: 0.62rem; }
+
+  .item-row {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    padding: 1.15rem 1.15rem;
+  }
+
+  .item-row__price {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-top: 0.85rem;
+    border-right: none;
+    border-top: 1px solid var(--rule);
+    gap: 0.4rem;
+    margin-top: 0.2rem;
+  }
+
+  .item-row__price-value { font-size: 0.95rem; }
+  .item-row__title { font-size: 0.92rem; }
+  .item-row__desc { font-size: 0.74rem; }
+
+  .item-row__add { padding: 0.45rem 0.85rem; font-size: 0.66rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     NAVBAR — glass capsule
+     ═══════════════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="navbar__brand">
+    <div class="navbar__logo">
+      <img id="navLogo" src="./logo.webp" alt="لوگو" onerror="this.style.display='none'">
+    </div>
+    <div class="navbar__name" id="navBrand" data-edit="brand.title">باشگاه پازل</div>
+  </div>
+  <div class="navbar__links">
+    <a href="#menu">منو</a>
+    <a href="#footer">تماس</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HERO — full viewport, glass title + tagline pills
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero__banner" id="heroBanner"></div>
+  <div class="hero__overlay"></div>
+
+  <div class="hero__content">
+    <div class="hero__title-pill" id="heroTitle" data-edit="brand.title">باشگاه پازل</div>
+    <div class="hero__tagline-pill" id="heroTagline" data-edit="brand.tagline">قدرت در سکوت</div>
+
+    <a href="#menu" class="hero__cta">
+      مشاهده منو
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="hero__fade" id="heroFade"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MENU SECTION — placeholder (Step 3)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="menu-section" id="menu" aria-labelledby="menu-title">
+  <div class="container">
+
+    <div class="menu-section__header reveal">
+      <div class="menu-section__eyebrow">منوی دیجیتال</div>
+      <h2 class="menu-section__title" id="menu-title">خدمات <em>باشگاه</em></h2>
+      <p class="menu-section__subtitle">هر آیتم با وسواس انتخاب شده تا تجربه‌ای صادقانه و به‌یادماندنی بسازد.</p>
+    </div>
+
+    <!-- Search -->
+    <div class="menu-search" role="search">
+      <svg class="menu-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input
+        type="search"
+        class="menu-search__input"
+        id="menuSearchInput"
+        placeholder="جست‌وجو در خدمات..."
+        aria-label="جست‌وجو در خدمات"
+        autocomplete="off"
+      >
+      <button class="menu-search__clear" id="menuSearchClear" type="button" aria-label="پاک کردن جست‌وجو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="menu-tabs reveal" id="menuTabs" role="tablist"></div>
+
+    <!-- Categories -->
+    <div id="menuCategories"></div>
+
+    <!-- Empty search -->
+    <div class="menu-search-empty" id="menuSearchEmpty">
+      نتیجه‌ای برای «<strong id="menuSearchEmptyTerm"></strong>» پیدا نشد.
+    </div>
+
+    <!-- Loading / Empty -->
+    <div class="menu-empty" id="menuEmpty" style="display:none;">
+      آیتمی برای نمایش وجود ندارد.
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER — placeholder (Step 5)
+     ═══════════════════════════════════════════════════════════════ -->
+<footer id="footer" style="padding: 3rem 0; border-top: 1px solid var(--rule); text-align: center; color: var(--ink-mute);">
+  فوتر — در قدم ۵ اضافه می‌شود
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCRIPT — skeleton (Step 3 will complete)
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── NAVBAR SCROLL ── */
+  var navbar = document.getElementById('navbar');
+  function updateNavbar() {
+    if (window.scrollY > 60) navbar.classList.add('is-scrolled');
+    else navbar.classList.remove('is-scrolled');
+  }
+  window.addEventListener('scroll', updateNavbar, { passive: true });
+  updateNavbar();
+
+  /* ── HERO FADE ── */
+  var heroFade = document.getElementById('heroFade');
+  var hero = document.getElementById('hero');
+  function updateFade() {
+    if (!heroFade || !hero) return;
+    var heroHeight = hero.offsetHeight;
+    var opacity = Math.min(1, window.scrollY / (heroHeight * 0.5));
+    heroFade.style.opacity = opacity;
+  }
+  window.addEventListener('scroll', updateFade, { passive: true });
+  updateFade();
+
+  /* ── REVEAL ON SCROLL ── */
+  var revealElements = document.querySelectorAll('.reveal');
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealElements.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealElements.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     MENU DATA + RENDER
+     ═══════════════════════════════════════════════════════════ */
+  window.__pazzleMenuData = null;
+  var activeCategory = 'all';
+  var searchQuery = '';
+  var searchTimer = null;
+
+  function escapeHtml(s) {
+    if (s == null) return '';
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function toPersianDigits(s) {
+    return String(s).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+  }
+
+  function formatPrice(p) {
+    if (p == null || p === '') return '';
+    var n = Number(p);
+    if (isNaN(n)) return '';
+    return toPersianDigits(n.toLocaleString('en-US'));
+  }
+
+  function resolveImg(path) {
+    if (!path) return '';
+    if (/^(https?:)?\/\//i.test(path)) return path;
+    if (path.indexOf('uploads/') === 0) return '../../' + path;
+    if (path.indexOf('./') === 0) return path;
+    return './' + path;
+  }
+
+  function normalizeSearch(s) {
+    if (s == null) return '';
+    return String(s)
+      .toLowerCase()
+      .replace(/[\u200c\u200f\u200e]/g, '')
+      .replace(/[يى]/g, 'ی')
+      .replace(/ك/g, 'ک')
+      .replace(/[ًٌٍَُِّْ]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function findItemInMenu(id) {
+    if (!window.__pazzleMenuData || !window.__pazzleMenuData.categories) return null;
+    var found = null;
+    window.__pazzleMenuData.categories.forEach(function (c) {
+      (c.items || []).forEach(function (it) {
+        if (String(it.id) === String(id)) found = it;
+      });
+    });
+    return found;
+  }
+
+  function findCategoryById(id) {
+    if (!window.__pazzleMenuData || !window.__pazzleMenuData.categories) return null;
+    var found = null;
+    window.__pazzleMenuData.categories.forEach(function (c) {
+      if (String(c.id) === String(id)) found = c;
+    });
+    return found;
+  }
+
+  function renderTabs(categories) {
+    var tabsEl = document.getElementById('menuTabs');
+    if (!tabsEl) return;
+    var html = '<button class="menu-tab is-active" data-cat="all" role="tab">همه</button>';
+    categories.forEach(function (c) {
+      html += '<button class="menu-tab" data-cat="' + c.id + '" role="tab">' + escapeHtml(c.title) + '</button>';
+    });
+    tabsEl.innerHTML = html;
+
+    tabsEl.querySelectorAll('.menu-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeCategory = btn.getAttribute('data-cat');
+        tabsEl.querySelectorAll('.menu-tab').forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+        filterCategories();
+        if (searchQuery) applySearch(searchQuery);
+      });
+    });
+  }
+
+  function filterCategories() {
+    document.querySelectorAll('.menu-category').forEach(function (el) {
+      var id = el.getAttribute('data-cat-id');
+      if (activeCategory === 'all' || String(id) === String(activeCategory)) {
+        el.style.display = '';
+      } else {
+        el.style.display = 'none';
+      }
+    });
+  }
+
+  function renderItemRow(item) {
+    var badgeHtml = item.badge
+      ? '<span class="item-row__badge">' + escapeHtml(item.badge) + '</span>'
+      : '';
+
+    return '' +
+      '<article class="item-row reveal" data-item-id="' + item.id + '">' +
+        '<div class="item-row__info">' +
+          '<div class="item-row__head">' +
+            '<h3 class="item-row__title" data-edit="item.' + item.id + '.name">' + escapeHtml(item.name || '') + '</h3>' +
+            badgeHtml +
+          '</div>' +
+          (item.desc ? '<p class="item-row__desc" data-edit="item.' + item.id + '.desc">' + escapeHtml(item.desc) + '</p>' : '') +
+          '<button class="item-row__add" type="button" data-add-item="' + item.id + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<path d="M12 5v14M5 12h14"/>' +
+            '</svg>' +
+            'افزودن' +
+          '</button>' +
+        '</div>' +
+        '<div class="item-row__price" data-edit="item.' + item.id + '.price">' +
+          '<span class="item-row__price-value">' + formatPrice(item.price) + '</span>' +
+          '<span class="item-row__price-unit">تومان</span>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function renderCategoryBlock(cat) {
+    var items = (cat.items || []);
+    var count = items.length;
+    var rowsHtml = items.map(renderItemRow).join('');
+
+    return '' +
+      '<div class="menu-category reveal" data-cat-id="' + cat.id + '">' +
+        '<div class="menu-category__head">' +
+          '<div>' +
+            '<h3 class="menu-category__title" data-edit="category.' + cat.id + '.title">' + escapeHtml(cat.title || '') + '</h3>' +
+            (cat.subtitle ? '<div class="menu-category__subtitle" data-edit="category.' + cat.id + '.subtitle">' + escapeHtml(cat.subtitle) + '</div>' : '') +
+          '</div>' +
+          '<span class="menu-category__count">' + toPersianDigits(count) + ' آیتم</span>' +
+        '</div>' +
+        '<div class="menu-list">' + rowsHtml + '</div>' +
+      '</div>';
+  }
+
+  function renderMenu(data) {
+    var categories = (data.categories || []);
+    if (!categories.length) {
+      var emptyEl = document.getElementById('menuEmpty');
+      if (emptyEl) emptyEl.style.display = '';
+      return;
+    }
+    renderTabs(categories);
+    var container = document.getElementById('menuCategories');
+    if (container) {
+      container.innerHTML = categories.map(renderCategoryBlock).join('');
+    }
+    if ('IntersectionObserver' in window && !prefersReducedMotion) {
+      var newReveals = document.querySelectorAll('.reveal:not(.is-visible)');
+      newReveals.forEach(function (el) { observer.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+    }
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     SEARCH
+     ═══════════════════════════════════════════════════════════ */
+  function matchesSearch(item, category, q) {
+    if (!q) return true;
+    var haystack = [
+      item.name || '',
+      item.desc || '',
+      item.badge || '',
+      category.title || ''
+    ].map(normalizeSearch).join(' ');
+    return haystack.indexOf(q) !== -1;
+  }
+
+  function applySearch(query) {
+    searchQuery = normalizeSearch(query);
+    var clearBtn = document.getElementById('menuSearchClear');
+    if (clearBtn) clearBtn.classList.toggle('is-visible', !!query && query.length > 0);
+
+    var totalVisible = 0;
+    var emptySearchEl = document.getElementById('menuSearchEmpty');
+    var emptySearchTerm = document.getElementById('menuSearchEmptyTerm');
+
+    document.querySelectorAll('.menu-category').forEach(function (catEl) {
+      var catId = catEl.getAttribute('data-cat-id');
+      var cat = findCategoryById(catId);
+      var visibleInCat = 0;
+
+      catEl.querySelectorAll('.item-row').forEach(function (rowEl) {
+        var itemId = rowEl.getAttribute('data-item-id');
+        var item = findItemInMenu(itemId);
+        var match = searchQuery ? (item && matchesSearch(item, cat || {}, searchQuery)) : true;
+        if (match) {
+          rowEl.style.display = '';
+          visibleInCat++;
+          totalVisible++;
+        } else {
+          rowEl.style.display = 'none';
+        }
+      });
+
+      if (visibleInCat === 0 && searchQuery) {
+        catEl.style.display = 'none';
+      } else if (activeCategory === 'all' || String(catId) === String(activeCategory)) {
+        catEl.style.display = '';
+      }
+    });
+
+    if (emptySearchEl) {
+      if (searchQuery && totalVisible === 0) {
+        emptySearchEl.classList.add('is-visible');
+        if (emptySearchTerm) emptySearchTerm.textContent = query.trim();
+      } else {
+        emptySearchEl.classList.remove('is-visible');
+      }
+    }
+  }
+
+  function bindSearchEvents() {
+    var input = document.getElementById('menuSearchInput');
+    var clearBtn = document.getElementById('menuSearchClear');
+    if (!input) return;
+
+    input.addEventListener('input', function () {
+      clearTimeout(searchTimer);
+      var val = input.value;
+      searchTimer = setTimeout(function () { applySearch(val); }, 120);
+    });
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        clearTimeout(searchTimer);
+        applySearch(input.value);
+      }
+      if (e.key === 'Escape') {
+        input.value = '';
+        applySearch('');
+        input.blur();
+      }
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        applySearch('');
+        input.focus();
+      });
+    }
+  }
+
+  fetch('./menu.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      window.__pazzleMenuData = data;
+
+      if (data.brand) {
+        var title = document.getElementById('heroTitle');
+        var navBrand = document.getElementById('navBrand');
+        var tagline = document.getElementById('heroTagline');
+        if (title && data.brand.title) title.textContent = data.brand.title;
+        if (navBrand && data.brand.title) navBrand.textContent = data.brand.title;
+        if (tagline && data.brand.tagline) tagline.textContent = data.brand.tagline;
+        document.title = (data.brand.title || 'منو') + ' — منوی دیجیتال';
+
+        var navLogo = document.getElementById('navLogo');
+        if (data.brand.logo && navLogo) {
+          navLogo.src = resolveImg(data.brand.logo);
+          navLogo.onerror = function () { navLogo.style.display = 'none'; };
+        }
+        if (data.brand.hero_image) {
+          var banner = document.getElementById('heroBanner');
+          if (banner) banner.style.backgroundImage = 'url("' + resolveImg(data.brand.hero_image) + '")';
+        }
+      }
+
+      renderMenu(data);
+      bindSearchEvents();
+    })
+    .catch(function (err) {
+      console.warn('menu.json load error:', err);
+      var emptyEl = document.getElementById('menuEmpty');
+      if (emptyEl) {
+        emptyEl.style.display = '';
+        emptyEl.textContent = 'خطا در بارگذاری منو. لطفاً دوباره تلاش کنید.';
+      }
+    });
+
+  console.log('%c باشگاه پازل ', 'background:#2b2b2b; color:#fff; font-size:14px; padding:4px 10px; border-radius:4px; letter-spacing:0.1em;');
+})();
+</script>
+
+</body>
+</html>

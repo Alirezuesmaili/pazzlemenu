@@ -1,0 +1,17 @@
+{
+    "code": "fastfood1",
+    "name": "فست‌فود ۱",
+    "category": "fastfood",
+    "capabilities": {
+        "logo": true,
+        "category_images": true,
+        "item_images": false,
+        "dark_mode": false
+    },
+    "colors": {
+        "ink": "#0d625e",
+        "amber": "#66d37e",
+        "sand": "#c6e872",
+        "cream": "#fafcf7"
+    }
+}

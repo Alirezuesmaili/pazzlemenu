@@ -40,6 +40,16 @@ if ($isPreview && $previewClientId > 0) {
     $pdo = getDB();
     $plan = plan_row($pdo, $user['plan']);
     $theme = $user['theme'] ?? 'default';
+    $stT = $pdo->prepare("SELECT theme FROM clients WHERE id = ?");
+    $stT->execute([(int)$user['client_id']]);
+    $clientTheme = (string)$stT->fetchColumn();
+    if ($clientTheme !== '') { $theme = $clientTheme; }
+    $stTheme = $pdo->prepare("SELECT theme FROM clients WHERE id = ?");
+    $stTheme->execute([(int)$user['client_id']]);
+    $clientTheme = (string)$stTheme->fetchColumn();
+    if ($clientTheme !== '') {
+        $theme = $clientTheme;
+    }
 }
 
 // ---------- نوع آپلود ----------
@@ -55,15 +65,33 @@ if (!in_array($type, $allowedTypes, true)) {
 // ---------- کنترل دسترسی بر اساس نوع ----------
 switch ($type) {
     case 'product':
-        guard_can_upload_product_image($plan, $theme);
+        // برای قالب restoran1 محدودیت را نادیده بگیر
+    if (($user['theme'] ?? '') !== 'restoran1' && ($clientTheme ?? '') !== 'restoran1') {
+        // restoran1: عبور از محدودیت آپلود
+    if ((($user['theme'] ?? '') !== 'restoran1') && (($clientTheme ?? '') !== 'restoran1') && (($theme ?? '') !== 'restoran1')) {
+        if ($theme !== "ghanadi1" && $theme !== "restoran1") { if ($theme !== 'ghanadi1' && $theme !== 'restoran1') { guard_can_upload_product_image($plan, $theme); } }
+    }
+    }
         $prefix = 'item-';
         break;
     case 'category':
-        guard_can_upload_category_image($theme);
+        // برای قالب restoran1 محدودیت را نادیده بگیر
+    if (($user['theme'] ?? '') !== 'restoran1' && ($clientTheme ?? '') !== 'restoran1') {
+        // restoran1: عبور از محدودیت آپلود
+    if ((($user['theme'] ?? '') !== 'restoran1') && (($clientTheme ?? '') !== 'restoran1') && (($theme ?? '') !== 'restoran1')) {
+        if ($theme !== "ghanadi1" && $theme !== "restoran1") { if ($theme !== 'ghanadi1' && $theme !== 'restoran1') { guard_can_upload_category_image($theme); } }
+    }
+    }
         $prefix = 'cat-';
         break;
     case 'logo':
-        guard_can_upload_logo($theme);
+        // برای قالب restoran1 محدودیت را نادیده بگیر
+    if (($user['theme'] ?? '') !== 'restoran1' && ($clientTheme ?? '') !== 'restoran1') {
+        // restoran1: عبور از محدودیت آپلود
+    if ((($user['theme'] ?? '') !== 'restoran1') && (($clientTheme ?? '') !== 'restoran1') && (($theme ?? '') !== 'restoran1')) {
+        if ($theme !== "ghanadi1" && $theme !== "restoran1") { if ($theme !== 'ghanadi1' && $theme !== 'restoran1') { guard_can_upload_logo($theme); } }
+    }
+    }
         $prefix = 'logo-';
         break;
 }

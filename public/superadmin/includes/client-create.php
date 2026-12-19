@@ -17,9 +17,19 @@ if (!function_exists('create_client_full')) {
      * @param array $data
      * @return array ['success' => bool, 'client_id' => int|null, 'error' => string]
      */
-    function create_client_full(PDO $pdo, array $data): array
+    require_once __DIR__ . '/../../includes/validate-theme.php';
+
+function create_client_full(PDO $pdo, array $data): array
     {
-        $name = trim((string)($data['name'] ?? ''));
+        
+    // اعتبارسنجی قالب قبل از ساخت کلاینت
+    if (isset($data['theme'])) {
+        $validation = validate_theme_for_client((string)$data['theme']);
+        if (!$validation['ok']) {
+            return ['success' => false, 'message' => 'قالب نامعتبر است: ' . implode(' | ', $validation['errors'])];
+        }
+    }
+$name = trim((string)($data['name'] ?? ''));
         $slug = trim((string)($data['slug'] ?? ''));
         $planId = (int)($data['plan_id'] ?? 0);
         $theme = trim((string)($data['theme'] ?? 'default'));
